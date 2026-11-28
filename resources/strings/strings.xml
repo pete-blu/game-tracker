@@ -1,0 +1,10 @@
+<strings>
+    <string id="AppName">Ultimate Score</string>
+    <string id="ChartUs">Score - Us</string>
+    <string id="ChartThem">Score - Them</string>
+    <string id="LabelUs">Us</string>
+    <string id="LabelThem">Them</string>
+    <string id="LabelFinalUs">Final Score - Us</string>
+    <string id="LabelFinalThem">Final Score - Them</string>
+    <string id="UnitPoints">pts</string>
+</strings>
