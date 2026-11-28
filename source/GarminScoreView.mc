@@ -7,7 +7,7 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-//! Ultimate frisbee score data field.
+//! Garmin Score: a score-keeping data field for any sport.
 //!
 //! Connect IQ data fields cannot see the UP/DOWN/START buttons; the only
 //! button they are told about is LAP. So the score is driven by LAP presses:
@@ -16,11 +16,15 @@ import Toybox.WatchUi;
 //!   2 quick presses    -> +1 Them
 //!   3+ quick presses   -> undo (-1 from whichever team scored last)
 //!
-//! Presses count as "quick" if each comes within PRESS_WINDOW_MS of the
-//! previous one. The watch vibrates once / twice / long to confirm.
-class UltimateScoreView extends WatchUi.DataField {
+//! Presses count as "quick" if each comes within the press window (a setting,
+//! 1.5 s by default) of the previous one. The watch vibrates once / twice /
+//! long to confirm.
+//!
+//! NOTE: Auto Lap also triggers onTimerLap() and cannot be told apart from a
+//! button press, so Auto Lap must be off in the activity this field is used in.
+class GarminScoreView extends WatchUi.DataField {
 
-    const PRESS_WINDOW_MS = 1500;
+    const DEFAULT_WINDOW_MS = 1500;
 
     const STORE_US = "us";
     const STORE_THEM = "them";
@@ -29,6 +33,13 @@ class UltimateScoreView extends WatchUi.DataField {
     const SCORED_US = 1;
     const SCORED_THEM = 2;
 
+    // Settings
+    hidden var _usName as String = "US";
+    hidden var _themName as String = "THEM";
+    hidden var _windowMs as Number = DEFAULT_WINDOW_MS;
+    hidden var _vibrate as Boolean = true;
+
+    // Score
     hidden var _us as Number = 0;
     hidden var _them as Number = 0;
     // Order in which points were scored, so "undo" knows which team to take from.
@@ -44,6 +55,7 @@ class UltimateScoreView extends WatchUi.DataField {
 
     function initialize() {
         DataField.initialize();
+        loadSettings();
 
         _fitUs = createField("score_us", 0, FitContributor.DATA_TYPE_UINT8,
             { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
@@ -66,6 +78,35 @@ class UltimateScoreView extends WatchUi.DataField {
         writeFit();
     }
 
+    // ---- Settings -----------------------------------------------------------
+
+    function loadSettings() as Void {
+        _usName = readName("usName", "US");
+        _themName = readName("themName", "THEM");
+
+        var w = readProperty("pressWindow");
+        _windowMs = (w instanceof Number && w >= 500 && w <= 5000) ? w : DEFAULT_WINDOW_MS;
+
+        var v = readProperty("vibrate");
+        _vibrate = (v instanceof Boolean) ? v : true;
+    }
+
+    hidden function readName(key as String, fallback as String) as String {
+        var v = readProperty(key);
+        if (v instanceof String && v.length() > 0) {
+            return v.toUpper();
+        }
+        return fallback;
+    }
+
+    hidden function readProperty(key as String) {
+        try {
+            return Application.Properties.getValue(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
     // ---- Activity timer events ------------------------------------------
 
     function onTimerLap() as Void {
@@ -86,7 +127,7 @@ class UltimateScoreView extends WatchUi.DataField {
     // ---- Called once per second while the activity is open -----------------
 
     function compute(info as Activity.Info) as Void {
-        if (_pending > 0 && System.getTimer() - _lastPress >= PRESS_WINDOW_MS) {
+        if (_pending > 0 && System.getTimer() - _lastPress >= _windowMs) {
             resolvePresses();
         }
         writeFit();
@@ -154,10 +195,12 @@ class UltimateScoreView extends WatchUi.DataField {
 
         if (showLabels) {
             var labelY = numTop / 2 + (h > 200 ? h / 10 : 0);
+            // On a full round screen the label row is narrower near the top edge.
+            var labelMaxW = (h > 200) ? (w * 3) / 10 : w / 2 - 4;
             dc.setColor(usColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(leftX, labelY, labelFont, "US", center);
+            dc.drawText(leftX, labelY, labelFont, fitText(dc, _usName, labelFont, labelMaxW), center);
             dc.setColor(themColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(rightX, labelY, labelFont, "THEM", center);
+            dc.drawText(rightX, labelY, labelFont, fitText(dc, _themName, labelFont, labelMaxW), center);
         }
 
         dc.setColor(usColor, Graphics.COLOR_TRANSPARENT);
@@ -202,10 +245,19 @@ class UltimateScoreView extends WatchUi.DataField {
         return Graphics.FONT_XTINY;
     }
 
+    //! Shorten text one character at a time until it fits in maxW pixels.
+    hidden function fitText(dc as Graphics.Dc, text as String, font as Graphics.FontDefinition, maxW as Number) as String {
+        var t = text;
+        while (t.length() > 1 && dc.getTextWidthInPixels(t, font) > maxW) {
+            t = t.substring(0, t.length() - 1) as String;
+        }
+        return t;
+    }
+
     // ---- Helpers -----------------------------------------------------------
 
     hidden function buzz(pattern as Array<Array<Number>>) as Void {
-        if (!(Attention has :vibrate)) {
+        if (!_vibrate || !(Attention has :vibrate)) {
             return;
         }
         var profile = [] as Array<Attention.VibeProfile>;
