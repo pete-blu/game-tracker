@@ -73,15 +73,46 @@ The field writes these values into the activity's FIT file:
 > score appears in the stats instead, and you can copy it into the notes
 > yourself if you want it there.
 
-## Supported watches
+## Supported devices
 
-The list is in `manifest.xml`. It covers the fenix 6/7/8, epix 2,
-enduro 3, Forerunner 165/245/255/265/745/945/955/965, Venu 2/3,
-vivoactive 4/5 and Instinct 2.
+The app supports **156 Garmin devices**: every Connect IQ device that has a
+LAP button (or a BACK button that marks laps during an activity) and can run
+this kind of data field. The list in `manifest.xml` was generated from the
+device files in Garmin's SDK Manager and grouped by family:
 
-To add or remove watches, run **Monkey C: Edit Products** in VS Code and tick
-or untick models. If a build complains about a product id, untick that model
-there.
+| Family | Devices |
+|---|---|
+| fenix / tactix / quatix / epix / enduro | 40 |
+| Forerunner | 26 |
+| Edge bike computers | 23 |
+| Venu | 14 |
+| MARQ | 11 |
+| Instinct | 10 |
+| D2 | 9 |
+| Approach | 7 |
+| Descent | 7 |
+| vivoactive | 5 |
+| Legacy Hero / Saga | 4 |
+
+**Where LAP is:**
+- On 5-button watches (fenix, Forerunner, Instinct and others), it's the
+  lower-right BACK button.
+- On 2-button watches (Venu, vivoactive), it's the lower button.
+- Edge bike computers have a dedicated LAP key.
+
+**Left out:**
+- handheld GPS units (GPSMAP, Oregon, Montana, Rino, eTrex)
+- single-button watches (vivoactive 3)
+- the Forerunner 45 and Swim 2, which can't run data fields
+- watches older than Connect IQ 2.4 (fenix 3, Forerunner 230/235/630/920XT
+  and the like)
+
+The app compiles cleanly for all 156. It hasn't been run on real hardware
+other than what you test yourself. The 35 oldest supported devices give a data
+field only 32 KB of memory. The app is small (about 19 KB as built), so it
+should fit, but that hasn't been measured on a device.
+
+To change the list, run **Monkey C: Edit Products** in VS Code.
 
 The layout adjusts to any screen size or shape, and to full-screen or smaller
 data field slots.
@@ -123,6 +154,13 @@ Command palette, then **Monkey C: Run**. In the simulator, use
 **Simulation → Data Fields → Timer → Start**, then **Lap** from the same menu
 to test single, double and triple presses. To test the settings, use **File →
 Edit Persistent Storage → Edit Application.Properties data**.
+
+### Run the tests (optional)
+
+`source/GarminScoreTests.mc` holds automated tests for the scoring logic:
+single, double and triple presses, undo, reset, and picking the score back up
+after a restart. In VS Code, run **Monkey C: Run Tests** from the command
+palette. Tests are only built into test runs, never into the app you install.
 
 ### Install on the watch (sideloading)
 
@@ -186,6 +224,7 @@ manifest.xml                              app id, supported watches, permissions
 monkey.jungle                             build config
 source/GarminScoreApp.mc                  app entry point, reloads settings when they change
 source/GarminScoreView.mc                 all the logic: LAP handling, drawing, FIT output
+source/GarminScoreTests.mc                unit tests (test builds only)
 resources/settings/properties.xml         setting default values
 resources/settings/settings.xml           settings screen shown in the phone app
 resources/fitcontributions/...xml         how the saved score appears in Garmin Connect

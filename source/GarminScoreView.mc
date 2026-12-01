@@ -99,7 +99,7 @@ class GarminScoreView extends WatchUi.DataField {
         return fallback;
     }
 
-    hidden function readProperty(key as String) {
+    hidden function readProperty(key as String) as Application.Properties.ValueType or Null {
         try {
             return Application.Properties.getValue(key);
         } catch (e) {
@@ -277,7 +277,7 @@ class GarminScoreView extends WatchUi.DataField {
     hidden function save() as Void {
         Application.Storage.setValue(STORE_US, _us);
         Application.Storage.setValue(STORE_THEM, _them);
-        Application.Storage.setValue(STORE_HISTORY, _history);
+        Application.Storage.setValue(STORE_HISTORY, _history as Array<Application.Storage.ValueType>);
     }
 
     hidden function restore() as Void {
