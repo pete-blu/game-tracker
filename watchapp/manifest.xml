@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="da58a771ba4c4bfd9d09a89cb4073d33" type="watch-app" name="@Strings.AppName" entry="GarminScoreApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.0.0">
+        <!--
+            Every Connect IQ watch that runs watch apps on Connect IQ 3.0 or newer
+            and has UP/DOWN buttons or a touch screen (134 devices). Generated
+            from the SDK Manager device files. Left out: bike computers, handheld
+            GPS units and watches too old for this app.
+        -->
+        <iq:products>
+            <iq:product id="approachs50"/>  <!-- Approach S50 -->
+            <iq:product id="approachs62"/>  <!-- Approach S62 -->
+            <iq:product id="approachs7042mm"/>  <!-- Approach S70 42mm -->
+            <iq:product id="approachs7047mm"/>  <!-- Approach S70 47mm -->
+            <iq:product id="approachs7243mm"/>  <!-- Approach S72 43mm -->
+            <iq:product id="approachs7247mm"/>  <!-- Approach S72 47mm -->
+            <iq:product id="d2air"/>  <!-- D2 Air -->
+            <iq:product id="d2airx10"/>  <!-- D2 Air X10 -->
+            <iq:product id="d2charlie"/>  <!-- D2 Charlie -->
+            <iq:product id="d2delta"/>  <!-- D2 Delta -->
+            <iq:product id="d2deltapx"/>  <!-- D2 Delta PX -->
+            <iq:product id="d2deltas"/>  <!-- D2 Delta S -->
+            <iq:product id="d2mach1"/>  <!-- D2 Mach 1 -->
+            <iq:product id="d2mach2"/>  <!-- D2 Mach 2 -->
+            <iq:product id="d2mach2pro"/>  <!-- D2 Mach 2 Pro -->
+            <iq:product id="descentg1"/>  <!-- Descent G1 / G1 Solar -->
+            <iq:product id="descentg2"/>  <!-- Descent G2 -->
+            <iq:product id="descentmk1"/>  <!-- Descent Mk1 -->
+            <iq:product id="descentmk2"/>  <!-- Descent Mk2 / Mk2i -->
+            <iq:product id="descentmk2s"/>  <!-- Descent Mk2 S -->
+            <iq:product id="descentmk343mm"/>  <!-- Descent Mk3 43mm / Mk3i 43mm -->
+            <iq:product id="descentmk351mm"/>  <!-- Descent Mk3i 51mm -->
+            <iq:product id="enduro"/>  <!-- Enduro -->
+            <iq:product id="enduro3"/>  <!-- Enduro 3 -->
+            <iq:product id="enduro4"/>  <!-- Enduro 4 -->
+            <iq:product id="epix2"/>  <!-- epix (Gen 2) / quatix 7 Sapphire -->
+            <iq:product id="epix2pro42mm"/>  <!-- epix Pro (Gen 2) 42mm -->
+            <iq:product id="epix2pro47mm"/>  <!-- epix Pro (Gen 2) 47mm / quatix 7 Pro -->
+            <iq:product id="epix2pro51mm"/>  <!-- epix Pro (Gen 2) 51mm / D2 Mach 1 Pro / tactix 7 – AMOLED Edition -->
+            <iq:product id="fenix5"/>  <!-- fēnix 5 / quatix 5 -->
+            <iq:product id="fenix5plus"/>  <!-- fēnix 5 Plus -->
+            <iq:product id="fenix5s"/>  <!-- fēnix 5S -->
+            <iq:product id="fenix5splus"/>  <!-- fēnix 5S Plus -->
+            <iq:product id="fenix5x"/>  <!-- fēnix 5X / tactix Charlie -->
+            <iq:product id="fenix5xplus"/>  <!-- fēnix 5X Plus -->
+            <iq:product id="fenix6"/>  <!-- fēnix 6 / 6 Solar / 6 Dual Power -->
+            <iq:product id="fenix6pro"/>  <!-- fēnix 6 Pro / 6 Sapphire / 6 Pro Solar / 6 Pro Dual Power / quatix 6 -->
+            <iq:product id="fenix6s"/>  <!-- fēnix 6S / 6S Solar / 6S Dual Power -->
+            <iq:product id="fenix6spro"/>  <!-- fēnix 6S Pro / 6S Sapphire / 6S Pro Solar / 6S Pro Dual Power -->
+            <iq:product id="fenix6xpro"/>  <!-- fēnix 6X Pro / 6X Sapphire / 6X Pro Solar / tactix Delta Sapphire / Delta Solar / Delta Solar - Ballistics Edition / quatix 6X / 6X Solar / 6X Dual Power -->
+            <iq:product id="fenix7"/>  <!-- fēnix 7 / quatix 7 -->
+            <iq:product id="fenix7pro"/>  <!-- fēnix 7 Pro -->
+            <iq:product id="fenix7pronowifi"/>  <!-- fēnix 7 Pro - Solar Edition (no Wi-Fi) -->
+            <iq:product id="fenix7s"/>  <!-- fēnix 7S -->
+            <iq:product id="fenix7spro"/>  <!-- fēnix 7S Pro -->
+            <iq:product id="fenix7x"/>  <!-- fēnix 7X / tactix 7 / quatix 7X Solar / Enduro 2 -->
+            <iq:product id="fenix7xpro"/>  <!-- fēnix 7X Pro -->
+            <iq:product id="fenix7xpronowifi"/>  <!-- fēnix 7X Pro - Solar Edition (no Wi-Fi) -->
+            <iq:product id="fenix843mm"/>  <!-- fēnix 8 43mm -->
+            <iq:product id="fenix847mm"/>  <!-- fēnix 8 47mm / 51mm / tactix 8 47mm / 51mm / quatix 8 47mm / 51mm -->
+            <iq:product id="fenix8pro47mm"/>  <!-- fēnix 8 Pro 47mm / 51mm / MicroLED / quatix 8 Pro 47mm / 51mm -->
+            <iq:product id="fenix8solar47mm"/>  <!-- fēnix 8 Solar 47mm -->
+            <iq:product id="fenix8solar51mm"/>  <!-- fēnix 8 Solar 51mm / tactix 8 Solar 51mm -->
+            <iq:product id="fenix943mm"/>  <!-- fēnix 9 43mm -->
+            <iq:product id="fenix947mm"/>  <!-- fēnix 9 47mm / 51mm -->
+            <iq:product id="fenix9pro43mm"/>  <!-- fēnix 9 Pro 43mm -->
+            <iq:product id="fenix9pro47mm"/>  <!-- fēnix 9 Pro 47mm -->
+            <iq:product id="fenix9pro51mm"/>  <!-- fēnix 9 Pro 51mm -->
+            <iq:product id="fenix9prosolar47mm"/>  <!-- fēnix 9 Pro Solar 47mm -->
+            <iq:product id="fenix9prosolar51mm"/>  <!-- fēnix 9 Pro Solar 51mm -->
+            <iq:product id="fenixchronos"/>  <!-- fēnix Chronos -->
+            <iq:product id="fenixe"/>  <!-- fēnix E -->
+            <iq:product id="fr165"/>  <!-- Forerunner 165 -->
+            <iq:product id="fr165m"/>  <!-- Forerunner 165 Music -->
+            <iq:product id="fr170"/>  <!-- Forerunner 170 -->
+            <iq:product id="fr170m"/>  <!-- Forerunner 170 Music -->
+            <iq:product id="fr245"/>  <!-- Forerunner 245 -->
+            <iq:product id="fr245m"/>  <!-- Forerunner 245 Music -->
+            <iq:product id="fr255"/>  <!-- Forerunner 255 -->
+            <iq:product id="fr255m"/>  <!-- Forerunner 255 Music -->
+            <iq:product id="fr255s"/>  <!-- Forerunner 255s -->
+            <iq:product id="fr255sm"/>  <!-- Forerunner 255s Music -->
+            <iq:product id="fr265"/>  <!-- Forerunner 265 -->
+            <iq:product id="fr265s"/>  <!-- Forerunner 265s -->
+            <iq:product id="fr55"/>  <!-- Forerunner 55 -->
+            <iq:product id="fr57042mm"/>  <!-- Forerunner 570 42mm -->
+            <iq:product id="fr57047mm"/>  <!-- Forerunner 570 47mm -->
+            <iq:product id="fr645"/>  <!-- Forerunner 645 -->
+            <iq:product id="fr645m"/>  <!-- Forerunner 645 Music -->
+            <iq:product id="fr70"/>  <!-- Forerunner 70 -->
+            <iq:product id="fr745"/>  <!-- Forerunner 745 -->
+            <iq:product id="fr935"/>  <!-- Forerunner 935 -->
+            <iq:product id="fr945"/>  <!-- Forerunner 945 -->
+            <iq:product id="fr945lte"/>  <!-- Forerunner 945 LTE -->
+            <iq:product id="fr955"/>  <!-- Forerunner 955 / Solar -->
+            <iq:product id="fr965"/>  <!-- Forerunner 965 -->
+            <iq:product id="fr970"/>  <!-- Forerunner 970 -->
+            <iq:product id="instinct2"/>  <!-- Instinct 2 / Solar / Dual Power / dēzl Edition -->
+            <iq:product id="instinct2s"/>  <!-- Instinct 2S / Solar / Dual Power -->
+            <iq:product id="instinct2x"/>  <!-- Instinct 2X Solar -->
+            <iq:product id="instinct3amoled45mm"/>  <!-- Instinct 3 AMOLED 45mm -->
+            <iq:product id="instinct3amoled50mm"/>  <!-- Instinct 3 AMOLED 50mm -->
+            <iq:product id="instinct3solar45mm"/>  <!-- Instinct 3 Solar / Solar Tactical 45mm / 50mm -->
+            <iq:product id="instinctcrossover"/>  <!-- Instinct Crossover -->
+            <iq:product id="instinctcrossoveramoled"/>  <!-- Instinct Crossover AMOLED -->
+            <iq:product id="instincte40mm"/>  <!-- Instinct E 40mm -->
+            <iq:product id="instincte45mm"/>  <!-- Instinct E 45mm -->
+            <iq:product id="legacyherocaptainmarvel"/>  <!-- Captain Marvel -->
+            <iq:product id="legacyherofirstavenger"/>  <!-- First Avenger -->
+            <iq:product id="legacysagadarthvader"/>  <!-- Darth Vader -->
+            <iq:product id="legacysagarey"/>  <!-- Rey -->
+            <iq:product id="marq2"/>  <!-- MARQ (Gen 2) Athlete / Adventurer / Captain / Golfer / Carbon Edition / Commander - Carbon Edition -->
+            <iq:product id="marq2aviator"/>  <!-- MARQ (Gen 2) Aviator -->
+            <iq:product id="marq3"/>  <!-- MARQ (Gen 3) Athlete / Adventurer / Aviator / Commander / Golfer / Diver -->
+            <iq:product id="marqadventurer"/>  <!-- MARQ Adventurer -->
+            <iq:product id="marqathlete"/>  <!-- MARQ Athlete -->
+            <iq:product id="marqaviator"/>  <!-- MARQ Aviator -->
+            <iq:product id="marqcaptain"/>  <!-- MARQ Captain / MARQ Captain: American Magic Edition -->
+            <iq:product id="marqcommander"/>  <!-- MARQ Commander -->
+            <iq:product id="marqdriver"/>  <!-- MARQ Driver -->
+            <iq:product id="marqexpedition"/>  <!-- MARQ Expedition -->
+            <iq:product id="marqgolfer"/>  <!-- MARQ Golfer -->
+            <iq:product id="venu"/>  <!-- Venu -->
+            <iq:product id="venu2"/>  <!-- Venu 2 -->
+            <iq:product id="venu2plus"/>  <!-- Venu 2 Plus -->
+            <iq:product id="venu2s"/>  <!-- Venu 2S -->
+            <iq:product id="venu3"/>  <!-- Venu 3 -->
+            <iq:product id="venu3s"/>  <!-- Venu 3S -->
+            <iq:product id="venu441mm"/>  <!-- Venu 4 41mm -->
+            <iq:product id="venu445mm"/>  <!-- Venu 4 45mm / D2 Air X15 -->
+            <iq:product id="venud"/>  <!-- Venu Mercedes-Benz Collection -->
+            <iq:product id="venusq"/>  <!-- Venu Sq -->
+            <iq:product id="venusq2"/>  <!-- Venu Sq 2 -->
+            <iq:product id="venusq2m"/>  <!-- Venu Sq 2 Music -->
+            <iq:product id="venusqm"/>  <!-- Venu Sq. Music Edition -->
+            <iq:product id="venux1"/>  <!-- Venu X1 -->
+            <iq:product id="vivoactive3"/>  <!-- vívoactive 3 -->
+            <iq:product id="vivoactive3d"/>  <!-- vívoactive 3 Mercedes-Benz Collection -->
+            <iq:product id="vivoactive3m"/>  <!-- vívoactive 3 Music -->
+            <iq:product id="vivoactive3mlte"/>  <!-- vívoactive 3 Music LTE -->
+            <iq:product id="vivoactive4"/>  <!-- vívoactive 4 -->
+            <iq:product id="vivoactive4s"/>  <!-- vívoactive 4S -->
+            <iq:product id="vivoactive5"/>  <!-- vívoactive 5 -->
+            <iq:product id="vivoactive6"/>  <!-- vívoactive 6 -->
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="Fit"/>
+            <iq:uses-permission id="FitContributor"/>
+            <iq:uses-permission id="Positioning"/>
+            <iq:uses-permission id="Sensor"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

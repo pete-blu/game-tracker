@@ -1,14 +1,81 @@
 # Garmin Score
 
-A Connect IQ data field that keeps score during any game with two sides:
-Ultimate, soccer, hockey, lacrosse and more. It runs inside your watch's
-built-in activity, so heart rate, distance, time and the rest keep recording
-as normal. The score shows on a data screen and is saved with the activity.
+Keep score of a game with two sides (Ultimate, soccer, hockey, lacrosse and
+more) on a Garmin watch. The score is saved with the activity in Garmin
+Connect.
 
-## How you use it during a game
+There are two ways to use it. Pick whichever suits you, or install both:
 
-Connect IQ data fields only learn about one button: **LAP** (on most watches
-the lower-right button, also called BACK). Everything is done with LAP presses:
+|                         | **Watch app** (recommended)                         | **Data field**                                          |
+|-------------------------|-----------------------------------------------------|---------------------------------------------------------|
+| How you start it        | Open **Garmin Score** from the apps list            | Start your usual built-in activity (e.g. Ultimate)      |
+| Scoring                 | **UP** = Us, **DOWN** = Them, **BACK** = undo       | **LAP** once = Us, twice = Them, 3 times = undo         |
+| Reliability             | One button per action, nothing to time              | Quick presses can be miscounted while the lap screen is up |
+| Lap screen / lap buzz   | None                                                | Shows on every press (Garmin's, can't be turned off)    |
+| Data screens            | One screen: score, timer, heart rate, distance, steps, time of day | All of your activity's own data screens |
+| Devices                 | 134 watches                                         | 156 watches and Edge bike computers                     |
+| Folder                  | `watchapp/`                                         | `datafield/`                                            |
+
+---
+
+## The watch app
+
+### Starting a game
+
+1. Open the apps list (press **START** on most watches) and choose
+   **Garmin Score**.
+2. The ready screen shows the sport and GPS status. Wait for **GPS ready**
+   if you're playing outdoors.
+3. Press **START**. The watch buzzes and the timer starts.
+
+### During the game
+
+| Button                    | What happens                                        | Vibration        |
+|---------------------------|-----------------------------------------------------|------------------|
+| **UP**                    | +1 Us                                               | 1 short buzz     |
+| **DOWN**                  | +1 Them                                             | 2 short buzzes   |
+| **BACK**                  | Undo: −1 from whichever team scored last            | 1 long buzz      |
+| **START**                 | Pause, then choose **Resume**, **Save** or **Discard** | 1 buzz        |
+
+The screen shows:
+- time of day, at the top
+- the score
+- the activity timer, which turns yellow while paused
+- heart rate, distance and steps, in a row along the bottom
+
+**Saving:** press **START**, then choose **Save**. The menu shows the final
+score. The watch buzzes three times. Press **BACK** to close the app. The
+activity syncs to Garmin Connect like any other.
+
+**Watches without UP/DOWN buttons** (Venu, vivoactive): tap the **left half**
+of the screen for Us and the **right half** for Them. Swipe right to undo.
+
+### Settings on the watch
+
+Before pressing START, hold **UP** (or press **MENU**) to open the settings:
+
+- **Sport:** Ultimate (default), Soccer, Basketball, Hockey, Lacrosse, Rugby,
+  Volleyball or Team Sport. The game is saved in Garmin Connect as that sport.
+- **Location:** **Outdoor (GPS)** for distance from GPS, or **Indoor** to turn
+  GPS off.
+
+Your choices are remembered for next time.
+
+### Good to know
+
+- **Steps** count everything since you pressed START, including while paused.
+- **Distance** comes from GPS. With **Indoor** selected, distance may stay at
+  `--` or 0, depending on the watch.
+- If the watch closes the app mid-game (for example, the battery runs very
+  low), the game is saved rather than lost.
+
+---
+
+## The data field
+
+It runs inside the watch's built-in activity, so all of your normal data
+screens stay. The score is driven by **LAP** presses, because that's the only
+button Garmin lets a data field hear:
 
 | Press LAP             | What happens                                  | Vibration          |
 |-----------------------|-----------------------------------------------|--------------------|
@@ -16,106 +83,100 @@ the lower-right button, also called BACK). Everything is done with LAP presses:
 | twice, quickly        | **+1 Them**                                   | 2 short buzzes     |
 | 3 times, quickly      | **Undo**: −1 from whichever team scored last  | 1 long buzz        |
 
-"Quickly" means each press comes within 1.5 seconds of the one before. You can
-change that time in the settings. The score updates shortly after your last
-press. Until then, dots at the bottom of the field show how many presses it
-has counted.
+"Quickly" means each press comes within **2.5 seconds** of the one before.
+You can change that time in the settings. The score updates once that time
+has passed after your last press. Until then, dots at the bottom of the field
+show how many presses it has counted.
 
-Every LAP press also starts a new lap in the activity. That's expected, and it
-roughly gives you one lap per point.
+**Limits you should know about:**
+- Every press also makes the watch show its own lap screen, buzz, and
+  (unless turned off) announce the lap. Apps can't turn that screen off. The
+  lap buzz gets mixed in with the score buzzes.
+- Quick double and triple presses can be miscounted while the lap screen is up.
+- Every press also adds a lap to the activity.
 
-The score starts at 0–0 for each new activity. If the field restarts during a
-game, it picks the score back up. It resets when you save or discard the
-activity.
+If any of that bothers you, use the watch app instead.
 
-> ⚠️ **Turn Auto Lap off.** If an activity has Auto Lap on (for example, a lap
-> every 1 km), each automatic lap looks exactly like a LAP press and adds a
-> point to Us. The field can't tell them apart. Turn Auto Lap off in every
-> activity you use this field in. Also make sure the activity's **Lap Key**
-> setting is on.
+**Auto Lap:**
+- On newer watches (Connect IQ 5.2.2 or later, including the fenix 8), the
+  field ignores Auto Lap and other automatic laps, and only LAP presses count.
+- On older watches, an automatic lap looks exactly like a press, so turn
+  **Auto Lap off** in every activity you use the field in.
 
-### Which sports it suits
+### Turning off the spoken lap announcement
 
-- **Works well:** sports scored one point or goal at a time, such as Ultimate
-  (indoor and outdoor), soccer, futsal, hockey, lacrosse, water polo, handball
-  and dodgeball.
-- **Awkward:** sports with mixed point values, such as basketball, rugby and
-  American football. Every press is worth 1 point.
-- **Not suited:** sports scored in sets, such as tennis, volleyball and
-  pickleball.
+In the Garmin Connect phone app, go to **Devices → your watch → Audio Prompts**
+and turn off **Lap Alert**.
 
-## Settings
+### Adding it to an activity
 
-| Setting                                   | Default | Notes                                   |
-|-------------------------------------------|---------|-----------------------------------------|
-| Your team name                            | US      | Up to 8 characters, shown above the score |
-| Opponent name                             | THEM    | Up to 8 characters                      |
-| Time allowed between quick LAP presses    | 1.5 s   | 1.0, 1.5, 2.0 or 2.5 seconds            |
-| Vibrate to confirm                        | On      |                                         |
+On the watch, for each activity you want it in:
+1. Open the activity's settings, then **Data Screens → Add New**.
+2. Choose a layout. **1 field** gives a big full-screen scoreboard.
+3. Pick **Connect IQ → Garmin Score**.
+4. Check that **Lap Key** is on.
+
+---
+
+## Settings (phone app or Garmin Express)
+
+| Setting                                | App | Field | Default |
+|----------------------------------------|-----|-------|---------|
+| Your team name (up to 8 characters)    | ✓   | ✓     | US      |
+| Opponent name (up to 8 characters)     | ✓   | ✓     | THEM    |
+| Vibrate to confirm                     | ✓   | ✓     | On      |
+| Time allowed between quick LAP presses |     | ✓     | 2.5 s (1.5 to 3.5 s) |
 
 **If you installed from the Connect IQ Store,** change these in the Connect IQ
-phone app (or Garmin Express): open **Garmin Score**, then **Settings**.
+phone app: open **Garmin Score**, then **Settings**.
 
-**If you sideloaded it** (copied the `.prg` yourself), the phone app can't
-reach its settings. Edit the defaults in
-`resources/settings/properties.xml`, then build and copy it again.
+**If you sideloaded it** (copied the `.prg` yourself), the phone can't reach
+the settings. Edit `resources/settings/properties.xml` in the app's folder,
+then build and copy it again.
 
 ## What gets saved to Garmin Connect
 
-The field writes these values into the activity's FIT file:
+Both versions write the same values into the activity's FIT file:
 
 - **Final Score - Us** and **Final Score - Them** appear in the activity's stats.
 - **Score - Us** and **Score - Them** charts show how the score moved through
   the game.
 
-> **Activity notes:** Connect IQ apps can't write the activity's notes,
+> **Activity notes:** Connect IQ apps can't write an activity's notes,
 > description or title. Garmin doesn't provide a way to do that. The final
 > score appears in the stats instead, and you can copy it into the notes
 > yourself if you want it there.
 
+---
+
 ## Supported devices
 
-The app supports **156 Garmin devices**: every Connect IQ device that has a
-LAP button (or a BACK button that marks laps during an activity) and can run
-this kind of data field. The list in `manifest.xml` was generated from the
-device files in Garmin's SDK Manager and grouped by family:
+Both lists were generated from the device files in Garmin's SDK Manager.
 
-| Family | Devices |
-|---|---|
-| fenix / tactix / quatix / epix / enduro | 40 |
-| Forerunner | 26 |
-| Edge bike computers | 23 |
-| Venu | 14 |
-| MARQ | 11 |
-| Instinct | 10 |
-| D2 | 9 |
-| Approach | 7 |
-| Descent | 7 |
-| vivoactive | 5 |
-| Legacy Hero / Saga | 4 |
+**Watch app: 134 watches.** These are watches that run Connect IQ apps on
+Connect IQ 3.0 or newer and have UP/DOWN buttons or a touch screen. That
+includes the fenix 5 and later, epix, enduro, Forerunner 55 and later, Venu,
+vivoactive 3 and later, Instinct, MARQ, Descent, Approach and D2.
 
-**Where LAP is:**
-- On 5-button watches (fenix, Forerunner, Instinct and others), it's the
-  lower-right BACK button.
-- On 2-button watches (Venu, vivoactive), it's the lower button.
-- Edge bike computers have a dedicated LAP key.
+Left out:
+- Edge bike computers and handheld GPS units
+- watches too old for the app (fenix 3, Forerunner 230/235/630/735XT/920XT,
+  vivoactive HR and the like)
 
-**Left out:**
-- handheld GPS units (GPSMAP, Oregon, Montana, Rino, eTrex)
+**Data field: 156 devices.** These are devices that run Connect IQ data fields
+on Connect IQ 2.4 or newer and have a LAP button, or a BACK button that marks
+laps during an activity. That includes Edge bike computers.
+
+Left out:
+- handheld GPS units
 - single-button watches (vivoactive 3)
-- the Forerunner 45 and Swim 2, which can't run data fields
-- watches older than Connect IQ 2.4 (fenix 3, Forerunner 230/235/630/920XT
-  and the like)
+- watches older than Connect IQ 2.4
 
-The app compiles cleanly for all 156. It hasn't been run on real hardware
-other than what you test yourself. The 35 oldest supported devices give a data
-field only 32 KB of memory. The app is small (about 19 KB as built), so it
-should fit, but that hasn't been measured on a device.
+Both apps compile cleanly for every device on their lists. Neither has been
+run on real hardware except your fenix 8 (the data field, which works on it).
 
-To change the list, run **Monkey C: Edit Products** in VS Code.
-
-The layout adjusts to any screen size or shape, and to full-screen or smaller
-data field slots.
+To change a list, open that app's folder in VS Code and run **Monkey C: Edit
+Products**.
 
 ---
 
@@ -125,92 +186,78 @@ data field slots.
 
 1. Install **[Visual Studio Code](https://code.visualstudio.com/)**.
 2. Install the **Connect IQ SDK Manager** from
-   <https://developer.garmin.com/connect-iq/sdk/>. Open it, sign in with your
-   Garmin account, download the latest SDK, and on the **Devices** tab download
-   your watch model.
+   <https://developer.garmin.com/connect-iq/sdk/>. Sign in, download the
+   latest SDK, and on the **Devices** tab download your watch.
 3. In VS Code, install the **Monkey C** extension (by Garmin).
 4. In VS Code, open the command palette (`Ctrl/Cmd+Shift+P`), run
    **Monkey C: Verify Installation**, and let it create a **developer key**
-   when it asks. Keep that key file. You need it to build updates later, and
-   it must **never** be committed to git (the `.gitignore` already excludes it).
-
-### Get the code
-
-```bash
-git clone https://github.com/<your-username>/garmin-score.git
-```
-
-Then in VS Code use **File → Open Folder…** and pick the `garmin-score` folder.
+   when it asks. Keep that key file. You need it for every future build, and
+   it must **never** be committed to git (`.gitignore` already excludes it).
 
 ### Build
 
-1. Command palette, then **Monkey C: Build for Device**.
-2. Pick your watch and an output folder. You get a file named
-   `garmin-score.prg`.
+1. Get the code:
 
-### Try it in the simulator first (optional)
+   ```bash
+   git clone https://github.com/<your-username>/garmin-score.git
+   ```
 
-Command palette, then **Monkey C: Run**. In the simulator, use
-**Simulation → Data Fields → Timer → Start**, then **Lap** from the same menu
-to test single, double and triple presses. To test the settings, use **File →
-Edit Persistent Storage → Edit Application.Properties data**.
+2. In VS Code use **File → Open Folder…** and open **`garmin-score/watchapp`**
+   for the watch app, or **`garmin-score/datafield`** for the data field. Open
+   the app's own folder, not the top-level `garmin-score` folder.
+3. Command palette, then **Monkey C: Build for Device**. Pick your watch.
+4. **Rename the output** so the two apps don't overwrite each other on the
+   watch, e.g. `garmin-score-app.prg` and `garmin-score-field.prg`.
+
+### Try it in the simulator (optional)
+
+Command palette, then **Monkey C: Run**.
+- **Watch app:** click the simulated watch's buttons.
+- **Data field:** use **Simulation → Data Fields → Timer → Start**, then
+  **Lap** from the same menu.
 
 ### Run the tests (optional)
 
-`source/GarminScoreTests.mc` holds automated tests for the scoring logic:
-single, double and triple presses, undo, reset, and picking the score back up
-after a restart. In VS Code, run **Monkey C: Run Tests** from the command
-palette. Tests are only built into test runs, never into the app you install.
+`datafield/source/GarminScoreTests.mc` tests the data field's scoring logic:
+single, double and triple presses, undo, reset, picking the score back up
+after a restart, and ignoring Auto Lap. Open the `datafield` folder and run
+**Monkey C: Run Tests**.
 
 ### Install on the watch (sideloading)
 
-1. Plug the watch into your computer with the USB cable.
+1. Plug the watch into your computer.
    - **Windows:** it appears in File Explorer as a device.
-   - **Mac:** most recent Garmin watches use MTP, which macOS doesn't open on
-     its own. Use [OpenMTP](https://openmtp.ganeshrvel.com/) (free) to browse it.
-2. Copy `garmin-score.prg` into the watch's **`GARMIN/APPS`** folder.
+   - **Mac:** use [OpenMTP](https://openmtp.ganeshrvel.com/). Quit Garmin
+     Express first, because it holds onto the watch.
+2. Copy the `.prg` file(s) into **`GARMIN/APPS`**.
 3. Eject the watch and unplug it. It loads the app on its own.
-
-### Add it to an activity
-
-On the watch, for each activity you want it in (Ultimate, Soccer, …):
-
-1. Press **START**, scroll to the activity, and open its settings
-   (hold **MENU** on most watches).
-2. Go to **Data Screens → Add New → Custom data** (or edit an existing screen).
-3. Choose **1 field** for a big full-screen scoreboard, or put it in one cell
-   of a screen you already use.
-4. For that field choose **Connect IQ → Garmin Score**.
-5. Check that **Auto Lap is off** and **Lap Key is on** for that activity.
-
-Menu names differ a little between watches and firmware versions, but it is
-always under the activity's **Data Screens** settings.
 
 ### Updating later
 
-Pull the new code, build again with the **same developer key**, and copy the
-new `.prg` over the old one in `GARMIN/APPS`.
+Build again with the **same developer key** and copy the new `.prg` over the
+old one.
 
 ---
 
-## Sharing it with others: the Connect IQ Store
+## Sharing it: the Connect IQ Store
 
-Publishing is free, and other people can then install it from the Connect IQ
-phone app, with no VS Code or USB needed. They can also change the settings
-from the phone.
+Publishing is free. Other people can then install from the Connect IQ phone
+app, with no VS Code or USB needed, and change the settings from their phone.
+The watch app and data field are published as **two separate store listings**.
 
-1. In VS Code, run **Monkey C: Export Project**. This builds a `.iq` package
-   for every watch in the manifest. You need each of those watches downloaded
-   in the SDK Manager first.
+For each app:
+1. Open its folder in VS Code and run **Monkey C: Export Project**. This
+   builds a `.iq` file for every device in the manifest. Each device must be
+   downloaded in the SDK Manager first.
 2. Sign in at <https://apps.garmin.com/developer/> and choose **Upload an App**.
-3. Upload the `.iq` file, then add a description, screenshots (the simulator
-   can take them), category (**Data Fields**) and an icon.
+3. Upload the `.iq` file. Then add a description, screenshots (the simulator
+   can take them), a category (**Apps** or **Data Fields**) and an icon.
 4. Garmin reviews it, usually within a few days.
 
 > **About the name:** Garmin's store rules may not allow an app named with the
-> "Garmin" trademark. If the review rejects the name, change `AppName` in
-> `resources/strings/strings.xml` (for example to "Game Score") and upload
-> again. Sideloaded copies are not affected.
+> "Garmin" trademark. If the review rejects the name, change `AppName` in that
+> app's `resources/strings/strings.xml` (for example to "Game Score") and
+> upload again. Sideloaded copies are not affected.
 
 Use the **same developer key** for every upload. The store refuses updates
 signed with a different key.
@@ -220,13 +267,18 @@ signed with a different key.
 ## Project layout
 
 ```
-manifest.xml                              app id, supported watches, permissions
-monkey.jungle                             build config
-source/GarminScoreApp.mc                  app entry point, reloads settings when they change
-source/GarminScoreView.mc                 all the logic: LAP handling, drawing, FIT output
-source/GarminScoreTests.mc                unit tests (test builds only)
-resources/settings/properties.xml         setting default values
-resources/settings/settings.xml           settings screen shown in the phone app
-resources/fitcontributions/...xml         how the saved score appears in Garmin Connect
-resources/strings, resources/drawables    text and the launcher icon
+watchapp/                         the watch app
+  manifest.xml                    app id, supported watches, permissions
+  source/GarminScoreApp.mc        app entry point
+  source/Game.mc                  the game: recording, score, undo, stats, GPS
+  source/ScoreView.mc             the screen
+  source/ScoreDelegate.mc         buttons, touch, pause and settings menus
+  resources/                      strings, settings, icon, Garmin Connect labels
+
+datafield/                        the data field
+  manifest.xml                    app id, supported devices, permissions
+  source/GarminScoreApp.mc        app entry point, reloads settings
+  source/GarminScoreView.mc       LAP handling, drawing, FIT output
+  source/GarminScoreTests.mc      unit tests (test builds only)
+  resources/                      strings, settings, icon, Garmin Connect labels
 ```

@@ -7,10 +7,11 @@
     </setting>
     <setting propertyKey="@Properties.pressWindow" title="@Strings.SettingWindow">
         <settingConfig type="list">
-            <listEntry value="1000">@Strings.Window1000</listEntry>
             <listEntry value="1500">@Strings.Window1500</listEntry>
             <listEntry value="2000">@Strings.Window2000</listEntry>
             <listEntry value="2500">@Strings.Window2500</listEntry>
+            <listEntry value="3000">@Strings.Window3000</listEntry>
+            <listEntry value="3500">@Strings.Window3500</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.vibrate" title="@Strings.SettingVibrate">

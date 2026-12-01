@@ -17,14 +17,15 @@ import Toybox.WatchUi;
 //!   3+ quick presses   -> undo (-1 from whichever team scored last)
 //!
 //! Presses count as "quick" if each comes within the press window (a setting,
-//! 1.5 s by default) of the previous one. The watch vibrates once / twice /
+//! 2.5 s by default) of the previous one. The watch vibrates once / twice /
 //! long to confirm.
 //!
-//! NOTE: Auto Lap also triggers onTimerLap() and cannot be told apart from a
-//! button press, so Auto Lap must be off in the activity this field is used in.
+//! Auto Lap: on newer devices (Connect IQ 5.2.2+, e.g. fenix 8) the watch says
+//! what caused each lap, and anything other than a button press is ignored.
+//! On older devices Auto Lap looks exactly like a press, so it must be off.
 class GarminScoreView extends WatchUi.DataField {
 
-    const DEFAULT_WINDOW_MS = 1500;
+    const DEFAULT_WINDOW_MS = 2500;
 
     const STORE_US = "us";
     const STORE_THEM = "them";
@@ -85,7 +86,7 @@ class GarminScoreView extends WatchUi.DataField {
         _themName = readName("themName", "THEM");
 
         var w = readProperty("pressWindow");
-        _windowMs = (w instanceof Number && w >= 500 && w <= 5000) ? w : DEFAULT_WINDOW_MS;
+        _windowMs = (w instanceof Number && w >= 500 && w <= 6000) ? w : DEFAULT_WINDOW_MS;
 
         var v = readProperty("vibrate");
         _vibrate = (v instanceof Boolean) ? v : true;
@@ -109,7 +110,23 @@ class GarminScoreView extends WatchUi.DataField {
 
     // ---- Activity timer events ------------------------------------------
 
+    //! Newer devices call this instead of onTimerLap() and say what caused the
+    //! lap. Only count LAP button presses (trigger 0 = LAP_TRIGGER_MANUAL);
+    //! ignore Auto Lap and every other automatic lap.
+    function onTimerLap2(trigger) as Boolean {
+        var t = (trigger instanceof Dictionary) ? trigger[:lapTrigger] : null;
+        if (t == null || t == 0) {
+            countPress();
+        }
+        return true;
+    }
+
+    //! Older devices: every lap, including Auto Lap, arrives here.
     function onTimerLap() as Void {
+        countPress();
+    }
+
+    hidden function countPress() as Void {
         _pending += 1;
         _lastPress = System.getTimer();
         WatchUi.requestUpdate();

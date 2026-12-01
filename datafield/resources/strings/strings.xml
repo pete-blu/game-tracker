@@ -14,9 +14,10 @@
     <string id="SettingUsName">Your team name</string>
     <string id="SettingThemName">Opponent name</string>
     <string id="SettingWindow">Time allowed between quick LAP presses</string>
-    <string id="Window1000">1.0 seconds</string>
-    <string id="Window1500">1.5 seconds (default)</string>
+    <string id="Window1500">1.5 seconds</string>
     <string id="Window2000">2.0 seconds</string>
-    <string id="Window2500">2.5 seconds</string>
+    <string id="Window2500">2.5 seconds (default)</string>
+    <string id="Window3000">3.0 seconds</string>
+    <string id="Window3500">3.5 seconds</string>
     <string id="SettingVibrate">Vibrate to confirm</string>
 </strings>

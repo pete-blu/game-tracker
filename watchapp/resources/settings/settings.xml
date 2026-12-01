@@ -1,0 +1,11 @@
+<settings>
+    <setting propertyKey="@Properties.usName" title="@Strings.SettingUsName" prompt="@Strings.SettingUsName">
+        <settingConfig type="alphaNumeric" maxLength="8" />
+    </setting>
+    <setting propertyKey="@Properties.themName" title="@Strings.SettingThemName" prompt="@Strings.SettingThemName">
+        <settingConfig type="alphaNumeric" maxLength="8" />
+    </setting>
+    <setting propertyKey="@Properties.vibrate" title="@Strings.SettingVibrate">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

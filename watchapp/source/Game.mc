@@ -1,0 +1,345 @@
+import Toybox.Activity;
+import Toybox.ActivityMonitor;
+import Toybox.ActivityRecording;
+import Toybox.Application;
+import Toybox.Attention;
+import Toybox.FitContributor;
+import Toybox.Lang;
+import Toybox.Position;
+import Toybox.Sensor;
+import Toybox.System;
+
+//! Sports the app can record as. Each entry: [name, FIT sport, FIT sub-sport].
+//! FIT numbers are used directly so older devices (whose API predates some of
+//! the named constants) record the same sport types.
+//!   70 = team sport, 92 = ultimate sub-sport, 7 = soccer, 6 = basketball,
+//!   73 = hockey, 74 = lacrosse, 72 = rugby, 75 = volleyball, 0 = generic.
+const SPORTS = [
+    ["Ultimate", 70, 92],
+    ["Soccer", 7, 0],
+    ["Basketball", 6, 0],
+    ["Hockey", 73, 0],
+    ["Lacrosse", 74, 0],
+    ["Rugby", 72, 0],
+    ["Volleyball", 75, 0],
+    ["Team Sport", 70, 0]
+];
+
+enum GameState {
+    STATE_READY,      // app open, activity not started
+    STATE_RUNNING,    // recording
+    STATE_PAUSED,     // timer stopped, can resume / save / discard
+    STATE_SAVED,      // finished and saved
+    STATE_DISCARDED   // finished and thrown away
+}
+
+//! Everything about one game: the activity recording, the score and the stats.
+class Game {
+
+    const SCORED_US = 1;
+    const SCORED_THEM = 2;
+
+    var state as GameState = STATE_READY;
+    var us as Number = 0;
+    var them as Number = 0;
+    hidden var _history as Array<Number> = [] as Array<Number>;
+
+    // Settings
+    var sportIndex as Number = 0;
+    var useGps as Boolean = true;
+    var usName as String = "US";
+    var themName as String = "THEM";
+    hidden var _vibrate as Boolean = true;
+
+    // GPS status: one of Position.QUALITY_* (or -1 before any fix)
+    var gpsQuality as Number = -1;
+
+    hidden var _session as ActivityRecording.Session?;
+    hidden var _fitUs as FitContributor.Field?;
+    hidden var _fitThem as FitContributor.Field?;
+    hidden var _fitFinalUs as FitContributor.Field?;
+    hidden var _fitFinalThem as FitContributor.Field?;
+
+    // Steps taken since the game started (handles the daily count resetting at midnight).
+    hidden var _stepBase as Number = 0;
+    hidden var _stepOffset as Number = 0;
+    hidden var _lastSteps as Number = 0;
+
+    function initialize() {
+        var s = Application.Storage.getValue("sport");
+        if (s instanceof Number && s >= 0 && s < SPORTS.size()) {
+            sportIndex = s;
+        }
+        var g = Application.Storage.getValue("gps");
+        if (g instanceof Boolean) {
+            useGps = g;
+        }
+        loadProperties();
+        Sensor.setEnabledSensors([Sensor.SENSOR_HEARTRATE] as Array<Sensor.SensorType>);
+        startGps();
+    }
+
+    function loadProperties() as Void {
+        usName = readName("usName", "US");
+        themName = readName("themName", "THEM");
+        var v = readProperty("vibrate");
+        _vibrate = (v instanceof Boolean) ? v : true;
+    }
+
+    // ---- Settings (changed from the watch before a game starts) --------------
+
+    function sportName() as String {
+        return SPORTS[sportIndex][0] as String;
+    }
+
+    function nextSport() as Void {
+        sportIndex = (sportIndex + 1) % SPORTS.size();
+        Application.Storage.setValue("sport", sportIndex);
+    }
+
+    function toggleGps() as Void {
+        useGps = !useGps;
+        Application.Storage.setValue("gps", useGps);
+        if (useGps) {
+            startGps();
+        } else {
+            stopGps();
+        }
+    }
+
+    // ---- GPS ----------------------------------------------------------------
+
+    function startGps() as Void {
+        if (useGps) {
+            Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
+        }
+    }
+
+    function stopGps() as Void {
+        Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition));
+        gpsQuality = -1;
+    }
+
+    function onPosition(info as Position.Info) as Void {
+        gpsQuality = info.accuracy;
+    }
+
+    // ---- Activity lifecycle -------------------------------------------------
+
+    function isActive() as Boolean {
+        return state == STATE_RUNNING || state == STATE_PAUSED;
+    }
+
+    function start() as Void {
+        if (state == STATE_PAUSED) {
+            resume();
+            return;
+        }
+        if (state != STATE_READY) {
+            return;
+        }
+        var sport = SPORTS[sportIndex];
+        _session = ActivityRecording.createSession({
+            :name => sport[0] as String,
+            :sport => sport[1] as Activity.Sport,
+            :subSport => sport[2] as Activity.SubSport
+        });
+        var session = _session as ActivityRecording.Session;
+        _fitUs = session.createField("score_us", 0, FitContributor.DATA_TYPE_UINT8,
+            { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
+        _fitThem = session.createField("score_them", 1, FitContributor.DATA_TYPE_UINT8,
+            { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
+        _fitFinalUs = session.createField("final_us", 2, FitContributor.DATA_TYPE_UINT8,
+            { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "pts" });
+        _fitFinalThem = session.createField("final_them", 3, FitContributor.DATA_TYPE_UINT8,
+            { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "pts" });
+        writeFit();
+        session.start();
+
+        _stepBase = currentDailySteps();
+        _lastSteps = _stepBase;
+        _stepOffset = 0;
+
+        state = STATE_RUNNING;
+        buzz([[100, 400]]);
+    }
+
+    function pause() as Void {
+        if (state == STATE_RUNNING && _session != null) {
+            _session.stop();
+            state = STATE_PAUSED;
+            buzz([[100, 400]]);
+        }
+    }
+
+    function resume() as Void {
+        if (state == STATE_PAUSED && _session != null) {
+            _session.start();
+            state = STATE_RUNNING;
+            buzz([[100, 400]]);
+        }
+    }
+
+    function save() as Void {
+        var session = _session;
+        if (session == null) {
+            return;
+        }
+        writeFit();
+        if (session.isRecording()) {
+            session.stop();
+        }
+        session.save();
+        _session = null;
+        state = STATE_SAVED;
+        stopGps();
+        buzz([[100, 300], [0, 150], [100, 300], [0, 150], [100, 300]]);
+    }
+
+    function discard() as Void {
+        var session = _session;
+        if (session == null) {
+            return;
+        }
+        if (session.isRecording()) {
+            session.stop();
+        }
+        session.discard();
+        _session = null;
+        state = STATE_DISCARDED;
+        stopGps();
+    }
+
+    //! The app is being closed by the system mid-game: keep the game rather than lose it.
+    function onAppStop() as Void {
+        if (_session != null) {
+            save();
+        }
+        stopGps();
+    }
+
+    // ---- Scoring ------------------------------------------------------------
+
+    function scoreUs() as Void {
+        if (!isActive()) { return; }
+        us += 1;
+        _history.add(SCORED_US);
+        writeFit();
+        buzz([[100, 250]]);
+    }
+
+    function scoreThem() as Void {
+        if (!isActive()) { return; }
+        them += 1;
+        _history.add(SCORED_THEM);
+        writeFit();
+        buzz([[100, 200], [0, 150], [100, 200]]);
+    }
+
+    function undo() as Void {
+        if (!isActive()) { return; }
+        var n = _history.size();
+        if (n > 0) {
+            var last = _history[n - 1];
+            _history = _history.slice(0, n - 1);
+            if (last == SCORED_US && us > 0) {
+                us -= 1;
+            } else if (last == SCORED_THEM && them > 0) {
+                them -= 1;
+            }
+            writeFit();
+        }
+        buzz([[100, 900]]);
+    }
+
+    // ---- Stats ---------------------------------------------------------------
+
+    // Last values seen while the game was on, so the finished screen can show them.
+    hidden var _lastTimer as Number = 0;
+    hidden var _lastDistance as Float? = null;
+
+    //! Activity timer in milliseconds (excludes paused time).
+    function timerMs() as Number {
+        if (isActive()) {
+            var info = Activity.getActivityInfo();
+            var t = (info != null) ? info.timerTime : null;
+            if (t != null) {
+                _lastTimer = t;
+            }
+        }
+        return _lastTimer;
+    }
+
+    function heartRate() as Number? {
+        var info = Activity.getActivityInfo();
+        return (info != null) ? info.currentHeartRate : null;
+    }
+
+    //! Distance in meters, or null if there is none yet.
+    function distance() as Float? {
+        if (isActive()) {
+            var info = Activity.getActivityInfo();
+            var d = (info != null) ? info.elapsedDistance : null;
+            if (d != null) {
+                _lastDistance = d;
+            }
+        }
+        return _lastDistance;
+    }
+
+    function steps() as Number? {
+        if (state == STATE_READY) { return null; }
+        if (isActive()) {
+            var cur = currentDailySteps();
+            if (cur < _lastSteps) {
+                // Daily step count reset at midnight.
+                _stepOffset += _lastSteps - _stepBase;
+                _stepBase = 0;
+            }
+            _lastSteps = cur;
+        }
+        return _stepOffset + (_lastSteps - _stepBase);
+    }
+
+    hidden function currentDailySteps() as Number {
+        var info = ActivityMonitor.getInfo();
+        var s = (info != null) ? info.steps : null;
+        return (s != null) ? s : 0;
+    }
+
+    // ---- Helpers --------------------------------------------------------------
+
+    hidden function writeFit() as Void {
+        if (_fitUs != null) { _fitUs.setData(us); }
+        if (_fitThem != null) { _fitThem.setData(them); }
+        if (_fitFinalUs != null) { _fitFinalUs.setData(us); }
+        if (_fitFinalThem != null) { _fitFinalThem.setData(them); }
+    }
+
+    hidden function buzz(pattern as Array<Array<Number>>) as Void {
+        if (!_vibrate || !(Attention has :vibrate)) {
+            return;
+        }
+        var profile = [] as Array<Attention.VibeProfile>;
+        for (var i = 0; i < pattern.size(); i++) {
+            profile.add(new Attention.VibeProfile(pattern[i][0], pattern[i][1]));
+        }
+        Attention.vibrate(profile);
+    }
+
+    hidden function readName(key as String, fallback as String) as String {
+        var v = readProperty(key);
+        if (v instanceof String && v.length() > 0) {
+            return v.toUpper();
+        }
+        return fallback;
+    }
+
+    hidden function readProperty(key as String) as Application.Properties.ValueType or Null {
+        try {
+            return Application.Properties.getValue(key);
+        } catch (e) {
+            return null;
+        }
+    }
+}

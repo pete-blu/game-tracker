@@ -2,6 +2,7 @@ import Toybox.Activity;
 import Toybox.Application;
 import Toybox.Lang;
 import Toybox.Test;
+import Toybox.WatchUi;
 
 // Unit tests. Only compiled into test builds (monkeyc --unit-test), never into
 // the app you install. Run them from VS Code with "Monkey C: Run Tests".
@@ -98,4 +99,14 @@ function scoreSurvivesARestart(logger as Logger) as Boolean {
     if (restarted.us() != 2 || restarted.them() != 1) { return false; }
     restarted.laps(3);   // undo history came back too: undo Them -> 2-0
     return restarted.us() == 2 && restarted.them() == 0;
+}
+
+(:test)
+function autoLapsAreIgnored(logger as Logger) as Boolean {
+    var v = new TestableScoreView();
+    v.onTimerLap2({ :lapTrigger => 2 as WatchUi.DataField.LapTriggerType });   // distance Auto Lap
+    v.onTimerLap2({ :lapTrigger => 1 as WatchUi.DataField.LapTriggerType });   // time Auto Lap
+    if (v.pending() != 0) { return false; }
+    v.onTimerLap2({ :lapTrigger => 0 as WatchUi.DataField.LapTriggerType });   // LAP button
+    return v.pending() == 1;
 }
