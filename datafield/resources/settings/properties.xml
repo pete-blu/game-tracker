@@ -1,6 +1,0 @@
-<properties>
-    <property id="usName" type="string">US</property>
-    <property id="themName" type="string">THEM</property>
-    <property id="pressWindow" type="number">2500</property>
-    <property id="vibrate" type="boolean">true</property>
-</properties>
