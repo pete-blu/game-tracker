@@ -195,7 +195,7 @@ Products**.
 1. Get the code:
 
    ```bash
-   git clone https://github.com/<your-username>/score-tracker.git
+   git clone https://github.com/pete-blu/score-tracker.git
    ```
 
 2. In VS Code use **File → Open Folder…** and open **`score-tracker/watchapp`**

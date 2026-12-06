@@ -1,0 +1,54 @@
+# Connect IQ Store listing
+
+Text to paste into the store's upload form. Edit freely.
+
+## App name
+
+Score Tracker
+
+## Category
+
+Apps (watch app)
+
+## Short description
+
+Keep score of Ultimate, soccer and other team sports while recording your activity.
+
+## Description
+
+Keep the score of your game on your wrist while the watch records your
+activity: time, heart rate, distance, steps and GPS track.
+
+HOW IT WORKS
+- Open Score Tracker, pick the sport and Outdoor or Indoor. Recording starts
+  straight away.
+- UP = +1 for your team, DOWN = +1 for the other team, BACK = undo.
+- Touch watches: tap the left or right side to score, double-tap to take a
+  point off.
+- START pauses, with Resume / Save / Discard.
+
+ONE SCREEN, EVERYTHING YOU NEED
+Score, activity timer, heart rate, distance, steps and time of day.
+
+FORGOT TO STOP?
+If you start driving (or stop moving for 15 minutes) while the game is still
+recording, the app pauses the activity and asks if you want to save it.
+
+AFTER THE GAME
+Outdoor games show your GPS track, on the map on watches that have maps.
+
+SPORTS
+Ultimate (saved as a run, so it shows up properly on Strava), Soccer,
+Basketball, Hockey, Lacrosse, Rugby, Volleyball, Team Sport.
+
+SCORE IN GARMIN CONNECT
+The final score and a score chart appear in the activity in Garmin Connect.
+
+SETTINGS
+Team names, vibration, and the driving / not-moving warning.
+
+Note: Garmin doesn't let apps set an activity's title or notes.
+
+## What's new (first version)
+
+First release.
