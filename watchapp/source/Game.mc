@@ -76,7 +76,6 @@ class Game {
         }
         loadProperties();
         Sensor.setEnabledSensors([Sensor.SENSOR_HEARTRATE] as Array<Sensor.SensorType>);
-        startGps();
     }
 
     function loadProperties() as Void {
@@ -92,13 +91,20 @@ class Game {
         return SPORTS[sportIndex][0] as String;
     }
 
-    function nextSport() as Void {
-        sportIndex = (sportIndex + 1) % SPORTS.size();
+    function locationName() as String {
+        return useGps ? "Outdoor" : "Indoor";
+    }
+
+    //! Picked from the sport list when the app opens.
+    function chooseSport(index as Number) as Void {
+        sportIndex = index;
         Application.Storage.setValue("sport", sportIndex);
     }
 
-    function toggleGps() as Void {
-        useGps = !useGps;
+    //! Picked right after the sport. Outdoor turns GPS on so it can get a fix
+    //! while you wait on the ready screen.
+    function chooseLocation(outdoor as Boolean) as Void {
+        useGps = outdoor;
         Application.Storage.setValue("gps", useGps);
         if (useGps) {
             startGps();

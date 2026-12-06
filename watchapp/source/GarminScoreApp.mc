@@ -13,7 +13,8 @@ class GarminScoreApp extends Application.AppBase {
     function getInitialView() {
         _game = new Game();
         var game = _game as Game;
-        return [ new ScoreView(game), new ScoreDelegate(game) ];
+        // Opens on the sport list; the score screen comes after picking.
+        return [ buildSportMenu(game), new SportMenuDelegate(game) ];
     }
 
     //! Closed by the system (low battery, another app) mid-game: save what we have.

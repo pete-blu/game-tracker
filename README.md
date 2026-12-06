@@ -8,7 +8,7 @@ There are two ways to use it. Pick whichever suits you, or install both:
 
 |                         | **Watch app** (recommended)                         | **Data field**                                          |
 |-------------------------|-----------------------------------------------------|---------------------------------------------------------|
-| How you start it        | Open **Garmin Score** from the apps list            | Start your usual built-in activity (e.g. Ultimate)      |
+| How you start it        | Open **Garmin Score**, pick sport and Outdoor/Indoor | Start your usual built-in activity (e.g. Ultimate)      |
 | Scoring                 | **UP** = Us, **DOWN** = Them, **BACK** = undo       | **LAP** once = Us, twice = Them, 3 times = undo         |
 | Reliability             | One button per action, nothing to time              | Quick presses can be miscounted while the lap screen is up |
 | Lap screen / lap buzz   | None                                                | Shows on every press (Garmin's, can't be turned off)    |
@@ -24,9 +24,16 @@ There are two ways to use it. Pick whichever suits you, or install both:
 
 1. Open the apps list (press **START** on most watches) and choose
    **Garmin Score**.
-2. The ready screen shows the sport and GPS status. Wait for **GPS ready**
-   if you're playing outdoors.
-3. Press **START**. The watch buzzes and the timer starts.
+2. Pick the **sport**: Ultimate, Soccer, Basketball, Hockey, Lacrosse, Rugby,
+   Volleyball or Team Sport. The game is saved in Garmin Connect as that
+   sport.
+3. Pick **Outdoor** (GPS on, for distance) or **Indoor** (GPS off).
+4. The ready screen shows your choices, for example "Ultimate · Outdoor".
+   Outdoors, wait for **GPS ready**. Press **START** to begin, or **BACK** to
+   pick again.
+
+Your last sport and location are highlighted next time, so usually you just
+press START three times.
 
 ### During the game
 
@@ -49,17 +56,6 @@ activity syncs to Garmin Connect like any other.
 
 **Watches without UP/DOWN buttons** (Venu, vivoactive): tap the **left half**
 of the screen for Us and the **right half** for Them. Swipe right to undo.
-
-### Settings on the watch
-
-Before pressing START, hold **UP** (or press **MENU**) to open the settings:
-
-- **Sport:** Ultimate (default), Soccer, Basketball, Hockey, Lacrosse, Rugby,
-  Volleyball or Team Sport. The game is saved in Garmin Connect as that sport.
-- **Location:** **Outdoor (GPS)** for distance from GPS, or **Indoor** to turn
-  GPS off.
-
-Your choices are remembered for next time.
 
 ### Good to know
 
@@ -272,7 +268,8 @@ watchapp/                         the watch app
   source/GarminScoreApp.mc        app entry point
   source/Game.mc                  the game: recording, score, undo, stats, GPS
   source/ScoreView.mc             the screen
-  source/ScoreDelegate.mc         buttons, touch, pause and settings menus
+  source/PickMenus.mc             sport and Outdoor/Indoor lists shown on opening
+  source/ScoreDelegate.mc         buttons, touch, pause menu
   resources/                      strings, settings, icon, Garmin Connect labels
 
 datafield/                        the data field

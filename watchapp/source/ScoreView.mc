@@ -45,7 +45,7 @@ class ScoreView extends WatchUi.View {
         if (state == STATE_READY) {
             drawReady(dc);
         } else if (state == STATE_DISCARDED) {
-            drawMessage(dc, "Discarded", "BACK to exit");
+            drawMessage(dc, "Discarded", "BACK to close");
         } else {
             drawGame(dc);
         }
@@ -60,29 +60,23 @@ class ScoreView extends WatchUi.View {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, clockText(), c);
-        dc.drawText(w / 2, h * 28 / 100, Graphics.FONT_MEDIUM, _game.sportName(), c);
+        dc.drawText(w / 2, h * 27 / 100, Graphics.FONT_MEDIUM, _game.sportName(), c);
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, h * 37 / 100, Graphics.FONT_SMALL, _game.locationName(), c);
 
         dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 45 / 100, Graphics.FONT_LARGE, "START", c);
+        dc.drawText(w / 2, h * 52 / 100, Graphics.FONT_LARGE, "START", c);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 56 / 100, Graphics.FONT_XTINY, "to begin", c);
+        dc.drawText(w / 2, h * 62 / 100, Graphics.FONT_XTINY, "to begin", c);
 
-        var gps;
-        var gpsColor = Graphics.COLOR_LT_GRAY;
-        if (!_game.useGps) {
-            gps = "Indoor (no GPS)";
-        } else if (_game.gpsQuality >= Position.QUALITY_GOOD) {
-            gps = "GPS ready";
-            gpsColor = Graphics.COLOR_GREEN;
-        } else {
-            gps = "Finding GPS...";
-            gpsColor = Graphics.COLOR_YELLOW;
+        if (_game.useGps) {
+            var ready = _game.gpsQuality >= Position.QUALITY_GOOD;
+            dc.setColor(ready ? Graphics.COLOR_GREEN : Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h * 74 / 100, Graphics.FONT_SMALL, ready ? "GPS ready" : "Finding GPS...", c);
         }
-        dc.setColor(gpsColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 69 / 100, Graphics.FONT_SMALL, gps, c);
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 82 / 100, Graphics.FONT_XTINY, "MENU: settings", c);
+        dc.drawText(w / 2, h * 86 / 100, Graphics.FONT_XTINY, "BACK: change sport", c);
     }
 
     // ---- During and after the game -------------------------------------------
@@ -159,7 +153,7 @@ class ScoreView extends WatchUi.View {
             status = "PAUSED";
             statusColor = _pauseColor;
         } else if (saved) {
-            status = "SAVED - BACK to exit";
+            status = "SAVED - BACK to close";
             statusColor = Graphics.COLOR_GREEN;
         } else if (_game.useGps && _game.gpsQuality < Position.QUALITY_POOR) {
             status = "No GPS";

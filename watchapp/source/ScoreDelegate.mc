@@ -6,8 +6,8 @@ import Toybox.WatchUi;
 //!   START        start the game / pause (opens Resume, Save, Discard)
 //!   UP           +1 Us
 //!   DOWN         +1 Them
-//!   BACK         undo the last point (before the game: exit the app)
-//!   MENU         settings, before the game starts (hold UP on most watches)
+//!   BACK         undo the last point (before the game: back to the sport list;
+//!                after the game: close the app)
 //!
 //! Watches without UP/DOWN buttons (Venu, vivoactive): tap the left half of
 //! the screen for Us, the right half for Them, and swipe right to undo.
@@ -95,19 +95,22 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
     }
 
     hidden function onBackButton() as Boolean {
+        var state = _game.state;
         if (_game.isActive()) {
             _game.undo();
             WatchUi.requestUpdate();
-            return true;
+        } else if (state == STATE_READY) {
+            // Back to the sport list to pick again.
+            _game.stopGps();
+            WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        } else {
+            // Saved or discarded: done.
+            System.exit();
         }
-        // Before or after the game: let BACK close the app.
-        return false;
+        return true;
     }
 
     hidden function onMenuButton() as Boolean {
-        if (_game.state == STATE_READY) {
-            showSettingsMenu();
-        }
         return true;
     }
 
@@ -118,17 +121,6 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
         menu.addItem(new WatchUi.MenuItem("Discard", null, :discard, null));
         WatchUi.pushView(menu, new PauseMenuDelegate(_game), WatchUi.SLIDE_UP);
     }
-
-    hidden function showSettingsMenu() as Void {
-        var menu = new WatchUi.Menu2({ :title => "Settings" });
-        menu.addItem(new WatchUi.MenuItem("Sport", _game.sportName(), :sport, null));
-        menu.addItem(new WatchUi.MenuItem("Location", locationText(_game), :gps, null));
-        WatchUi.pushView(menu, new SettingsMenuDelegate(_game), WatchUi.SLIDE_UP);
-    }
-}
-
-function locationText(game as Game) as String {
-    return game.useGps ? "Outdoor (GPS)" : "Indoor";
 }
 
 //! Resume / Save / Discard, shown when the game is paused.
@@ -177,32 +169,5 @@ class DiscardConfirmDelegate extends WatchUi.ConfirmationDelegate {
             WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
         }
         return true;
-    }
-}
-
-//! Sport and indoor/outdoor, changeable before the game starts.
-class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
-
-    hidden var _game as Game;
-
-    function initialize(game as Game) {
-        Menu2InputDelegate.initialize();
-        _game = game;
-    }
-
-    function onSelect(item as WatchUi.MenuItem) as Void {
-        var id = item.getId();
-        if (id == :sport) {
-            _game.nextSport();
-            item.setSubLabel(_game.sportName());
-        } else if (id == :gps) {
-            _game.toggleGps();
-            item.setSubLabel(locationText(_game));
-        }
-        WatchUi.requestUpdate();
-    }
-
-    function onBack() as Void {
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
 }
