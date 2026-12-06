@@ -148,7 +148,8 @@ the activity, then **⚙ → Export Original**. Unzip the download and open the
 are listed as developer data.
 
 To see the score in Garmin Connect, publish the app to the Connect IQ Store
-(it can be unlisted or private beta) and install it from there.
+and install it from there. If you don't want it public, the store also takes
+**beta apps**, which only you can install.
 
 > **Title and notes:** Connect IQ apps can't set an activity's title, notes or
 > description, and Garmin gives them no way to. To have the score in the
