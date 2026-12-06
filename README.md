@@ -28,7 +28,7 @@ There are two ways to use it. Pick whichever suits you, or install both:
    Volleyball or Team Sport. The game is saved in Garmin Connect as that
    sport.
 3. Pick **Outdoor** (GPS on, for distance) or **Indoor** (GPS off).
-4. The ready screen shows your choices, for example "Ultimate · Outdoor".
+4. The ready screen shows your choices, for example "Outdoor" above "Ultimate".
    Outdoors, wait for **GPS ready**. Press **START** to begin, or **BACK** to
    pick again.
 

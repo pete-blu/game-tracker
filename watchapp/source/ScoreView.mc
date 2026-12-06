@@ -60,9 +60,10 @@ class ScoreView extends WatchUi.View {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, clockText(), c);
-        dc.drawText(w / 2, h * 27 / 100, Graphics.FONT_MEDIUM, _game.sportName(), c);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 37 / 100, Graphics.FONT_SMALL, _game.locationName(), c);
+        dc.drawText(w / 2, h * 25 / 100, Graphics.FONT_SMALL, _game.locationName(), c);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, h * 36 / 100, Graphics.FONT_MEDIUM, _game.sportName(), c);
 
         dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 52 / 100, Graphics.FONT_LARGE, "START", c);
