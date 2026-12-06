@@ -2,9 +2,8 @@
 
 Keep score of a game with two sides (Ultimate, soccer, hockey, lacrosse and
 more) on a Garmin watch, while it records the activity with your time, heart
-rate, distance and steps. The score is saved with the activity in Garmin
-Connect.
-
+rate, distance and steps. The score is also written into the activity's file
+(see [What gets saved](#what-gets-saved)).
 
 ## Using it
 
@@ -93,8 +92,8 @@ To turn it off, use the **Warn if driving or not moving** setting (see
 
 - **Titles and notes:** Garmin doesn't let watch apps set an activity's title
   or notes. Garmin Connect and Strava name the activity themselves, for
-  example "<town> Running" or "Afternoon Run". The score is saved in the
-  activity's stats in Garmin Connect (see below).
+  example "<town> Running" or "Afternoon Run". Type the score into the notes
+  yourself if you want it there.
 - **Because Ultimate is saved as a run,** it counts toward your running totals
   in Garmin Connect, and Garmin may use it for running estimates such as
   VO2 max and race predictions.
@@ -123,18 +122,37 @@ phone app: open **Score Tracker**, then **Settings**.
 the settings. Edit `watchapp/resources/settings/properties.xml`,
 then build and copy it again.
 
-## What gets saved to Garmin Connect
+## What gets saved
 
-The app writes these into the activity's FIT file:
+The activity itself (time, heart rate, distance, steps, GPS track) is saved
+like any other Garmin activity and syncs to Garmin Connect and Strava.
 
-- **Final Score - Us** and **Final Score - Them** appear in the activity's stats.
-- **Score - Us** and **Score - Them** charts show how the score moved through
-  the game.
+The app also writes the score into the activity's FIT file:
 
-> **Activity notes:** Connect IQ apps can't write an activity's notes,
-> description or title. Garmin doesn't provide a way to do that. The final
-> score appears in the stats instead, and you can copy it into the notes
-> yourself if you want it there.
+- **Final Score - Us** and **Final Score - Them**, once for the whole game
+- **Score - Us** and **Score - Them**, every second, showing how the score
+  moved through the game
+
+**Where you can see the score:**
+
+| Where                                       | Shows the score? |
+|---------------------------------------------|------------------|
+| Garmin Connect, app installed from the Connect IQ Store | Yes: Final Score in the stats, and Score charts |
+| Garmin Connect, app sideloaded (`.prg` copied by hand) | **No.** Garmin Connect only shows extra fields from apps it knows from the Store |
+| Strava                                      | No. Strava ignores extra app fields |
+| The FIT file itself                         | Yes, in any case |
+
+To read the score from a sideloaded game: in Garmin Connect on the web, open
+the activity, then **⚙ → Export Original**. Unzip the download and open the
+`.fit` file in a FIT viewer (for example fitfileviewer.com). The score fields
+are listed as developer data.
+
+To see the score in Garmin Connect, publish the app to the Connect IQ Store
+(it can be unlisted or private beta) and install it from there.
+
+> **Title and notes:** Connect IQ apps can't set an activity's title, notes or
+> description, and Garmin gives them no way to. To have the score in the
+> notes, type it in after the game.
 
 ---
 
