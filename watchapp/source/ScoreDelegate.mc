@@ -24,30 +24,28 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
         _touchScoring = (buttons & upDown) != upDown;
     }
 
-    // Physical buttons. Handled here (not as behaviors) so that swipes on
-    // touch screens can't change the score by accident.
-    function onKey(evt as WatchUi.KeyEvent) as Boolean {
-        var key = evt.getKey();
-        if (key == WatchUi.KEY_ENTER) {
-            return onStartButton();
-        } else if (key == WatchUi.KEY_UP) {
-            _game.scoreUs();
-            WatchUi.requestUpdate();
-            return true;
-        } else if (key == WatchUi.KEY_DOWN) {
-            _game.scoreThem();
-            WatchUi.requestUpdate();
-            return true;
-        } else if (key == WatchUi.KEY_ESC) {
-            return onBackButton();
-        } else if (key == WatchUi.KEY_MENU) {
-            return onMenuButton();
-        }
-        return false;
+    // Watches report their buttons as behaviors:
+    //   START -> onSelect, UP -> onPreviousPage, DOWN -> onNextPage,
+    //   BACK -> onBack, hold UP (MENU) -> onMenu.
+    // Touch screens report gestures as the same behaviors, so swipes and taps
+    // are caught first in onSwipe/onTap below and never reach these.
+
+    function onSelect() as Boolean {
+        return onStartButton();
     }
 
-    // Behaviors that still arrive without a key press (touch gestures, or a
-    // MENU hold that some watches report only as a behavior).
+    function onPreviousPage() as Boolean {
+        _game.scoreUs();
+        WatchUi.requestUpdate();
+        return true;
+    }
+
+    function onNextPage() as Boolean {
+        _game.scoreThem();
+        WatchUi.requestUpdate();
+        return true;
+    }
+
     function onBack() as Boolean {
         return onBackButton();
     }
@@ -56,15 +54,12 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
         return onMenuButton();
     }
 
-    function onSelect() as Boolean {
-        return true;
-    }
-
-    function onNextPage() as Boolean {
-        return true;
-    }
-
-    function onPreviousPage() as Boolean {
+    //! Swipes must not score or start/pause anything. On watches without UP/DOWN
+    //! buttons, a swipe right is let through as BACK (undo / exit).
+    function onSwipe(evt as WatchUi.SwipeEvent) as Boolean {
+        if (_touchScoring && evt.getDirection() == WatchUi.SWIPE_RIGHT) {
+            return false;
+        }
         return true;
     }
 
