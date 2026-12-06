@@ -34,7 +34,7 @@ class SportMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-//! Second screen: Outdoor (GPS) or Indoor. Then on to the ready screen.
+//! Second screen: Outdoor (GPS) or Indoor. Picking one starts the game.
 class LocationMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     hidden var _game as Game;
@@ -46,7 +46,8 @@ class LocationMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as WatchUi.MenuItem) as Void {
         _game.chooseLocation(item.getId() == :outdoor);
-        // Replaces this list; BACK from the ready screen returns to the sport list.
+        // Start recording straight away (no separate START screen).
+        _game.start();
         WatchUi.switchToView(new ScoreView(_game), new ScoreDelegate(_game), WatchUi.SLIDE_LEFT);
     }
 

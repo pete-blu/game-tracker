@@ -94,32 +94,24 @@ class TrackView extends WatchUi.View {
             dc.drawText(w / 2, h * 86 / 100, Graphics.FONT_SMALL, text, c);
         }
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 94 / 100, Graphics.FONT_XTINY, "UP: back", c);
+        dc.drawText(w / 2, h * 94 / 100, Graphics.FONT_XTINY, "UP/DOWN: back", c);
     }
 }
 
-//! UP, BACK or a swipe down returns to the score screen.
+//! UP, DOWN, BACK or a swipe either way returns to the score screen.
 class TrackDelegate extends WatchUi.BehaviorDelegate {
 
     function initialize() {
         BehaviorDelegate.initialize();
     }
 
-    function onPreviousPage() as Boolean {
+    function onPreviousPage() as Boolean { return back(); }
+    function onNextPage() as Boolean { return back(); }
+    function onBack() as Boolean { return back(); }
+    function onSelect() as Boolean { return true; }
+
+    hidden function back() as Boolean {
         WatchUi.popView(WatchUi.SLIDE_DOWN);
-        return true;
-    }
-
-    function onBack() as Boolean {
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
-        return true;
-    }
-
-    function onNextPage() as Boolean {
-        return true;
-    }
-
-    function onSelect() as Boolean {
         return true;
     }
 }

@@ -41,8 +41,18 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
     // ---- Behaviors: pass through to onKey / onTap / onSwipe ------------------
 
     function onSelect() as Boolean { return false; }
-    function onPreviousPage() as Boolean { return false; }
-    function onNextPage() as Boolean { return false; }
+    // After the game, UP/DOWN or a swipe either way opens the GPS track.
+    // During the game they pass through to onKey (buttons score) / onSwipe (ignored).
+    function onPreviousPage() as Boolean { return afterGamePage(); }
+    function onNextPage() as Boolean { return afterGamePage(); }
+
+    hidden function afterGamePage() as Boolean {
+        if (_game.state == STATE_SAVED) {
+            showTrack();
+            return true;
+        }
+        return false;
+    }
     function onBack() as Boolean { return false; }
     function onMenu() as Boolean { return false; }
 
@@ -85,7 +95,7 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
 
     hidden function showTrack() as Void {
         if (_game.hasTrack()) {
-            WatchUi.pushView(new TrackView(_game), new TrackDelegate(), WatchUi.SLIDE_UP);
+            WatchUi.pushView(makeTrackView(_game), new TrackDelegate(), WatchUi.SLIDE_UP);
         }
     }
 
@@ -216,4 +226,18 @@ class DiscardConfirmDelegate extends WatchUi.ConfirmationDelegate {
         }
         return true;
     }
+}
+
+//! The track screen: on the map where the watch has maps, a plain line elsewhere.
+(:maps)
+function makeTrackView(game as Game) as WatchUi.View {
+    if (WatchUi has :MapView) {
+        return new TrackMapView(game);
+    }
+    return new TrackView(game);
+}
+
+(:nomaps)
+function makeTrackView(game as Game) as WatchUi.View {
+    return new TrackView(game);
 }

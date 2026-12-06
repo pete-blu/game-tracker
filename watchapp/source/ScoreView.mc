@@ -42,42 +42,11 @@ class ScoreView extends WatchUi.View {
         dc.clear();
 
         var state = _game.state;
-        if (state == STATE_READY) {
-            drawReady(dc);
-        } else if (state == STATE_DISCARDED) {
+        if (state == STATE_DISCARDED) {
             drawMessage(dc, "Discarded", "BACK to close");
         } else {
             drawGame(dc);
         }
-    }
-
-    // ---- Before the game starts ---------------------------------------------
-
-    hidden function drawReady(dc as Graphics.Dc) as Void {
-        var w = dc.getWidth();
-        var h = dc.getHeight();
-        var c = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, clockText(), c);
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 25 / 100, Graphics.FONT_SMALL, _game.locationName(), c);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 36 / 100, Graphics.FONT_MEDIUM, _game.sportName(), c);
-
-        dc.setColor(Graphics.COLOR_GREEN, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 52 / 100, Graphics.FONT_LARGE, "START", c);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 62 / 100, Graphics.FONT_XTINY, "to begin", c);
-
-        if (_game.useGps) {
-            var ready = _game.gpsQuality >= Position.QUALITY_GOOD;
-            dc.setColor(ready ? Graphics.COLOR_GREEN : Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 74 / 100, Graphics.FONT_SMALL, ready ? "GPS ready" : "Finding GPS...", c);
-        }
-
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 86 / 100, Graphics.FONT_XTINY, "BACK: change sport", c);
     }
 
     // ---- During and after the game -------------------------------------------

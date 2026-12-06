@@ -8,7 +8,7 @@ There are two ways to use it. Pick whichever suits you, or install both:
 
 |                         | **Watch app** (recommended)                         | **Data field**                                          |
 |-------------------------|-----------------------------------------------------|---------------------------------------------------------|
-| How you start it        | Open **Score Tracker**, pick sport and Outdoor/Indoor | Start your usual built-in activity (e.g. Ultimate)      |
+| How you start it        | Open **Score Tracker**, pick sport and Outdoor/Indoor (starts at once) | Start your usual built-in activity (e.g. Ultimate)      |
 | Scoring                 | **UP**/**DOWN** or tap a side; double-tap or **BACK** to undo | **LAP** once = Us, twice = Them, 3 times = undo         |
 | Reliability             | One button per action, nothing to time              | Quick presses can be miscounted while the lap screen is up |
 | Lap screen / lap buzz   | None                                                | Shows on every press (Garmin's, can't be turned off)    |
@@ -28,13 +28,13 @@ There are two ways to use it. Pick whichever suits you, or install both:
    Volleyball or Team Sport. **Ultimate is saved as a Run** (Indoor: indoor
    run), because Strava has no Ultimate type and turns team sports into a
    generic "Workout". The other sports are saved as that sport.
-3. Pick **Outdoor** (GPS on, for distance) or **Indoor** (GPS off).
-4. The ready screen shows your choices, for example "Outdoor" above "Ultimate".
-   Outdoors, wait for **GPS ready**. Press **START** to begin, or **BACK** to
-   pick again.
+3. Pick **Outdoor** (GPS on, for distance) or **Indoor** (GPS off). The game
+   starts recording straight away. The watch buzzes and the timer starts.
+   Outdoors, "No GPS" shows at the bottom until the watch has a GPS fix.
 
 Your last sport and location are highlighted next time, so usually you just
-press START three times.
+press START twice. If you picked the wrong sport, press START, choose
+**Discard**, and open the app again.
 
 ### During the game
 
@@ -54,12 +54,14 @@ The screen shows:
 **Saving:** press **START**, then choose **Save**. The menu shows the final
 score. The watch buzzes three times. Press **BACK** to close the app.
 
-**GPS track:** after saving an outdoor game, press **DOWN** (or swipe up) to
-see the route you covered, drawn as a line with north up. A green dot marks
-the start and a red dot the finish, and the distance is shown below. It isn't
-drawn on a map. Press **UP** or **BACK** to return to the score. Indoor games
-have no track. The
-activity syncs to Garmin Connect like any other.
+**GPS track:** after saving an outdoor game, press **UP** or **DOWN** (or
+swipe up or down) to see the route you covered. Press **UP**, **DOWN**,
+**BACK** or swipe again to return to the score. Indoor games have no track.
+- **On watches with maps** (fenix 7/8, epix, enduro 3, Forerunner 955/965/970,
+  MARQ, D2, Descent and others), the track is drawn on the watch's map, with
+  pins at the start and finish.
+- **On other watches**, it's drawn as a line on a black screen with north up,
+  with a green dot at the start and a red dot at the finish.
 
 **Touch screen** (fenix 8, Venu, vivoactive and other touch watches):
 
@@ -288,7 +290,8 @@ watchapp/                         the watch app
   source/ScoreTrackerApp.mc        app entry point
   source/Game.mc                  the game: recording, score, undo, stats, GPS
   source/ScoreView.mc             the game screen
-  source/TrackView.mc             GPS track screen shown after an outdoor game
+  source/TrackMapView.mc          GPS track on the map (watches with maps)
+  source/TrackView.mc             GPS track as a plain line (other watches)
   source/PickMenus.mc             sport and Outdoor/Indoor lists shown on opening
   source/ScoreDelegate.mc         buttons, touch, pause menu
   resources/                      strings, settings, icon, Garmin Connect labels
