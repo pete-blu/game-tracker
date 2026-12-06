@@ -25,8 +25,9 @@ There are two ways to use it. Pick whichever suits you, or install both:
 1. Open the apps list (press **START** on most watches) and choose
    **Score Tracker**.
 2. Pick the **sport**: Ultimate, Soccer, Basketball, Hockey, Lacrosse, Rugby,
-   Volleyball or Team Sport. The game is saved in Garmin Connect as that
-   sport.
+   Volleyball or Team Sport. **Ultimate is saved as a Run** (Indoor: indoor
+   run), because Strava has no Ultimate type and turns team sports into a
+   generic "Workout". The other sports are saved as that sport.
 3. Pick **Outdoor** (GPS on, for distance) or **Indoor** (GPS off).
 4. The ready screen shows your choices, for example "Outdoor" above "Ultimate".
    Outdoors, wait for **GPS ready**. Press **START** to begin, or **BACK** to
@@ -68,6 +69,14 @@ to see whether a second tap follows. Swipes are ignored, so they can't change
 the score or stop the game. Touches before the game starts are also ignored.
 
 ### Good to know
+
+- **Titles and notes:** Garmin doesn't let watch apps set an activity's title
+  or notes. Garmin Connect and Strava name the activity themselves, for
+  example "<town> Running" or "Afternoon Run". The score is saved in the
+  activity's stats in Garmin Connect (see below).
+- **Because Ultimate is saved as a run,** it counts toward your running totals
+  in Garmin Connect, and Garmin may use it for running estimates such as
+  VO2 max and race predictions.
 
 - **Steps** count everything since you pressed START, including while paused.
 - **Distance** comes from GPS. With **Indoor** selected, distance may stay at

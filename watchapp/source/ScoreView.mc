@@ -161,8 +161,12 @@ class ScoreView extends WatchUi.View {
         }
         if (status != null) {
             dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 88 / 100, Graphics.FONT_XTINY, status, c);
+            dc.drawText(w / 2, h * 85 / 100, Graphics.FONT_XTINY, status, c);
         }
+
+        // Sport, at the very bottom
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, h * 93 / 100, Graphics.FONT_XTINY, _game.sportName(), c);
     }
 
     hidden function drawStat(dc as Graphics.Dc, x as Number, valueY as Number, labelY as Number,
@@ -193,7 +197,11 @@ class ScoreView extends WatchUi.View {
             hour = hour % 12;
             if (hour == 0) { hour = 12; }
         }
-        return hour.format("%d") + ":" + t.min.format("%02d");
+        var text = hour.format("%d") + ":" + t.min.format("%02d");
+        if (!System.getDeviceSettings().is24Hour) {
+            text += (t.hour < 12) ? " AM" : " PM";
+        }
+        return text;
     }
 
     hidden function timerText(ms as Number) as String {

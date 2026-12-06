@@ -9,20 +9,25 @@ import Toybox.Position;
 import Toybox.Sensor;
 import Toybox.System;
 
-//! Sports the app can record as. Each entry: [name, FIT sport, FIT sub-sport].
+//! Sports the app can record as. Each entry:
+//!   [name, FIT sport, FIT sub-sport outdoors, FIT sub-sport indoors]
 //! FIT numbers are used directly so older devices (whose API predates some of
 //! the named constants) record the same sport types.
-//!   70 = team sport, 92 = ultimate sub-sport, 7 = soccer, 6 = basketball,
-//!   73 = hockey, 74 = lacrosse, 72 = rugby, 75 = volleyball, 0 = generic.
+//!   1 = running (45 = indoor running), 70 = team sport, 7 = soccer,
+//!   6 = basketball, 73 = hockey, 74 = lacrosse, 72 = rugby, 75 = volleyball,
+//!   0 = generic.
+//! Ultimate is recorded as a run: Strava has no Ultimate type (team sport
+//! arrives there as a generic "Workout"), and Garmin Connect only showed it as
+//! "Team Sports" anyway.
 const SPORTS = [
-    ["Ultimate", 70, 92],
-    ["Soccer", 7, 0],
-    ["Basketball", 6, 0],
-    ["Hockey", 73, 0],
-    ["Lacrosse", 74, 0],
-    ["Rugby", 72, 0],
-    ["Volleyball", 75, 0],
-    ["Team Sport", 70, 0]
+    ["Ultimate", 1, 0, 45],
+    ["Soccer", 7, 0, 0],
+    ["Basketball", 6, 0, 0],
+    ["Hockey", 73, 0, 0],
+    ["Lacrosse", 74, 0, 0],
+    ["Rugby", 72, 0, 0],
+    ["Volleyball", 75, 0, 0],
+    ["Team Sport", 70, 0, 0]
 ];
 
 enum GameState {
@@ -148,7 +153,7 @@ class Game {
         _session = ActivityRecording.createSession({
             :name => sport[0] as String,
             :sport => sport[1] as Activity.Sport,
-            :subSport => sport[2] as Activity.SubSport
+            :subSport => (useGps ? sport[2] : sport[3]) as Activity.SubSport
         });
         var session = _session as ActivityRecording.Session;
         _fitUs = session.createField("score_us", 0, FitContributor.DATA_TYPE_UINT8,
