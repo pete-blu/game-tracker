@@ -164,9 +164,15 @@ class ScoreView extends WatchUi.View {
             dc.drawText(w / 2, h * 85 / 100, Graphics.FONT_XTINY, status, c);
         }
 
-        // Sport, at the very bottom
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 93 / 100, Graphics.FONT_XTINY, _game.sportName(), c);
+        // Very bottom: the sport, or after an outdoor game, how to see the track
+        var bottom = _game.sportName();
+        var bottomColor = Graphics.COLOR_LT_GRAY;
+        if (saved && _game.hasTrack()) {
+            bottom = "DOWN: GPS track";
+            bottomColor = Graphics.COLOR_WHITE;
+        }
+        dc.setColor(bottomColor, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2, h * 93 / 100, Graphics.FONT_XTINY, bottom, c);
     }
 
     hidden function drawStat(dc as Graphics.Dc, x as Number, valueY as Number, labelY as Number,

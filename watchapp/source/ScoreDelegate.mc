@@ -57,6 +57,10 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
             WatchUi.requestUpdate();
             return true;
         } else if (key == WatchUi.KEY_DOWN) {
+            if (_game.state == STATE_SAVED) {
+                showTrack();
+                return true;
+            }
             _game.scoreThem();
             WatchUi.requestUpdate();
             return true;
@@ -71,7 +75,18 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
     // ---- Touch -----------------------------------------------------------------
 
     function onSwipe(evt as WatchUi.SwipeEvent) as Boolean {
-        return true;   // never let a swipe score, undo or leave the game
+        // After the game, swipe up shows the GPS track. Otherwise swipes are
+        // ignored so they never score, undo or leave the game.
+        if (_game.state == STATE_SAVED && evt.getDirection() == WatchUi.SWIPE_UP) {
+            showTrack();
+        }
+        return true;
+    }
+
+    hidden function showTrack() as Void {
+        if (_game.hasTrack()) {
+            WatchUi.pushView(new TrackView(_game), new TrackDelegate(), WatchUi.SLIDE_UP);
+        }
     }
 
     function onTap(evt as WatchUi.ClickEvent) as Boolean {

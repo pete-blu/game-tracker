@@ -133,6 +133,48 @@ class Game {
 
     function onPosition(info as Position.Info) as Void {
         gpsQuality = info.accuracy;
+        recordTrackPoint(info);
+    }
+
+    // ---- GPS track (shown on its own screen after the game) -----------------
+
+    //! Most points kept. When full, every other point is dropped and points are
+    //! taken half as often, so a game of any length fits in a fixed amount of memory.
+    const MAX_TRACK_POINTS = 400;
+
+    var trackLat as Array<Float> = [] as Array<Float>;   // radians
+    var trackLon as Array<Float> = [] as Array<Float>;   // radians
+    hidden var _trackEveryMs as Number = 2000;
+    hidden var _lastTrackMs as Number = 0;
+
+    function hasTrack() as Boolean {
+        return trackLat.size() >= 2;
+    }
+
+    hidden function recordTrackPoint(info as Position.Info) as Void {
+        if (state != STATE_RUNNING || info.accuracy < Position.QUALITY_USABLE || info.position == null) {
+            return;
+        }
+        var now = System.getTimer();
+        if (trackLat.size() > 0 && now - _lastTrackMs < _trackEveryMs) {
+            return;
+        }
+        _lastTrackMs = now;
+        var rad = (info.position as Position.Location).toRadians();
+        trackLat.add(rad[0].toFloat());
+        trackLon.add(rad[1].toFloat());
+
+        if (trackLat.size() >= MAX_TRACK_POINTS) {
+            var lat = [] as Array<Float>;
+            var lon = [] as Array<Float>;
+            for (var i = 0; i < trackLat.size(); i += 2) {
+                lat.add(trackLat[i]);
+                lon.add(trackLon[i]);
+            }
+            trackLat = lat;
+            trackLon = lon;
+            _trackEveryMs *= 2;
+        }
     }
 
     // ---- Activity lifecycle -------------------------------------------------

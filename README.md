@@ -52,7 +52,13 @@ The screen shows:
 - heart rate, distance and steps, in a row along the bottom
 
 **Saving:** press **START**, then choose **Save**. The menu shows the final
-score. The watch buzzes three times. Press **BACK** to close the app. The
+score. The watch buzzes three times. Press **BACK** to close the app.
+
+**GPS track:** after saving an outdoor game, press **DOWN** (or swipe up) to
+see the route you covered, drawn as a line with north up. A green dot marks
+the start and a red dot the finish, and the distance is shown below. It isn't
+drawn on a map. Press **UP** or **BACK** to return to the score. Indoor games
+have no track. The
 activity syncs to Garmin Connect like any other.
 
 **Touch screen** (fenix 8, Venu, vivoactive and other touch watches):
@@ -281,7 +287,8 @@ watchapp/                         the watch app
   manifest.xml                    app id, supported watches, permissions
   source/ScoreTrackerApp.mc        app entry point
   source/Game.mc                  the game: recording, score, undo, stats, GPS
-  source/ScoreView.mc             the screen
+  source/ScoreView.mc             the game screen
+  source/TrackView.mc             GPS track screen shown after an outdoor game
   source/PickMenus.mc             sport and Outdoor/Indoor lists shown on opening
   source/ScoreDelegate.mc         buttons, touch, pause menu
   resources/                      strings, settings, icon, Garmin Connect labels
