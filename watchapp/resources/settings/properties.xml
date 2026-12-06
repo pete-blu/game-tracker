@@ -2,4 +2,5 @@
     <property id="usName" type="string">US</property>
     <property id="themName" type="string">THEM</property>
     <property id="vibrate" type="boolean">true</property>
+    <property id="forgotAlerts" type="boolean">true</property>
 </properties>

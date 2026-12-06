@@ -55,6 +55,7 @@ class Game {
     var usName as String = "US";
     var themName as String = "THEM";
     hidden var _vibrate as Boolean = true;
+    var forgotAlerts as Boolean = true;
 
     // GPS status: one of Position.QUALITY_* (or -1 before any fix)
     var gpsQuality as Number = -1;
@@ -88,6 +89,8 @@ class Game {
         themName = readName("themName", "THEM");
         var v = readProperty("vibrate");
         _vibrate = (v instanceof Boolean) ? v : true;
+        var a = readProperty("forgotAlerts");
+        forgotAlerts = (a instanceof Boolean) ? a : true;
     }
 
     // ---- Settings (changed from the watch before a game starts) --------------
@@ -129,10 +132,15 @@ class Game {
     function stopGps() as Void {
         Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition));
         gpsQuality = -1;
+        _indoorGpsOn = false;
     }
 
     function onPosition(info as Position.Info) as Void {
         gpsQuality = info.accuracy;
+        if (info.accuracy >= Position.QUALITY_USABLE && info.speed != null) {
+            _gpsSpeed = info.speed as Float;
+            _gpsSpeedAt = System.getTimer();
+        }
         recordTrackPoint(info);
     }
 
@@ -155,7 +163,7 @@ class Game {
     }
 
     hidden function recordTrackPoint(info as Position.Info) as Void {
-        if (state != STATE_RUNNING || info.accuracy < Position.QUALITY_USABLE || info.position == null) {
+        if (!useGps || state != STATE_RUNNING || info.accuracy < Position.QUALITY_USABLE || info.position == null) {
             return;
         }
         var now = System.getTimer();
@@ -217,6 +225,7 @@ class Game {
         _stepOffset = 0;
 
         state = STATE_RUNNING;
+        resetForgotChecks();
         buzz([[100, 400]]);
     }
 
@@ -224,6 +233,7 @@ class Game {
         if (state == STATE_RUNNING && _session != null) {
             _session.stop();
             state = STATE_PAUSED;
+            indoorGps(false);
             buzz([[100, 400]]);
         }
     }
@@ -232,6 +242,7 @@ class Game {
         if (state == STATE_PAUSED && _session != null) {
             _session.start();
             state = STATE_RUNNING;
+            resetForgotChecks();
             buzz([[100, 400]]);
         }
     }
@@ -272,6 +283,95 @@ class Game {
             save();
         }
         stopGps();
+    }
+
+    // ---- "Did you forget to stop?" checks ------------------------------------
+
+    //! Driving: GPS speed above this (m/s) for DRIVE_SECS in a row.
+    //! 6.7 m/s = 15 mph / 24 km/h; top sprinters only hold more for a few seconds.
+    const DRIVE_SPEED = 6.7;
+    const DRIVE_SECS = 20;
+    //! Not moving: fewer than IDLE_STEPS steps in IDLE_MS.
+    const IDLE_STEPS = 30;
+    const IDLE_MS = 900000;   // 15 minutes (longer than a halftime break)
+
+    //! Indoors: after this long with no steps, GPS is switched on just to
+    //! watch for driving (it can't get a fix inside, so nothing is recorded
+    //! during the game). Back off again as soon as you start moving.
+    const INDOOR_GPS_AFTER_MS = 120000;   // 2 minutes
+
+    hidden var _fastSecs as Number = 0;
+    hidden var _gpsSpeed as Float = 0.0;
+    hidden var _gpsSpeedAt as Number = 0;
+    hidden var _indoorGpsOn as Boolean = false;
+    hidden var _idleSince as Number = 0;
+    hidden var _idleSteps as Number = 0;
+
+    hidden function resetForgotChecks() as Void {
+        _fastSecs = 0;
+        _gpsSpeedAt = 0;
+        indoorGps(false);
+        _idleSince = System.getTimer();
+        var s = steps();
+        _idleSteps = (s != null) ? s : 0;
+    }
+
+    //! Called once a second during the game. If it looks like the game is over
+    //! but the activity is still recording, pauses the activity, alerts, and
+    //! returns the question to show ("Driving?" / "Still playing?").
+    function checkForgotToStop() as String? {
+        if (state != STATE_RUNNING || !forgotAlerts) {
+            return null;
+        }
+
+        var now = System.getTimer();
+
+        // Driving: GPS speed (outdoor games, or indoor once GPS is on - see below).
+        if (_gpsSpeedAt != 0 && now - _gpsSpeedAt < 3000 && _gpsSpeed > DRIVE_SPEED) {
+            _fastSecs += 1;
+        } else {
+            _fastSecs = 0;
+        }
+        if (_fastSecs >= DRIVE_SECS) {
+            return forgotToStop("Driving?");
+        }
+
+        var s = steps();
+        if (s == null) {
+            return null;   // no step counter: skip the not-moving checks
+        }
+        if (s - _idleSteps >= IDLE_STEPS) {
+            _idleSteps = s;
+            _idleSince = now;
+            indoorGps(false);
+        } else if (now - _idleSince >= IDLE_MS) {
+            return forgotToStop("Still playing?");
+        } else if (!useGps && now - _idleSince >= INDOOR_GPS_AFTER_MS) {
+            indoorGps(true);
+        }
+        return null;
+    }
+
+    //! Indoor games only: GPS on/off for the driving check.
+    hidden function indoorGps(on as Boolean) as Void {
+        if (useGps || on == _indoorGpsOn) {
+            return;
+        }
+        _indoorGpsOn = on;
+        if (on) {
+            Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
+        } else {
+            stopGps();
+        }
+    }
+
+    hidden function forgotToStop(question as String) as String {
+        pause();
+        buzz([[100, 600], [0, 200], [100, 600], [0, 200], [100, 600], [0, 200], [100, 600]]);
+        if (Attention has :playTone) {
+            Attention.playTone(Attention.TONE_ALARM);
+        }
+        return question;
     }
 
     // ---- Scoring ------------------------------------------------------------

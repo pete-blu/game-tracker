@@ -77,6 +77,30 @@ A single tap scores about half a second after you tap, because the app waits
 to see whether a second tap follows. Swipes are ignored, so they can't change
 the score or stop the game. Touches before the game starts are also ignored.
 
+### "Did you forget to stop?" warning
+
+If it looks like the game is over but the activity is still recording, the
+app **pauses the activity**, vibrates hard several times, beeps (on watches
+that can), and asks **Driving?** or **Still playing?** with **Resume**,
+**Save** and **Discard**. Because it pauses first, the drive home isn't added
+to the game.
+
+- **Driving:** GPS speed above 15 mph (24 km/h) for 20 seconds in a row.
+  - **Outdoor games:** checked the whole time, using the GPS the game is
+    already using.
+  - **Indoor games:** GPS stays off while you play. After about 2 minutes
+    without steps, the app turns GPS on just to watch for driving, and turns
+    it off again as soon as you start walking. Inside a gym the watch can't
+    get a GPS fix, so nothing changes in your game. Expect the warning about
+    2 to 4 minutes into the drive (the watch needs time to find satellites).
+    An indoor game saved after a drive may show a short stretch of road at
+    the end.
+- **Not moving:** fewer than 30 steps in 15 minutes (longer than a halftime
+  break). Works indoors and outdoors.
+
+To turn it off, use the **Warn if driving or not moving** setting (see
+[Settings](#settings-phone-app-or-garmin-express)).
+
 ### Good to know
 
 - **Titles and notes:** Garmin doesn't let watch apps set an activity's title
@@ -149,6 +173,7 @@ On the watch, for each activity you want it in:
 | Your team name (up to 8 characters)    | ✓   | ✓     | US      |
 | Opponent name (up to 8 characters)     | ✓   | ✓     | THEM    |
 | Vibrate to confirm                     | ✓   | ✓     | On      |
+| Warn if driving or not moving          | ✓   |       | On      |
 | Time allowed between quick LAP presses |     | ✓     | 2.5 s (1.5 to 3.5 s) |
 
 **If you installed from the Connect IQ Store,** change these in the Connect IQ

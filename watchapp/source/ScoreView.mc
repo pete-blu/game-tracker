@@ -34,6 +34,11 @@ class ScoreView extends WatchUi.View {
     }
 
     function onTick() as Void {
+        var question = _game.checkForgotToStop();
+        if (question != null) {
+            showPauseMenu(_game, question);
+            return;
+        }
         WatchUi.requestUpdate();
     }
 

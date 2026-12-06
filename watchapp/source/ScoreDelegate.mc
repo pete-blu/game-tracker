@@ -152,9 +152,9 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
             _game.start();
         } else if (state == STATE_RUNNING) {
             _game.pause();
-            showPauseMenu();
+            showPauseMenu(_game, "Paused");
         } else if (state == STATE_PAUSED) {
-            showPauseMenu();
+            showPauseMenu(_game, "Paused");
         } else {
             System.exit();
         }
@@ -178,13 +178,16 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    hidden function showPauseMenu() as Void {
-        var menu = new WatchUi.Menu2({ :title => "Paused" });
-        menu.addItem(new WatchUi.MenuItem("Resume", null, :resume, null));
-        menu.addItem(new WatchUi.MenuItem("Save", _game.us.format("%d") + " - " + _game.them.format("%d"), :save, null));
-        menu.addItem(new WatchUi.MenuItem("Discard", null, :discard, null));
-        WatchUi.pushView(menu, new PauseMenuDelegate(_game), WatchUi.SLIDE_UP);
-    }
+}
+
+//! Resume / Save / Discard. Shown when START pauses the game, or when the app
+//! thinks you forgot to stop ("Driving?", "Still playing?").
+function showPauseMenu(game as Game, title as String) as Void {
+    var menu = new WatchUi.Menu2({ :title => title });
+    menu.addItem(new WatchUi.MenuItem("Resume", null, :resume, null));
+    menu.addItem(new WatchUi.MenuItem("Save", game.us.format("%d") + " - " + game.them.format("%d"), :save, null));
+    menu.addItem(new WatchUi.MenuItem("Discard", null, :discard, null));
+    WatchUi.pushView(menu, new PauseMenuDelegate(game), WatchUi.SLIDE_UP);
 }
 
 //! Resume / Save / Discard, shown when the game is paused.
