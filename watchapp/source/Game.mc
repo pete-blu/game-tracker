@@ -258,6 +258,25 @@ class Game {
         buzz([[100, 900]]);
     }
 
+    //! Take a point off one team (double tap on that team's side). Also removes
+    //! that team's most recent point from the undo history.
+    function removePoint(fromUs as Boolean) as Void {
+        if (!isActive()) { return; }
+        var team = fromUs ? SCORED_US : SCORED_THEM;
+        var score = fromUs ? us : them;
+        if (score > 0) {
+            if (fromUs) { us -= 1; } else { them -= 1; }
+            for (var i = _history.size() - 1; i >= 0; i--) {
+                if (_history[i] == team) {
+                    _history = _history.slice(0, i).addAll(_history.slice(i + 1, null));
+                    break;
+                }
+            }
+            writeFit();
+        }
+        buzz([[100, 900]]);
+    }
+
     // ---- Stats ---------------------------------------------------------------
 
     // Last values seen while the game was on, so the finished screen can show them.

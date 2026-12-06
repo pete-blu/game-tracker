@@ -9,7 +9,7 @@ There are two ways to use it. Pick whichever suits you, or install both:
 |                         | **Watch app** (recommended)                         | **Data field**                                          |
 |-------------------------|-----------------------------------------------------|---------------------------------------------------------|
 | How you start it        | Open **Garmin Score**, pick sport and Outdoor/Indoor | Start your usual built-in activity (e.g. Ultimate)      |
-| Scoring                 | **UP** = Us, **DOWN** = Them, **BACK** = undo       | **LAP** once = Us, twice = Them, 3 times = undo         |
+| Scoring                 | **UP**/**DOWN** or tap a side; double-tap or **BACK** to undo | **LAP** once = Us, twice = Them, 3 times = undo         |
 | Reliability             | One button per action, nothing to time              | Quick presses can be miscounted while the lap screen is up |
 | Lap screen / lap buzz   | None                                                | Shows on every press (Garmin's, can't be turned off)    |
 | Data screens            | One screen: score, timer, heart rate, distance, steps, time of day | All of your activity's own data screens |
@@ -54,8 +54,18 @@ The screen shows:
 score. The watch buzzes three times. Press **BACK** to close the app. The
 activity syncs to Garmin Connect like any other.
 
-**Watches without UP/DOWN buttons** (Venu, vivoactive): tap the **left half**
-of the screen for Us and the **right half** for Them. Swipe right to undo.
+**Touch screen** (fenix 8, Venu, vivoactive and other touch watches):
+
+| Touch                                | What happens      |
+|--------------------------------------|-------------------|
+| Tap the **left half** (US side)      | +1 Us             |
+| Tap the **right half** (THEM side)   | +1 Them           |
+| Double-tap the left half             | −1 Us             |
+| Double-tap the right half            | −1 Them           |
+
+A single tap scores about half a second after you tap, because the app waits
+to see whether a second tap follows. Swipes are ignored, so they can't change
+the score or stop the game. Touches before the game starts are also ignored.
 
 ### Good to know
 

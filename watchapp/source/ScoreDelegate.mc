@@ -1,5 +1,6 @@
 import Toybox.Lang;
 import Toybox.System;
+import Toybox.Timer;
 import Toybox.WatchUi;
 
 //! Buttons:
@@ -9,71 +10,105 @@ import Toybox.WatchUi;
 //!   BACK         undo the last point (before the game: back to the sport list;
 //!                after the game: close the app)
 //!
-//! Watches without UP/DOWN buttons (Venu, vivoactive): tap the left half of
-//! the screen for Us, the right half for Them, and swipe right to undo.
+//! Touch screen (fenix 8, Venu, vivoactive and others):
+//!   tap the left (Us) or right (Them) half       +1 to that team
+//!   double-tap the left or right half            -1 from that team
+//!   swipes                                       ignored
+//!
+//! How input arrives: the watch first calls the behavior method (onSelect,
+//! onPreviousPage, ...). Only if that returns false does it call the matching
+//! raw-input method (onKey for a button, onTap / onSwipe for a touch). A tap
+//! and the START button both arrive as onSelect, so every behavior returns
+//! false here and the real handling happens in onKey, onTap and onSwipe.
 class ScoreDelegate extends WatchUi.BehaviorDelegate {
 
+    const DOUBLE_TAP_MS = 400;
+    const SIDE_US = 1;
+    const SIDE_THEM = 2;
+
     hidden var _game as Game;
-    hidden var _touchScoring as Boolean;
+
+    // A single tap waits DOUBLE_TAP_MS to see if a second tap follows.
+    hidden var _tapTimer as Timer.Timer;
+    hidden var _pendingSide as Number = 0;   // 0 = no tap waiting
 
     function initialize(game as Game) {
         BehaviorDelegate.initialize();
         _game = game;
-        var buttons = System.getDeviceSettings().inputButtons;
-        var upDown = System.BUTTON_INPUT_UP | System.BUTTON_INPUT_DOWN;
-        _touchScoring = (buttons & upDown) != upDown;
+        _tapTimer = new Timer.Timer();
     }
 
-    // Watches report their buttons as behaviors:
-    //   START -> onSelect, UP -> onPreviousPage, DOWN -> onNextPage,
-    //   BACK -> onBack, hold UP (MENU) -> onMenu.
-    // Touch screens report gestures as the same behaviors, so swipes and taps
-    // are caught first in onSwipe/onTap below and never reach these.
+    // ---- Behaviors: pass through to onKey / onTap / onSwipe ------------------
 
-    function onSelect() as Boolean {
-        return onStartButton();
-    }
+    function onSelect() as Boolean { return false; }
+    function onPreviousPage() as Boolean { return false; }
+    function onNextPage() as Boolean { return false; }
+    function onBack() as Boolean { return false; }
+    function onMenu() as Boolean { return false; }
 
-    function onPreviousPage() as Boolean {
-        _game.scoreUs();
-        WatchUi.requestUpdate();
-        return true;
-    }
+    // ---- Buttons -------------------------------------------------------------
 
-    function onNextPage() as Boolean {
-        _game.scoreThem();
-        WatchUi.requestUpdate();
-        return true;
-    }
-
-    function onBack() as Boolean {
-        return onBackButton();
-    }
-
-    function onMenu() as Boolean {
-        return onMenuButton();
-    }
-
-    //! Swipes must not score or start/pause anything. On watches without UP/DOWN
-    //! buttons, a swipe right is let through as BACK (undo / exit).
-    function onSwipe(evt as WatchUi.SwipeEvent) as Boolean {
-        if (_touchScoring && evt.getDirection() == WatchUi.SWIPE_RIGHT) {
-            return false;
+    function onKey(evt as WatchUi.KeyEvent) as Boolean {
+        var key = evt.getKey();
+        if (key == WatchUi.KEY_ENTER) {
+            return onStartButton();
+        } else if (key == WatchUi.KEY_UP) {
+            _game.scoreUs();
+            WatchUi.requestUpdate();
+            return true;
+        } else if (key == WatchUi.KEY_DOWN) {
+            _game.scoreThem();
+            WatchUi.requestUpdate();
+            return true;
+        } else if (key == WatchUi.KEY_ESC) {
+            return onBackButton();
+        } else if (key == WatchUi.KEY_MENU) {
+            return true;   // no menu on this screen
         }
-        return true;
+        return false;
+    }
+
+    // ---- Touch -----------------------------------------------------------------
+
+    function onSwipe(evt as WatchUi.SwipeEvent) as Boolean {
+        return true;   // never let a swipe score, undo or leave the game
     }
 
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
-        if (_touchScoring && _game.isActive()) {
-            var x = evt.getCoordinates()[0];
-            if (x < System.getDeviceSettings().screenWidth / 2) {
-                _game.scoreUs();
-            } else {
-                _game.scoreThem();
-            }
-            WatchUi.requestUpdate();
+        if (!_game.isActive()) {
+            return true;
         }
+        var x = evt.getCoordinates()[0];
+        var side = (x < System.getDeviceSettings().screenWidth / 2) ? SIDE_US : SIDE_THEM;
+
+        if (_pendingSide == side) {
+            // Second tap on the same side: double tap = take a point off.
+            _tapTimer.stop();
+            _pendingSide = 0;
+            _game.removePoint(side == SIDE_US);
+            WatchUi.requestUpdate();
+            return true;
+        }
+        if (_pendingSide != 0) {
+            // A tap on the other side settles the earlier one as a single tap.
+            _tapTimer.stop();
+            onTapTimeout();
+        }
+        _pendingSide = side;
+        _tapTimer.start(method(:onTapTimeout), DOUBLE_TAP_MS, false);
         return true;
+    }
+
+    //! No second tap came: it was a single tap, so add the point.
+    function onTapTimeout() as Void {
+        var side = _pendingSide;
+        _pendingSide = 0;
+        if (side == SIDE_US) {
+            _game.scoreUs();
+        } else if (side == SIDE_THEM) {
+            _game.scoreThem();
+        }
+        WatchUi.requestUpdate();
     }
 
     // ---- Button actions ------------------------------------------------------
@@ -107,10 +142,6 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
             // Saved or discarded: done.
             System.exit();
         }
-        return true;
-    }
-
-    hidden function onMenuButton() as Boolean {
         return true;
     }
 
