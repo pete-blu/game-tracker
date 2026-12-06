@@ -229,7 +229,8 @@ app, with no VS Code or USB needed, and change the settings from their phone.
 1. Open the `watchapp` folder in VS Code and run **Monkey C: Export Project**. This
    builds a `.iq` file for every device in the manifest. Each device must be
    downloaded in the SDK Manager first.
-2. Sign in at <https://apps.garmin.com/developer/> and choose **Upload an App**.
+2. Sign in to the developer dashboard at <https://apps-developer.garmin.com>
+   and choose **Upload an App**.
 3. Upload the `.iq` file. Then add a description, screenshots (the simulator
    can take them), a category (**Apps**) and an icon.
 4. Garmin reviews it, usually within a few days.
