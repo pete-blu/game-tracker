@@ -1,4 +1,4 @@
-# Garmin Score
+# Score Tracker
 
 Keep score of a game with two sides (Ultimate, soccer, hockey, lacrosse and
 more) on a Garmin watch. The score is saved with the activity in Garmin
@@ -8,7 +8,7 @@ There are two ways to use it. Pick whichever suits you, or install both:
 
 |                         | **Watch app** (recommended)                         | **Data field**                                          |
 |-------------------------|-----------------------------------------------------|---------------------------------------------------------|
-| How you start it        | Open **Garmin Score**, pick sport and Outdoor/Indoor | Start your usual built-in activity (e.g. Ultimate)      |
+| How you start it        | Open **Score Tracker**, pick sport and Outdoor/Indoor | Start your usual built-in activity (e.g. Ultimate)      |
 | Scoring                 | **UP**/**DOWN** or tap a side; double-tap or **BACK** to undo | **LAP** once = Us, twice = Them, 3 times = undo         |
 | Reliability             | One button per action, nothing to time              | Quick presses can be miscounted while the lap screen is up |
 | Lap screen / lap buzz   | None                                                | Shows on every press (Garmin's, can't be turned off)    |
@@ -23,7 +23,7 @@ There are two ways to use it. Pick whichever suits you, or install both:
 ### Starting a game
 
 1. Open the apps list (press **START** on most watches) and choose
-   **Garmin Score**.
+   **Score Tracker**.
 2. Pick the **sport**: Ultimate, Soccer, Basketball, Hockey, Lacrosse, Rugby,
    Volleyball or Team Sport. The game is saved in Garmin Connect as that
    sport.
@@ -119,7 +119,7 @@ and turn off **Lap Alert**.
 On the watch, for each activity you want it in:
 1. Open the activity's settings, then **Data Screens → Add New**.
 2. Choose a layout. **1 field** gives a big full-screen scoreboard.
-3. Pick **Connect IQ → Garmin Score**.
+3. Pick **Connect IQ → Score Tracker**.
 4. Check that **Lap Key** is on.
 
 ---
@@ -134,7 +134,7 @@ On the watch, for each activity you want it in:
 | Time allowed between quick LAP presses |     | ✓     | 2.5 s (1.5 to 3.5 s) |
 
 **If you installed from the Connect IQ Store,** change these in the Connect IQ
-phone app: open **Garmin Score**, then **Settings**.
+phone app: open **Score Tracker**, then **Settings**.
 
 **If you sideloaded it** (copied the `.prg` yourself), the phone can't reach
 the settings. Edit `resources/settings/properties.xml` in the app's folder,
@@ -205,15 +205,15 @@ Products**.
 1. Get the code:
 
    ```bash
-   git clone https://github.com/<your-username>/garmin-score.git
+   git clone https://github.com/<your-username>/score-tracker.git
    ```
 
-2. In VS Code use **File → Open Folder…** and open **`garmin-score/watchapp`**
-   for the watch app, or **`garmin-score/datafield`** for the data field. Open
-   the app's own folder, not the top-level `garmin-score` folder.
+2. In VS Code use **File → Open Folder…** and open **`score-tracker/watchapp`**
+   for the watch app, or **`score-tracker/datafield`** for the data field. Open
+   the app's own folder, not the top-level `score-tracker` folder.
 3. Command palette, then **Monkey C: Build for Device**. Pick your watch.
 4. **Rename the output** so the two apps don't overwrite each other on the
-   watch, e.g. `garmin-score-app.prg` and `garmin-score-field.prg`.
+   watch, e.g. `score-tracker-app.prg` and `score-tracker-field.prg`.
 
 ### Try it in the simulator (optional)
 
@@ -224,7 +224,7 @@ Command palette, then **Monkey C: Run**.
 
 ### Run the tests (optional)
 
-`datafield/source/GarminScoreTests.mc` tests the data field's scoring logic:
+`datafield/source/ScoreTrackerTests.mc` tests the data field's scoring logic:
 single, double and triple presses, undo, reset, picking the score back up
 after a restart, and ignoring Auto Lap. Open the `datafield` folder and run
 **Monkey C: Run Tests**.
@@ -260,11 +260,6 @@ For each app:
    can take them), a category (**Apps** or **Data Fields**) and an icon.
 4. Garmin reviews it, usually within a few days.
 
-> **About the name:** Garmin's store rules may not allow an app named with the
-> "Garmin" trademark. If the review rejects the name, change `AppName` in that
-> app's `resources/strings/strings.xml` (for example to "Game Score") and
-> upload again. Sideloaded copies are not affected.
-
 Use the **same developer key** for every upload. The store refuses updates
 signed with a different key.
 
@@ -275,7 +270,7 @@ signed with a different key.
 ```
 watchapp/                         the watch app
   manifest.xml                    app id, supported watches, permissions
-  source/GarminScoreApp.mc        app entry point
+  source/ScoreTrackerApp.mc        app entry point
   source/Game.mc                  the game: recording, score, undo, stats, GPS
   source/ScoreView.mc             the screen
   source/PickMenus.mc             sport and Outdoor/Indoor lists shown on opening
@@ -284,8 +279,8 @@ watchapp/                         the watch app
 
 datafield/                        the data field
   manifest.xml                    app id, supported devices, permissions
-  source/GarminScoreApp.mc        app entry point, reloads settings
-  source/GarminScoreView.mc       LAP handling, drawing, FIT output
-  source/GarminScoreTests.mc      unit tests (test builds only)
+  source/ScoreTrackerApp.mc        app entry point, reloads settings
+  source/ScoreTrackerView.mc       LAP handling, drawing, FIT output
+  source/ScoreTrackerTests.mc      unit tests (test builds only)
   resources/                      strings, settings, icon, Garmin Connect labels
 ```

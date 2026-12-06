@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="b7c8cfcd999f4acabe2db2e6256ca4a4" type="datafield" name="@Strings.AppName" entry="GarminScoreApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="2.4.0">
+    <iq:application id="b7c8cfcd999f4acabe2db2e6256ca4a4" type="datafield" name="@Strings.AppName" entry="ScoreTrackerApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="2.4.0">
         <!--
             Every Connect IQ device with a BACK/LAP or LAP button that supports data
             fields on Connect IQ 2.4 or newer (156 devices). Generated from the

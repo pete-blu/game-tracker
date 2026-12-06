@@ -1,5 +1,5 @@
 <strings>
-    <string id="AppName">Garmin Score</string>
+    <string id="AppName">Score Tracker</string>
 
     <!-- Garmin Connect labels for the saved score -->
     <string id="ChartUs">Score - Us</string>

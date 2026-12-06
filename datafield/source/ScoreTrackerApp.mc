@@ -2,16 +2,16 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-class GarminScoreApp extends Application.AppBase {
+class ScoreTrackerApp extends Application.AppBase {
 
-    hidden var _view as GarminScoreView?;
+    hidden var _view as ScoreTrackerView?;
 
     function initialize() {
         AppBase.initialize();
     }
 
     function getInitialView() {
-        _view = new GarminScoreView();
+        _view = new ScoreTrackerView();
         return [ _view ];
     }
 

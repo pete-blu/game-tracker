@@ -10,9 +10,9 @@ import Toybox.WatchUi;
 //! Gives the tests a way to finish a burst of LAP presses immediately (instead
 //! of waiting for the press window) and to read the score.
 (:test)
-class TestableScoreView extends GarminScoreView {
+class TestableScoreView extends ScoreTrackerView {
     function initialize() {
-        GarminScoreView.initialize();
+        ScoreTrackerView.initialize();
     }
     function laps(n as Number) as Void {
         for (var i = 0; i < n; i++) {

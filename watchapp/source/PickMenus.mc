@@ -1,10 +1,10 @@
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-//! First screen when the app opens: "Garmin Score" with a list of sports.
+//! First screen when the app opens: "Score Tracker" with a list of sports.
 //! The sport used last time is highlighted, so START picks it straight away.
 function buildSportMenu(game as Game) as WatchUi.Menu2 {
-    var menu = new WatchUi.Menu2({ :title => "Garmin Score", :focus => game.sportIndex });
+    var menu = new WatchUi.Menu2({ :title => "Score Tracker", :focus => game.sportIndex });
     for (var i = 0; i < SPORTS.size(); i++) {
         menu.addItem(new WatchUi.MenuItem(SPORTS[i][0] as String, null, i, null));
     }

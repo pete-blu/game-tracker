@@ -7,7 +7,7 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-//! Garmin Score: a score-keeping data field for any sport.
+//! Score Tracker: a score-keeping data field for any sport.
 //!
 //! Connect IQ data fields cannot see the UP/DOWN/START buttons; the only
 //! button they are told about is LAP. So the score is driven by LAP presses:
@@ -23,7 +23,7 @@ import Toybox.WatchUi;
 //! Auto Lap: on newer devices (Connect IQ 5.2.2+, e.g. fenix 8) the watch says
 //! what caused each lap, and anything other than a button press is ignored.
 //! On older devices Auto Lap looks exactly like a press, so it must be off.
-class GarminScoreView extends WatchUi.DataField {
+class ScoreTrackerView extends WatchUi.DataField {
 
     const DEFAULT_WINDOW_MS = 2500;
 
