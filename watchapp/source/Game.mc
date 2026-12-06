@@ -147,6 +147,9 @@ class Game {
     hidden var _trackEveryMs as Number = 2000;
     hidden var _lastTrackMs as Number = 0;
 
+    //! True while the track screen is showing (so it's never opened twice).
+    var trackOpen as Boolean = false;
+
     function hasTrack() as Boolean {
         return trackLat.size() >= 2;
     }

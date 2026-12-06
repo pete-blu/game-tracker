@@ -94,24 +94,36 @@ class TrackView extends WatchUi.View {
             dc.drawText(w / 2, h * 86 / 100, Graphics.FONT_SMALL, text, c);
         }
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 94 / 100, Graphics.FONT_XTINY, "UP/DOWN: back", c);
+        dc.drawText(w / 2, h * 94 / 100, Graphics.FONT_XTINY, "Tap: back", c);
     }
 }
 
-//! UP, DOWN, BACK or a swipe either way returns to the score screen.
+//! Any button, tap or swipe returns to the score screen.
 class TrackDelegate extends WatchUi.BehaviorDelegate {
 
-    function initialize() {
+    hidden var _game as Game;
+
+    function initialize(game as Game) {
         BehaviorDelegate.initialize();
+        _game = game;
     }
 
+    // Buttons and gestures that arrive as behaviors (UP/DOWN, swipe up/down,
+    // BACK, swipe right, START, tap).
     function onPreviousPage() as Boolean { return back(); }
     function onNextPage() as Boolean { return back(); }
     function onBack() as Boolean { return back(); }
-    function onSelect() as Boolean { return true; }
+    function onSelect() as Boolean { return back(); }
+
+    // Anything that doesn't arrive as a behavior (e.g. a swipe left).
+    function onSwipe(evt as WatchUi.SwipeEvent) as Boolean { return back(); }
+    function onTap(evt as WatchUi.ClickEvent) as Boolean { return back(); }
 
     hidden function back() as Boolean {
-        WatchUi.popView(WatchUi.SLIDE_DOWN);
+        if (_game.trackOpen) {
+            _game.trackOpen = false;
+            WatchUi.popView(WatchUi.SLIDE_DOWN);
+        }
         return true;
     }
 }

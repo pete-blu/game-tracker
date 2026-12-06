@@ -137,7 +137,7 @@ class ScoreView extends WatchUi.View {
         var bottom = _game.sportName();
         var bottomColor = Graphics.COLOR_LT_GRAY;
         if (saved && _game.hasTrack()) {
-            bottom = "DOWN: GPS track";
+            bottom = "Tap: GPS track";
             bottomColor = Graphics.COLOR_WHITE;
         }
         dc.setColor(bottomColor, Graphics.COLOR_TRANSPARENT);

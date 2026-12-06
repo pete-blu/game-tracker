@@ -54,9 +54,10 @@ The screen shows:
 **Saving:** press **START**, then choose **Save**. The menu shows the final
 score. The watch buzzes three times. Press **BACK** to close the app.
 
-**GPS track:** after saving an outdoor game, press **UP** or **DOWN** (or
-swipe up or down) to see the route you covered. Press **UP**, **DOWN**,
-**BACK** or swipe again to return to the score. Indoor games have no track.
+**GPS track:** after saving an outdoor game, **tap the screen** (or swipe any
+direction, or press **UP**/**DOWN**) to see the route you covered. Tap, swipe
+or press any button to return to the score. On the score screen, **BACK**
+closes the app. Indoor games have no track.
 - **On watches with maps** (fenix 7/8, epix, enduro 3, Forerunner 955/965/970,
   MARQ, D2, Descent and others), the track is drawn on the watch's map, with
   pins at the start and finish.
