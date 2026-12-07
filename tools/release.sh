@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a release of the Score Tracker watch app.
+# Build a release of the Game Tracker watch app.
 #
 #   tools/release.sh            version = today's date (YYYY-MM-DD, or -2, -3...
 #                               if a release already went out today)
@@ -10,8 +10,8 @@
 #      "## <version>".
 #   2. Writes the version into the app (shown at the bottom of the sport list).
 #   3. Builds, into dist/<version>/:
-#        ScoreTracker-<version>.iq    upload this to the Connect IQ Store
-#        ScoreTracker-<version>.prg   for sideloading onto your own watch
+#        GameTracker-<version>.iq    upload this to the Connect IQ Store
+#        GameTracker-<version>.prg   for sideloading onto your own watch
 #   4. Commits "Release <version>", tags it <version>, and pushes both to GitHub.
 #
 # Settings (environment variables):
@@ -71,7 +71,7 @@ fi
 [[ -z "$(git status --porcelain)" ]] || die "uncommitted changes; commit or stash them first"
 grep -q "^## $VERSION\$" CHANGELOG.md || die "add a '## $VERSION' section to CHANGELOG.md (and commit it) first"
 
-echo "Releasing Score Tracker $VERSION"
+echo "Releasing Game Tracker $VERSION"
 
 # --- stamp the version into the app ------------------------------------------
 sed -i.bak "s|<string id=\"AppVersion\">[^<]*</string>|<string id=\"AppVersion\">$VERSION</string>|" "$STRINGS"
@@ -83,17 +83,17 @@ OUT="$ROOT/dist/$VERSION"
 mkdir -p "$OUT"
 cd "$APP"
 echo "Building $DEVICE .prg..."
-"$MONKEYC" -f monkey.jungle -d "$DEVICE" -o "$OUT/ScoreTracker-$VERSION.prg" -y "$KEY" -r
+"$MONKEYC" -f monkey.jungle -d "$DEVICE" -o "$OUT/GameTracker-$VERSION.prg" -y "$KEY" -r
 echo "Building store .iq for every supported watch (takes a few minutes)..."
-"$MONKEYC" -e -f monkey.jungle -o "$OUT/ScoreTracker-$VERSION.iq" -y "$KEY" -r
+"$MONKEYC" -e -f monkey.jungle -o "$OUT/GameTracker-$VERSION.iq" -y "$KEY" -r
 # The compiler leaves debug and settings files next to the .prg; keep just the app.
-find "$OUT" -mindepth 1 ! -name "ScoreTracker-$VERSION.prg" ! -name "ScoreTracker-$VERSION.iq" -exec rm -rf {} +
+find "$OUT" -mindepth 1 ! -name "GameTracker-$VERSION.prg" ! -name "GameTracker-$VERSION.iq" -exec rm -rf {} +
 cd "$ROOT"
 
 # --- commit, tag, push -------------------------------------------------------
 git add "$STRINGS"
 git commit -q -m "Release $VERSION"
-git tag -a "$VERSION" -m "Score Tracker $VERSION"
+git tag -a "$VERSION" -m "Game Tracker $VERSION"
 if [[ "${NO_PUSH:-}" != "1" ]]; then
     git push -q origin HEAD
     git push -q origin "$VERSION"
@@ -101,9 +101,9 @@ fi
 
 cat <<EOF
 
-Done: Score Tracker $VERSION
-  Store upload:  dist/$VERSION/ScoreTracker-$VERSION.iq
-  Sideload:      dist/$VERSION/ScoreTracker-$VERSION.prg  ($DEVICE)
+Done: Game Tracker $VERSION
+  Store upload:  dist/$VERSION/GameTracker-$VERSION.iq
+  Sideload:      dist/$VERSION/GameTracker-$VERSION.prg  ($DEVICE)
 
 In the Connect IQ developer dashboard, upload the .iq as an update and enter
 version: $VERSION

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="da58a771ba4c4bfd9d09a89cb4073d33" type="watch-app" name="@Strings.AppName" entry="ScoreTrackerApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.0.0">
+    <iq:application id="da58a771ba4c4bfd9d09a89cb4073d33" type="watch-app" name="@Strings.AppName" entry="GameTrackerApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.0.0">
         <!--
             Every Connect IQ watch that runs watch apps on Connect IQ 3.0 or newer
             and has UP/DOWN buttons or a touch screen (134 devices). Generated

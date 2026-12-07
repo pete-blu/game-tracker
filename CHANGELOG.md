@@ -7,6 +7,11 @@ number typed into the Connect IQ Store when uploading.
 `tools/release.sh` builds a release from the newest section below. Add a
 section for the new version before running it.
 
+## 2026-12-07-2
+
+- Renamed from Score Tracker to **Game Tracker** (another store app already
+  uses the old name). Same app, same settings: it updates in place.
+
 ## 2026-12-07
 
 - **Goal log:** every point is listed with the activity time it was scored,

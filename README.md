@@ -1,4 +1,4 @@
-# Score Tracker
+# Game Tracker
 
 Keep score of a game with two sides (Ultimate, soccer, hockey, lacrosse and
 more) on a Garmin watch, while it records the activity with your time, heart
@@ -10,7 +10,7 @@ rate, distance and steps. The score is also written into the activity's file
 ### Starting a game
 
 1. Open the apps list (press **START** on most watches) and choose
-   **Score Tracker**.
+   **Game Tracker**.
 2. Pick the **sport**: Ultimate, Soccer, Basketball, Hockey, Lacrosse, Rugby,
    Volleyball or Team Sport. **Ultimate is saved as a Run** (Indoor: indoor
    run), because Strava has no Ultimate type and turns team sports into a
@@ -128,7 +128,7 @@ To turn it off, use the **Warn if driving or not moving** setting (see
 | Warn if driving or not moving          | On      |
 
 **If you installed from the Connect IQ Store,** change these in the Connect IQ
-phone app: open **Score Tracker**, then **Settings**.
+phone app: open **Game Tracker**, then **Settings**.
 
 **If you sideloaded it** (copied the `.prg` yourself), the phone can't reach
 the settings. Edit `watchapp/resources/settings/properties.xml`,
@@ -207,11 +207,11 @@ Products**.
 1. Get the code:
 
    ```bash
-   git clone https://github.com/pete-blu/score-tracker.git
+   git clone https://github.com/pete-blu/game-tracker.git
    ```
 
-2. In VS Code use **File → Open Folder…** and open **`score-tracker/watchapp`**
-   (not the top-level `score-tracker` folder).
+2. In VS Code use **File → Open Folder…** and open **`game-tracker/watchapp`**
+   (not the top-level `game-tracker` folder).
 3. Command palette, then **Monkey C: Build for Device**. Pick your watch.
 ### Try it in the simulator (optional)
 
@@ -263,14 +263,14 @@ To make a release:
 
 1. Add a `## <version>` section at the top of `CHANGELOG.md` saying what
    changed, and commit it.
-2. Run, from the `score-tracker` folder:
+2. Run, from the `game-tracker` folder:
 
    ```bash
    GARMIN_KEY=/path/to/developer_key.der tools/release.sh
    ```
 
    It stamps the version into the app, builds
-   `dist/<version>/ScoreTracker-<version>.iq` (for the store) and `.prg` (for
+   `dist/<version>/GameTracker-<version>.iq` (for the store) and `.prg` (for
    your fenix 8), then commits, tags and pushes to GitHub. It finds the SDK
    that the SDK Manager installed; if it can't, set `MONKEYC` to the SDK's
    `bin/monkeyc`. `tools/release.sh` explains its other options at the top.
@@ -281,7 +281,7 @@ Built files (`dist/`, `.prg`, `.iq`) and keys never go into git.
 
 ## License
 
-Score Tracker is free software under the
+Game Tracker is free software under the
 [GNU General Public License v3](LICENSE): anyone may use, study, change and
 share it, and anything they distribute that's based on it must also be GPL v3
 with its source code available.
@@ -298,7 +298,7 @@ store/                            store icon, screenshot, listing text
 
 watchapp/                         the app
   manifest.xml                    app id, supported watches, permissions
-  source/ScoreTrackerApp.mc        app entry point
+  source/GameTrackerApp.mc        app entry point
   source/Game.mc                  the game: recording, score, undo, stats, GPS
   source/ScoreView.mc             the game screen
   source/TrackMapView.mc          GPS track on the map (watches with maps)

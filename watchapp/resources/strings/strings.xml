@@ -1,5 +1,5 @@
 <strings>
-    <string id="AppName">Score Tracker</string>
+    <string id="AppName">Game Tracker</string>
     <!-- Set by tools/release.sh. Shown at the bottom of the sport list. -->
     <string id="AppVersion">2026-12-07</string>
 

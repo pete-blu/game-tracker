@@ -2,7 +2,7 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-class ScoreTrackerApp extends Application.AppBase {
+class GameTrackerApp extends Application.AppBase {
 
     hidden var _game as Game?;
 

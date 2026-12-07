@@ -4,7 +4,7 @@ Text to paste into the store's upload form. Edit freely.
 
 ## App name
 
-Score Tracker
+Game Tracker
 
 ## Category
 
@@ -20,7 +20,7 @@ Keep the score of your game on your wrist while the watch records your
 activity: time, heart rate, distance, steps and GPS track.
 
 HOW IT WORKS
-- Open Score Tracker, pick the sport and Outdoor or Indoor. Recording starts
+- Open Game Tracker, pick the sport and Outdoor or Indoor. Recording starts
   straight away.
 - UP = +1 for your team, DOWN = +1 for the other team, BACK = undo.
 - Touch watches: tap the left or right side to score, double-tap to take a
@@ -33,6 +33,10 @@ Score, activity timer, heart rate, distance, steps and time of day.
 FORGOT TO STOP?
 If you start driving (or stop moving for 15 minutes) while the game is still
 recording, the app pauses the activity and asks if you want to save it.
+
+GOAL LOG
+Every point is logged with the time it was scored, who scored, and the
+score after it. Check it from the pause menu or after the game.
 
 AFTER THE GAME
 Outdoor games show your GPS track, on the map on watches that have maps.
