@@ -1,7 +1,7 @@
 <strings>
     <string id="AppName">Game Tracker</string>
     <!-- Set by tools/release.sh. Shown at the bottom of the sport list. -->
-    <string id="AppVersion">2026-12-07</string>
+    <string id="AppVersion">2026-12-07-2</string>
 
     <!-- Garmin Connect labels for the saved score -->
     <string id="ChartUs">Score - Us</string>
