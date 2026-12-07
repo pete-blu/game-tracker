@@ -41,14 +41,14 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
     // ---- Behaviors: pass through to onKey / onTap / onSwipe ------------------
 
     function onSelect() as Boolean { return false; }
-    // After the game, UP/DOWN or a swipe either way opens the GPS track.
+    // After the game, UP/DOWN or a swipe either way opens the goal log / GPS track.
     // During the game they pass through to onKey (buttons score) / onSwipe (ignored).
     function onPreviousPage() as Boolean { return afterGamePage(); }
     function onNextPage() as Boolean { return afterGamePage(); }
 
     hidden function afterGamePage() as Boolean {
         if (_game.state == STATE_SAVED) {
-            showTrack();
+            showAfterGame();
             return true;
         }
         return false;
@@ -68,7 +68,7 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
             return true;
         } else if (key == WatchUi.KEY_DOWN) {
             if (_game.state == STATE_SAVED) {
-                showTrack();
+                showAfterGame();
                 return true;
             }
             _game.scoreThem();
@@ -89,9 +89,19 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
         // During the game swipes are ignored so they never score, undo or
         // leave the game.
         if (_game.state == STATE_SAVED) {
-            showTrack();
+            showAfterGame();
         }
         return true;
+    }
+
+    //! After the game: the goal log, then the GPS track. With no goals, straight
+    //! to the track.
+    hidden function showAfterGame() as Void {
+        if (_game.goalCount() > 0) {
+            showGoals(_game, true);
+        } else {
+            showTrack();
+        }
     }
 
     hidden function showTrack() as Void {
@@ -104,8 +114,8 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
 
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
         if (_game.state == STATE_SAVED) {
-            // After the game a tap anywhere opens the GPS track.
-            showTrack();
+            // After the game a tap anywhere opens the goal log (then the GPS track).
+            showAfterGame();
             return true;
         }
         if (!_game.isActive()) {
@@ -186,6 +196,10 @@ function showPauseMenu(game as Game, title as String) as Void {
     var menu = new WatchUi.Menu2({ :title => title });
     menu.addItem(new WatchUi.MenuItem("Resume", null, :resume, null));
     menu.addItem(new WatchUi.MenuItem("Save", game.us.format("%d") + " - " + game.them.format("%d"), :save, null));
+    if (game.goalCount() > 0) {
+        var n = game.goalCount();
+        menu.addItem(new WatchUi.MenuItem("Goals", n.format("%d") + (n == 1 ? " point" : " points"), :goals, null));
+    }
     menu.addItem(new WatchUi.MenuItem("Discard", null, :discard, null));
     WatchUi.pushView(menu, new PauseMenuDelegate(game), WatchUi.SLIDE_UP);
 }
@@ -208,6 +222,8 @@ class PauseMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else if (id == :save) {
             _game.save();
             WatchUi.popView(WatchUi.SLIDE_DOWN);
+        } else if (id == :goals) {
+            showGoals(_game, false);
         } else if (id == :discard) {
             WatchUi.pushView(new WatchUi.Confirmation("Discard this game?"),
                 new DiscardConfirmDelegate(_game), WatchUi.SLIDE_IMMEDIATE);

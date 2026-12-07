@@ -48,6 +48,8 @@ class Game {
     var us as Number = 0;
     var them as Number = 0;
     hidden var _history as Array<Number> = [] as Array<Number>;
+    //! Activity timer (ms) when each point in _history was scored.
+    hidden var _goalTimes as Array<Number> = [] as Array<Number>;
 
     // Settings
     var sportIndex as Number = 0;
@@ -380,6 +382,7 @@ class Game {
         if (!isActive()) { return; }
         us += 1;
         _history.add(SCORED_US);
+        _goalTimes.add(timerMs());
         writeFit();
         buzz([[100, 250]]);
     }
@@ -388,6 +391,7 @@ class Game {
         if (!isActive()) { return; }
         them += 1;
         _history.add(SCORED_THEM);
+        _goalTimes.add(timerMs());
         writeFit();
         buzz([[100, 200], [0, 150], [100, 200]]);
     }
@@ -398,6 +402,7 @@ class Game {
         if (n > 0) {
             var last = _history[n - 1];
             _history = _history.slice(0, n - 1);
+            _goalTimes = _goalTimes.slice(0, n - 1);
             if (last == SCORED_US && us > 0) {
                 us -= 1;
             } else if (last == SCORED_THEM && them > 0) {
@@ -419,12 +424,29 @@ class Game {
             for (var i = _history.size() - 1; i >= 0; i--) {
                 if (_history[i] == team) {
                     _history = _history.slice(0, i).addAll(_history.slice(i + 1, null));
+                    _goalTimes = _goalTimes.slice(0, i).addAll(_goalTimes.slice(i + 1, null));
                     break;
                 }
             }
             writeFit();
         }
         buzz([[100, 900]]);
+    }
+
+    //! Number of points in the goal log.
+    function goalCount() as Number {
+        return _history.size();
+    }
+
+    //! Point i of the goal log (0 = first point of the game):
+    //! [scored by us?, activity timer in ms, us score after it, them score after it].
+    function goal(i as Number) as Array {
+        var u = 0;
+        var t = 0;
+        for (var j = 0; j <= i; j++) {
+            if (_history[j] == SCORED_US) { u += 1; } else { t += 1; }
+        }
+        return [_history[i] == SCORED_US, _goalTimes[i], u, t];
     }
 
     // ---- Stats ---------------------------------------------------------------

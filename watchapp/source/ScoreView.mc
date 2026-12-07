@@ -141,7 +141,10 @@ class ScoreView extends WatchUi.View {
         // Very bottom: the sport, or after an outdoor game, how to see the track
         var bottom = _game.sportName();
         var bottomColor = Graphics.COLOR_LT_GRAY;
-        if (saved && _game.hasTrack()) {
+        if (saved && _game.goalCount() > 0) {
+            bottom = "Tap: goals";
+            bottomColor = Graphics.COLOR_WHITE;
+        } else if (saved && _game.hasTrack()) {
             bottom = "Tap: GPS track";
             bottomColor = Graphics.COLOR_WHITE;
         }
@@ -185,14 +188,7 @@ class ScoreView extends WatchUi.View {
     }
 
     hidden function timerText(ms as Number) as String {
-        var secs = ms / 1000;
-        var hrs = secs / 3600;
-        var mins = (secs / 60) % 60;
-        var s = secs % 60;
-        if (hrs > 0) {
-            return hrs.format("%d") + ":" + mins.format("%02d") + ":" + s.format("%02d");
-        }
-        return mins.format("%d") + ":" + s.format("%02d");
+        return formatTime(ms);
     }
 
     //! First font in the list whose sample text fits in the box.

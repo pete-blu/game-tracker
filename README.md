@@ -30,7 +30,7 @@ press START twice. If you picked the wrong sport, press START, choose
 | **UP**                    | +1 Us                                               | 1 short buzz     |
 | **DOWN**                  | +1 Them                                             | 2 short buzzes   |
 | **BACK**                  | Undo: −1 from whichever team scored last            | 1 long buzz      |
-| **START**                 | Pause, then choose **Resume**, **Save** or **Discard** | 1 buzz        |
+| **START**                 | Pause, then choose **Resume**, **Save**, **Goals** or **Discard** | 1 buzz |
 
 The screen shows:
 - time of day, at the top
@@ -41,10 +41,22 @@ The screen shows:
 **Saving:** press **START**, then choose **Save**. The menu shows the final
 score. The watch buzzes three times. Press **BACK** to close the app.
 
-**GPS track:** after saving an outdoor game, **tap the screen** (or swipe any
-direction, or press **UP**/**DOWN**) to see the route you covered. Tap, swipe
-or press any button to return to the score. On the score screen, **BACK**
-closes the app. Indoor games have no track.
+**Goal log:** every point is logged with the activity time it was scored,
+who scored, and the score after it, for example `23:41  US  5-3`.
+- **During the game:** press **START** and choose **Goals** from the pause menu.
+- **After the game:** tap the score screen (or swipe, or press **UP**/**DOWN**).
+- Long games take more than one page: **DOWN** or swipe up for the next
+  rows, **UP** or swipe down for the previous rows. **BACK** returns.
+- Undoing a point removes it from the log too.
+- The log lives on the watch while the app is open. Garmin Connect has the
+  **Score** charts, which show the same thing over time (Store installs only;
+  see [What gets saved](#what-gets-saved)).
+
+**GPS track:** after saving an outdoor game, go past the last page of the goal
+log (tap, or swipe up) to see the route you covered. With no goals, a tap on
+the score screen goes straight to the track. Tap, swipe or press any button to
+return to the score. On the score screen, **BACK** closes the app. Indoor
+games have no track.
 - **On watches with maps** (fenix 7/8, epix, enduro 3, Forerunner 955/965/970,
   MARQ, D2, Descent and others), the track is drawn on the watch's map, with
   pins at the start and finish.
@@ -252,5 +264,6 @@ watchapp/                         the app
   source/TrackView.mc             GPS track as a plain line (other watches)
   source/PickMenus.mc             sport and Outdoor/Indoor lists shown on opening
   source/ScoreDelegate.mc         buttons, touch, pause menu
+  source/GoalsView.mc             goal log screen
   resources/                      strings, settings, icon, Garmin Connect labels
 ```

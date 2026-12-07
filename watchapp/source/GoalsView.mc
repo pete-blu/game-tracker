@@ -1,0 +1,190 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+//! Activity time as m:ss, or h:mm:ss after an hour.
+function formatTime(ms as Number) as String {
+    var secs = ms / 1000;
+    var hrs = secs / 3600;
+    var mins = (secs / 60) % 60;
+    var s = secs % 60;
+    if (hrs > 0) {
+        return hrs.format("%d") + ":" + mins.format("%02d") + ":" + s.format("%02d");
+    }
+    return mins.format("%d") + ":" + s.format("%02d");
+}
+
+//! The goal log: every point in order, with the activity time it was scored,
+//! who scored, and the score after it. Opened from the pause menu, or by
+//! tapping / swiping the score screen after the game.
+class GoalsView extends WatchUi.View {
+
+    hidden var _game as Game;
+    hidden var _first as Number = 0;      // index of the first row shown
+    hidden var _perPage as Number = 6;    // rows that fit, worked out when drawn
+
+    function initialize(game as Game) {
+        View.initialize();
+        _game = game;
+    }
+
+    //! Show the next rows. False if already showing the last ones.
+    function nextPage() as Boolean {
+        if (_first + _perPage >= _game.goalCount()) {
+            return false;
+        }
+        _first += _perPage;
+        WatchUi.requestUpdate();
+        return true;
+    }
+
+    //! Show the previous rows. False if already at the top.
+    function prevPage() as Boolean {
+        if (_first == 0) {
+            return false;
+        }
+        _first -= _perPage;
+        if (_first < 0) {
+            _first = 0;
+        }
+        WatchUi.requestUpdate();
+        return true;
+    }
+
+    function onUpdate(dc as Graphics.Dc) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var c = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
+
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+        dc.drawText(w / 2, h * 11 / 100, Graphics.FONT_XTINY, "GOALS", c);
+
+        var n = _game.goalCount();
+        if (n == 0) {
+            dc.drawText(w / 2, h / 2, Graphics.FONT_SMALL, "No goals yet", c);
+            return;
+        }
+
+        // Rows between 21% and 81% of the screen height (clear of a round
+        // screen's narrow top and bottom).
+        var font = Graphics.FONT_TINY;
+        var rowH = dc.getFontHeight(font) + 2;
+        var top = h * 21 / 100;
+        _perPage = (h * 60 / 100) / rowH;
+        if (_perPage < 1) {
+            _perPage = 1;
+        }
+
+        var xTime = w * 27 / 100;
+        var xTeam = w * 52 / 100;
+        var xScore = w * 76 / 100;
+        var nameMax = w * 24 / 100;
+
+        for (var row = 0; row < _perPage; row++) {
+            var i = _first + row;
+            if (i >= n) {
+                break;
+            }
+            var g = _game.goal(i);
+            var byUs = g[0] as Boolean;
+            var y = top + row * rowH + rowH / 2;
+
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(xTime, y, font, formatTime(g[1] as Number), c);
+
+            dc.setColor(byUs ? Graphics.COLOR_GREEN : Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(xTeam, y, font, shorten(dc, byUs ? _game.usName : _game.themName, font, nameMax), c);
+
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(xScore, y, font, (g[2] as Number).format("%d") + "-" + (g[3] as Number).format("%d"), c);
+        }
+
+        // Which rows are showing, e.g. "1-6 of 21"
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        var last = _first + _perPage;
+        if (last > n) {
+            last = n;
+        }
+        var footer = (n > _perPage)
+            ? (_first + 1).format("%d") + "-" + last.format("%d") + " of " + n.format("%d")
+            : n.format("%d") + (n == 1 ? " point" : " points");
+        dc.drawText(w / 2, h * 88 / 100, Graphics.FONT_XTINY, footer, c);
+    }
+
+    hidden function shorten(dc as Graphics.Dc, text as String, font as Graphics.FontDefinition, maxW as Number) as String {
+        var t = text;
+        while (t.length() > 1 && dc.getTextWidthInPixels(t, font) > maxW) {
+            t = t.substring(0, t.length() - 1) as String;
+        }
+        return t;
+    }
+}
+
+//! Goal log controls:
+//!   DOWN / swipe up      next rows; past the last rows, the next screen
+//!   UP / swipe down      previous rows; at the top, back
+//!   tap / START / swipe left   next screen
+//!   BACK / swipe right   back
+//! After the game, "next screen" is the GPS track if there is one, otherwise
+//! back to the score. From the pause menu it's always back.
+class GoalsDelegate extends WatchUi.BehaviorDelegate {
+
+    hidden var _game as Game;
+    hidden var _view as GoalsView;
+    hidden var _afterGame as Boolean;
+
+    function initialize(game as Game, view as GoalsView, afterGame as Boolean) {
+        BehaviorDelegate.initialize();
+        _game = game;
+        _view = view;
+        _afterGame = afterGame;
+    }
+
+    function onNextPage() as Boolean {
+        if (!_view.nextPage()) {
+            advance();
+        }
+        return true;
+    }
+
+    function onPreviousPage() as Boolean {
+        if (!_view.prevPage()) {
+            close();
+        }
+        return true;
+    }
+
+    function onSelect() as Boolean { advance(); return true; }
+    function onBack() as Boolean { close(); return true; }
+    function onMenu() as Boolean { return true; }
+    function onSwipe(evt as WatchUi.SwipeEvent) as Boolean { advance(); return true; }
+    function onTap(evt as WatchUi.ClickEvent) as Boolean { advance(); return true; }
+
+    hidden function advance() as Void {
+        if (_afterGame && _game.hasTrack()) {
+            // Replace this screen with the track; leaving the track returns
+            // to the score screen.
+            WatchUi.switchToView(makeTrackView(_game), new TrackDelegate(_game), WatchUi.SLIDE_UP);
+        } else {
+            close();
+        }
+    }
+
+    hidden function close() as Void {
+        if (_game.trackOpen) {
+            _game.trackOpen = false;
+            WatchUi.popView(WatchUi.SLIDE_DOWN);
+        }
+    }
+}
+
+//! Opens the goal log on top of the current screen.
+function showGoals(game as Game, afterGame as Boolean) as Void {
+    if (game.trackOpen) {
+        return;   // already open (stops a quick double tap opening it twice)
+    }
+    game.trackOpen = true;
+    var view = new GoalsView(game);
+    WatchUi.pushView(view, new GoalsDelegate(game, view, afterGame), WatchUi.SLIDE_UP);
+}
