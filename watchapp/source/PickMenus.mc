@@ -8,6 +8,9 @@ function buildSportMenu(game as Game) as WatchUi.Menu2 {
     for (var i = 0; i < SPORTS.size(); i++) {
         menu.addItem(new WatchUi.MenuItem(SPORTS[i][0] as String, null, i, null));
     }
+    // Last item: which version is installed (does nothing when picked).
+    menu.addItem(new WatchUi.MenuItem("Version",
+        WatchUi.loadResource(Rez.Strings.AppVersion) as String, :version, null));
     return menu;
 }
 
@@ -21,6 +24,9 @@ class SportMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item as WatchUi.MenuItem) as Void {
+        if (item.getId() == :version) {
+            return;
+        }
         _game.chooseSport(item.getId() as Number);
         var menu = new WatchUi.Menu2({ :title => _game.sportName(), :focus => _game.useGps ? 0 : 1 });
         menu.addItem(new WatchUi.MenuItem("Outdoor", "Uses GPS for distance", :outdoor, null));

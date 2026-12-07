@@ -1,0 +1,30 @@
+# Changelog
+
+Versions are release dates (`YYYY-MM-DD`). A second release on the same day
+gets `-2`, `-3` and so on. Each version is a git tag, and is the version
+number typed into the Connect IQ Store when uploading.
+
+`tools/release.sh` builds a release from the newest section below. Add a
+section for the new version before running it.
+
+## 2026-12-07
+
+- **Goal log:** every point is listed with the activity time it was scored,
+  who scored, and the score after it. Open it from the pause menu
+  (**Goals**), or by tapping the score screen after the game.
+- The installed version is shown at the bottom of the sport list.
+- Licensed under GPL v3.
+
+## 2026-12-06
+
+First Connect IQ Store release.
+
+- Pick the sport and Outdoor/Indoor on opening; recording starts straight away.
+- Score with UP/DOWN or by tapping each side; BACK or double-tap to undo.
+- One screen with the score, timer, heart rate, distance, steps and time of day.
+- Ultimate saved as a run (indoor run indoors), so it shows properly on Strava.
+- Pause menu: Resume / Save / Discard.
+- GPS track after outdoor games, on the map on watches with maps.
+- "Driving?" / "Still playing?" warning that pauses a forgotten activity.
+- Final score and score charts written to the activity's FIT file.
+- Settings: team names, vibration, driving / not-moving warning.

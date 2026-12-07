@@ -250,11 +250,52 @@ app, with no VS Code or USB needed, and change the settings from their phone.
 Use the **same developer key** for every upload. The store refuses updates
 signed with a different key.
 
+## Versions and releases
+
+Versions are release dates, `YYYY-MM-DD` (a second release on the same day is
+`YYYY-MM-DD-2`). The first Store release was **2026-12-06**. Every release is
+listed in [CHANGELOG.md](CHANGELOG.md) and tagged in git with its version, so
+GitHub shows exactly what code went into each Store upload (**Tags** on the
+repo page). The installed version shows at the bottom of the watch's sport
+list ("dev" for a build that didn't come from the release script).
+
+To make a release:
+
+1. Add a `## <version>` section at the top of `CHANGELOG.md` saying what
+   changed, and commit it.
+2. Run, from the `score-tracker` folder:
+
+   ```bash
+   GARMIN_KEY=/path/to/developer_key.der tools/release.sh
+   ```
+
+   It stamps the version into the app, builds
+   `dist/<version>/ScoreTracker-<version>.iq` (for the store) and `.prg` (for
+   your fenix 8), then commits, tags and pushes to GitHub. It finds the SDK
+   that the SDK Manager installed; if it can't, set `MONKEYC` to the SDK's
+   `bin/monkeyc`. `tools/release.sh` explains its other options at the top.
+3. In the developer dashboard, upload the `.iq` as an update, enter the same
+   version, and paste the changelog section into "What's new".
+
+Built files (`dist/`, `.prg`, `.iq`) and keys never go into git.
+
+## License
+
+Score Tracker is free software under the
+[GNU General Public License v3](LICENSE): anyone may use, study, change and
+share it, and anything they distribute that's based on it must also be GPL v3
+with its source code available.
+
 ---
 
 ## Project layout
 
 ```
+CHANGELOG.md                      what changed in each version
+LICENSE                           GPL v3
+tools/release.sh                  builds, versions and tags a release
+store/                            store icon, screenshot, listing text
+
 watchapp/                         the app
   manifest.xml                    app id, supported watches, permissions
   source/ScoreTrackerApp.mc        app entry point

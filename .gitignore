@@ -4,3 +4,4 @@ bin/
 *.der
 *.pem
 developer_key*
+dist/
