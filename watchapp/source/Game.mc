@@ -8,6 +8,7 @@ import Toybox.Lang;
 import Toybox.Position;
 import Toybox.Sensor;
 import Toybox.System;
+import Toybox.WatchUi;
 
 //! Sports the app can record as. Each entry:
 //!   [name, FIT sport, FIT sub-sport outdoors, FIT sub-sport indoors]
@@ -19,16 +20,27 @@ import Toybox.System;
 //! Ultimate is recorded as a run: Strava has no Ultimate type (team sport
 //! arrives there as a generic "Workout"), and Garmin Connect only showed it as
 //! "Team Sports" anyway.
+//! The name is a string resource, so it shows in the watch's language.
 const SPORTS = [
-    ["Ultimate", 1, 0, 45],
-    ["Soccer", 7, 0, 0],
-    ["Basketball", 6, 0, 0],
-    ["Hockey", 73, 0, 0],
-    ["Lacrosse", 74, 0, 0],
-    ["Rugby", 72, 0, 0],
-    ["Volleyball", 75, 0, 0],
-    ["Team Sport", 70, 0, 0]
+    [Rez.Strings.SportUltimate, 1, 0, 45],
+    [Rez.Strings.SportSoccer, 7, 0, 0],
+    [Rez.Strings.SportBasketball, 6, 0, 0],
+    [Rez.Strings.SportHockey, 73, 0, 0],
+    [Rez.Strings.SportLacrosse, 74, 0, 0],
+    [Rez.Strings.SportRugby, 72, 0, 0],
+    [Rez.Strings.SportVolleyball, 75, 0, 0],
+    [Rez.Strings.SportTeam, 70, 0, 0]
 ];
+
+//! A string resource in the watch's language.
+function tr(id as ResourceId) as String {
+    return WatchUi.loadResource(id) as String;
+}
+
+//! Name of sport i, in the watch's language.
+function sportLabel(i as Number) as String {
+    return tr(SPORTS[i][0] as ResourceId);
+}
 
 enum GameState {
     STATE_READY,      // app open, activity not started
@@ -54,8 +66,8 @@ class Game {
     // Settings
     var sportIndex as Number = 0;
     var useGps as Boolean = true;
-    var usName as String = "US";
-    var themName as String = "THEM";
+    var usName as String = "";
+    var themName as String = "";
     hidden var _vibrate as Boolean = true;
     var forgotAlerts as Boolean = true;
 
@@ -87,8 +99,9 @@ class Game {
     }
 
     function loadProperties() as Void {
-        usName = readName("usName", "US");
-        themName = readName("themName", "THEM");
+        // "US" / "THEM" are the settings' defaults: show them in the watch's language.
+        usName = readName("usName", "US", tr(Rez.Strings.DefaultUs));
+        themName = readName("themName", "THEM", tr(Rez.Strings.DefaultThem));
         var v = readProperty("vibrate");
         _vibrate = (v instanceof Boolean) ? v : true;
         var a = readProperty("forgotAlerts");
@@ -98,11 +111,11 @@ class Game {
     // ---- Settings (changed from the watch before a game starts) --------------
 
     function sportName() as String {
-        return SPORTS[sportIndex][0] as String;
+        return sportLabel(sportIndex);
     }
 
     function locationName() as String {
-        return useGps ? "Outdoor" : "Indoor";
+        return tr(useGps ? Rez.Strings.Outdoor : Rez.Strings.Indoor);
     }
 
     //! Picked from the sport list when the app opens.
@@ -206,7 +219,7 @@ class Game {
         }
         var sport = SPORTS[sportIndex];
         _session = ActivityRecording.createSession({
-            :name => sport[0] as String,
+            :name => sportName(),
             :sport => sport[1] as Activity.Sport,
             :subSport => (useGps ? sport[2] : sport[3]) as Activity.SubSport
         });
@@ -335,7 +348,7 @@ class Game {
             _fastSecs = 0;
         }
         if (_fastSecs >= DRIVE_SECS) {
-            return forgotToStop("Driving?");
+            return forgotToStop(tr(Rez.Strings.Driving));
         }
 
         var s = steps();
@@ -347,7 +360,7 @@ class Game {
             _idleSince = now;
             indoorGps(false);
         } else if (now - _idleSince >= IDLE_MS) {
-            return forgotToStop("Still playing?");
+            return forgotToStop(tr(Rez.Strings.StillPlaying));
         } else if (!useGps && now - _idleSince >= INDOOR_GPS_AFTER_MS) {
             indoorGps(true);
         }
@@ -524,12 +537,12 @@ class Game {
         Attention.vibrate(profile);
     }
 
-    hidden function readName(key as String, fallback as String) as String {
+    hidden function readName(key as String, englishDefault as String, fallback as String) as String {
         var v = readProperty(key);
-        if (v instanceof String && v.length() > 0) {
+        if (v instanceof String && v.length() > 0 && !v.toUpper().equals(englishDefault)) {
             return v.toUpper();
         }
-        return fallback;
+        return fallback.toUpper();
     }
 
     hidden function readProperty(key as String) as Application.Properties.ValueType or Null {

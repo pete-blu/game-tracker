@@ -4,12 +4,12 @@ import Toybox.WatchUi;
 //! First screen when the app opens: "Game Tracker" with a list of sports.
 //! The sport used last time is highlighted, so START picks it straight away.
 function buildSportMenu(game as Game) as WatchUi.Menu2 {
-    var menu = new WatchUi.Menu2({ :title => "Game Tracker", :focus => game.sportIndex });
+    var menu = new WatchUi.Menu2({ :title => tr(Rez.Strings.AppName), :focus => game.sportIndex });
     for (var i = 0; i < SPORTS.size(); i++) {
-        menu.addItem(new WatchUi.MenuItem(SPORTS[i][0] as String, null, i, null));
+        menu.addItem(new WatchUi.MenuItem(sportLabel(i), null, i, null));
     }
     // Last item: which version is installed (does nothing when picked).
-    menu.addItem(new WatchUi.MenuItem("Version",
+    menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Version),
         WatchUi.loadResource(Rez.Strings.AppVersion) as String, :version, null));
     return menu;
 }
@@ -29,8 +29,8 @@ class SportMenuDelegate extends WatchUi.Menu2InputDelegate {
         }
         _game.chooseSport(item.getId() as Number);
         var menu = new WatchUi.Menu2({ :title => _game.sportName(), :focus => _game.useGps ? 0 : 1 });
-        menu.addItem(new WatchUi.MenuItem("Outdoor", "Uses GPS for distance", :outdoor, null));
-        menu.addItem(new WatchUi.MenuItem("Indoor", "No GPS", :indoor, null));
+        menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Outdoor), tr(Rez.Strings.OutdoorHint), :outdoor, null));
+        menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Indoor), tr(Rez.Strings.NoGps), :indoor, null));
         WatchUi.pushView(menu, new LocationMenuDelegate(_game), WatchUi.SLIDE_LEFT);
     }
 

@@ -2,6 +2,11 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
+//! "1 point" / "12 points" in the watch's language.
+function pointsText(n as Number) as String {
+    return (n == 1) ? tr(Rez.Strings.OnePoint) : Lang.format(tr(Rez.Strings.NPoints), [n]);
+}
+
 //! Activity time as m:ss, or h:mm:ss after an hour.
 function formatTime(ms as Number) as String {
     var secs = ms / 1000;
@@ -58,11 +63,11 @@ class GoalsView extends WatchUi.View {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
-        dc.drawText(w / 2, h * 11 / 100, Graphics.FONT_XTINY, "GOALS", c);
+        dc.drawText(w / 2, h * 11 / 100, Graphics.FONT_XTINY, tr(Rez.Strings.GoalsTitle), c);
 
         var n = _game.goalCount();
         if (n == 0) {
-            dc.drawText(w / 2, h / 2, Graphics.FONT_SMALL, "No goals yet", c);
+            dc.drawText(w / 2, h / 2, Graphics.FONT_SMALL, tr(Rez.Strings.NoGoals), c);
             return;
         }
 
@@ -107,8 +112,8 @@ class GoalsView extends WatchUi.View {
             last = n;
         }
         var footer = (n > _perPage)
-            ? (_first + 1).format("%d") + "-" + last.format("%d") + " of " + n.format("%d")
-            : n.format("%d") + (n == 1 ? " point" : " points");
+            ? Lang.format(tr(Rez.Strings.PageOf), [_first + 1, last, n])
+            : pointsText(n);
         dc.drawText(w / 2, h * 88 / 100, Graphics.FONT_XTINY, footer, c);
     }
 

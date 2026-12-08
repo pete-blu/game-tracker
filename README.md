@@ -118,6 +118,22 @@ To turn it off, use the **Warn if driving or not moving** setting (see
 
 ---
 
+## Languages
+
+The app shows its text in the watch's language. It's translated into 35
+languages: English, German, French, Spanish, Italian, Portuguese, Dutch,
+Danish, Swedish, Norwegian, Finnish, Polish, Czech, Slovak, Hungarian,
+Romanian, Croatian, Slovenian, Estonian, Latvian, Lithuanian, Russian,
+Ukrainian, Bulgarian, Greek, Turkish, Japanese, Korean, Chinese (simplified
+and traditional), Indonesian, Malay, Vietnamese, Thai, Hebrew and Arabic.
+Any other language shows English.
+
+The translations were written without a native speaker's review, so
+corrections are welcome. Each language's text is in
+`watchapp/resources-<language>/strings/strings.xml` (English is in
+`watchapp/resources/strings/strings.xml`). The team names default to the
+watch's language too, unless you set your own in the settings.
+
 ## Settings (phone app or Garmin Express)
 
 | Setting                                | Default |
@@ -306,5 +322,6 @@ watchapp/                         the app
   source/PickMenus.mc             sport and Outdoor/Indoor lists shown on opening
   source/ScoreDelegate.mc         buttons, touch, pause menu
   source/GoalsView.mc             goal log screen
-  resources/                      strings, settings, icon, Garmin Connect labels
+  resources/                      English text, settings, icon, Garmin Connect labels
+  resources-<language>/           translated text (35 languages)
 ```

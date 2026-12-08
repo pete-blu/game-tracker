@@ -1,9 +1,50 @@
 <strings>
+    <!-- English, and the fallback for any text a translation leaves out.
+         Translations: resources-<language>/strings/strings.xml -->
     <string id="AppName">Game Tracker</string>
     <!-- Set by tools/release.sh. Shown at the bottom of the sport list. -->
     <string id="AppVersion">2026-12-07-2</string>
-
-    <!-- Garmin Connect labels for the saved score -->
+    <string id="SportUltimate">Ultimate</string>
+    <string id="SportSoccer">Soccer</string>
+    <string id="SportBasketball">Basketball</string>
+    <string id="SportHockey">Hockey</string>
+    <string id="SportLacrosse">Lacrosse</string>
+    <string id="SportRugby">Rugby</string>
+    <string id="SportVolleyball">Volleyball</string>
+    <string id="SportTeam">Team Sport</string>
+    <string id="DefaultUs">US</string>
+    <string id="DefaultThem">THEM</string>
+    <string id="Outdoor">Outdoor</string>
+    <string id="Indoor">Indoor</string>
+    <string id="OutdoorHint">Uses GPS for distance</string>
+    <string id="NoGps">No GPS</string>
+    <string id="Version">Version</string>
+    <string id="Paused">Paused</string>
+    <string id="Resume">Resume</string>
+    <string id="Save">Save</string>
+    <string id="Goals">Goals</string>
+    <string id="Discard">Discard</string>
+    <string id="DiscardConfirm">Discard this game?</string>
+    <string id="Driving">Driving?</string>
+    <string id="StillPlaying">Still playing?</string>
+    <string id="Discarded">Discarded</string>
+    <string id="BackToClose">BACK to close</string>
+    <string id="StatusPaused">PAUSED</string>
+    <string id="StatusSaved">SAVED - BACK to close</string>
+    <string id="TapGoals">Tap: goals</string>
+    <string id="TapTrack">Tap: GPS track</string>
+    <string id="TapBack">Tap: back</string>
+    <string id="LabelBpm">BPM</string>
+    <string id="LabelSteps">STEPS</string>
+    <string id="GoalsTitle">GOALS</string>
+    <string id="NoGoals">No goals yet</string>
+    <string id="OnePoint">1 point</string>
+    <string id="NPoints">$1$ points</string>
+    <string id="PageOf">$1$-$2$ of $3$</string>
+    <string id="TrackTitle">GPS TRACK</string>
+    <string id="NoTrack">No GPS track</string>
+    <string id="MapStart">Start</string>
+    <string id="MapFinish">Finish</string>
     <string id="ChartUs">Score - Us</string>
     <string id="ChartThem">Score - Them</string>
     <string id="LabelUs">Us</string>
@@ -11,8 +52,6 @@
     <string id="LabelFinalUs">Final Score - Us</string>
     <string id="LabelFinalThem">Final Score - Them</string>
     <string id="UnitPoints">pts</string>
-
-    <!-- Settings (phone app / Garmin Express) -->
     <string id="SettingUsName">Your team name</string>
     <string id="SettingThemName">Opponent name</string>
     <string id="SettingVibrate">Vibrate to confirm</string>

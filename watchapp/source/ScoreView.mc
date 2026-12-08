@@ -48,7 +48,7 @@ class ScoreView extends WatchUi.View {
 
         var state = _game.state;
         if (state == STATE_DISCARDED) {
-            drawMessage(dc, "Discarded", "BACK to close");
+            drawMessage(dc, tr(Rez.Strings.Discarded), tr(Rez.Strings.BackToClose));
         } else {
             drawGame(dc);
         }
@@ -107,7 +107,7 @@ class ScoreView extends WatchUi.View {
 
         var hr = _game.heartRate();
         drawStat(dc, cols[0], valueY, labelY, valueFont,
-            (hr != null && !saved) ? hr.format("%d") : "--", "BPM", Graphics.COLOR_RED);
+            (hr != null && !saved) ? hr.format("%d") : "--", tr(Rez.Strings.LabelBpm), Graphics.COLOR_RED);
 
         var dist = _game.distance();
         var metric = System.getDeviceSettings().distanceUnits == System.UNIT_METRIC;
@@ -119,37 +119,37 @@ class ScoreView extends WatchUi.View {
 
         var steps = _game.steps();
         drawStat(dc, cols[2], valueY, labelY, valueFont,
-            (steps != null) ? steps.format("%d") : "--", "STEPS", Graphics.COLOR_ORANGE);
+            (steps != null) ? steps.format("%d") : "--", tr(Rez.Strings.LabelSteps), Graphics.COLOR_ORANGE);
 
         // Status line
         var status = null;
         var statusColor = Graphics.COLOR_LT_GRAY;
         if (paused) {
-            status = "PAUSED";
+            status = tr(Rez.Strings.StatusPaused);
             statusColor = _pauseColor;
         } else if (saved) {
-            status = "SAVED - BACK to close";
+            status = tr(Rez.Strings.StatusSaved);
             statusColor = Graphics.COLOR_GREEN;
         } else if (_game.useGps && _game.gpsQuality < Position.QUALITY_POOR) {
-            status = "No GPS";
+            status = tr(Rez.Strings.NoGps);
         }
         if (status != null) {
             dc.setColor(statusColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, h * 85 / 100, Graphics.FONT_XTINY, status, c);
+            dc.drawText(w / 2, h * 85 / 100, Graphics.FONT_XTINY, fitText(dc, status, Graphics.FONT_XTINY, w * 68 / 100), c);
         }
 
         // Very bottom: the sport, or after an outdoor game, how to see the track
         var bottom = _game.sportName();
         var bottomColor = Graphics.COLOR_LT_GRAY;
         if (saved && _game.goalCount() > 0) {
-            bottom = "Tap: goals";
+            bottom = tr(Rez.Strings.TapGoals);
             bottomColor = Graphics.COLOR_WHITE;
         } else if (saved && _game.hasTrack()) {
-            bottom = "Tap: GPS track";
+            bottom = tr(Rez.Strings.TapTrack);
             bottomColor = Graphics.COLOR_WHITE;
         }
         dc.setColor(bottomColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 93 / 100, Graphics.FONT_XTINY, bottom, c);
+        dc.drawText(w / 2, h * 93 / 100, Graphics.FONT_XTINY, fitText(dc, bottom, Graphics.FONT_XTINY, w * 54 / 100), c);
     }
 
     hidden function drawStat(dc as Graphics.Dc, x as Number, valueY as Number, labelY as Number,
@@ -158,7 +158,7 @@ class ScoreView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, valueY, font, value, c);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, labelY, Graphics.FONT_XTINY, label, c);
+        dc.drawText(x, labelY, Graphics.FONT_XTINY, fitText(dc, label, Graphics.FONT_XTINY, dc.getWidth() * 27 / 100), c);
     }
 
     hidden function drawMessage(dc as Graphics.Dc, title as String, hint as String) as Void {

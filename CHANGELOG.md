@@ -7,6 +7,13 @@ number typed into the Connect IQ Store when uploading.
 `tools/release.sh` builds a release from the newest section below. Add a
 section for the new version before running it.
 
+## 2026-12-08
+
+- The app now shows its text in the watch's language: 35 languages, including
+  German, French, Spanish, Italian, Portuguese, Dutch, the Nordic languages,
+  Polish, Russian, Japanese, Korean and Chinese.
+- The default team names (US / THEM) follow the watch's language.
+
 ## 2026-12-07-2
 
 - Renamed from Score Tracker to **Game Tracker** (another store app already

@@ -162,9 +162,9 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
             _game.start();
         } else if (state == STATE_RUNNING) {
             _game.pause();
-            showPauseMenu(_game, "Paused");
+            showPauseMenu(_game, tr(Rez.Strings.Paused));
         } else if (state == STATE_PAUSED) {
-            showPauseMenu(_game, "Paused");
+            showPauseMenu(_game, tr(Rez.Strings.Paused));
         } else {
             System.exit();
         }
@@ -194,13 +194,13 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
 //! thinks you forgot to stop ("Driving?", "Still playing?").
 function showPauseMenu(game as Game, title as String) as Void {
     var menu = new WatchUi.Menu2({ :title => title });
-    menu.addItem(new WatchUi.MenuItem("Resume", null, :resume, null));
-    menu.addItem(new WatchUi.MenuItem("Save", game.us.format("%d") + " - " + game.them.format("%d"), :save, null));
+    menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Resume), null, :resume, null));
+    menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Save), game.us.format("%d") + " - " + game.them.format("%d"), :save, null));
     if (game.goalCount() > 0) {
         var n = game.goalCount();
-        menu.addItem(new WatchUi.MenuItem("Goals", n.format("%d") + (n == 1 ? " point" : " points"), :goals, null));
+        menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Goals), pointsText(n), :goals, null));
     }
-    menu.addItem(new WatchUi.MenuItem("Discard", null, :discard, null));
+    menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Discard), null, :discard, null));
     WatchUi.pushView(menu, new PauseMenuDelegate(game), WatchUi.SLIDE_UP);
 }
 
@@ -225,7 +225,7 @@ class PauseMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else if (id == :goals) {
             showGoals(_game, false);
         } else if (id == :discard) {
-            WatchUi.pushView(new WatchUi.Confirmation("Discard this game?"),
+            WatchUi.pushView(new WatchUi.Confirmation(tr(Rez.Strings.DiscardConfirm)),
                 new DiscardConfirmDelegate(_game), WatchUi.SLIDE_IMMEDIATE);
         }
     }

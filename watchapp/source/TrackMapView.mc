@@ -38,10 +38,10 @@ class TrackMapView extends WatchUi.MapView {
 
         var start = new WatchUi.MapMarker(location(lat[0], lon[0]));
         start.setIcon(WatchUi.MAP_MARKER_ICON_PIN, 0, 0);
-        start.setLabel("Start");
+        start.setLabel(tr(Rez.Strings.MapStart));
         var finish = new WatchUi.MapMarker(location(lat[n - 1], lon[n - 1]));
         finish.setIcon(WatchUi.MAP_MARKER_ICON_PIN, 0, 0);
-        finish.setLabel("Finish");
+        finish.setLabel(tr(Rez.Strings.MapFinish));
         setMapMarker([start, finish] as Array<WatchUi.MapMarker>);
 
         // Show the whole track with a margin around it (at least ~40 m each way,
