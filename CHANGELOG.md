@@ -1,7 +1,8 @@
 # Changelog
 
-Versions are release dates (`YYYY-MM-DD`). A second release on the same day
-gets `-2`, `-3` and so on. Each version is a git tag, and is the version
+Versions are release dates (`YYYY-MM-DD`). Another release on the same day
+adds a letter: `2026-12-24a`, `2026-12-24b` and so on. (2026-12-07-2 was
+numbered before this rule.) Each version is a git tag, and is the version
 number typed into the Connect IQ Store when uploading.
 
 `tools/release.sh` builds a release from the newest section below. Add a

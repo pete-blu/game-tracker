@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Build a release of the Game Tracker watch app.
 #
-#   tools/release.sh            version = today's date (YYYY-MM-DD, or -2, -3...
-#                               if a release already went out today)
-#   tools/release.sh 2026-12-24 a specific version
+#   tools/release.sh             version = today's date, YYYY-MM-DD. Another
+#                                release the same day adds a letter:
+#                                2026-12-24a, 2026-12-24b...
+#   tools/release.sh 2026-12-24b a specific version
 #
 # What it does:
 #   1. Checks the git working tree is clean and CHANGELOG.md has a section
@@ -57,15 +58,15 @@ if [[ $# -ge 1 ]]; then
     VERSION="$1"
     git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null && die "tag $VERSION already exists"
 else
-    VERSION="$(date +%Y-%m-%d)"
-    n=2
-    base="$VERSION"
-    while git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null; do
-        VERSION="$base-$n"
-        n=$((n + 1))
+    base="$(date +%Y-%m-%d)"
+    VERSION="$base"
+    for letter in "" a b c d e f g h i j k l m n o p q r s t u v w x y z; do
+        VERSION="$base$letter"
+        git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null || break
     done
+    git rev-parse -q --verify "refs/tags/$VERSION" >/dev/null && die "too many releases today"
 fi
-[[ "$VERSION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]+)?$ ]] || die "version must look like 2026-12-24 or 2026-12-24-2"
+[[ "$VERSION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]?$ ]] || die "version must look like 2026-12-24 or 2026-12-24a"
 
 # --- checks ------------------------------------------------------------------
 [[ -z "$(git status --porcelain)" ]] || die "uncommitted changes; commit or stash them first"

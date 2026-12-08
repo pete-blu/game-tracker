@@ -268,8 +268,8 @@ signed with a different key.
 
 ## Versions and releases
 
-Versions are release dates, `YYYY-MM-DD` (a second release on the same day is
-`YYYY-MM-DD-2`). The first Store release was **2026-12-06**. Every release is
+Versions are the release date, `YYYY-MM-DD`. Another release on the same day
+adds a letter: `YYYY-MM-DDa`, then `YYYY-MM-DDb` and so on. The first Store release was **2026-12-06**. Every release is
 listed in [CHANGELOG.md](CHANGELOG.md) and tagged in git with its version, so
 GitHub shows exactly what code went into each Store upload (**Tags** on the
 repo page). The installed version shows at the bottom of the watch's sport
