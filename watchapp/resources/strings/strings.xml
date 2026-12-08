@@ -3,7 +3,7 @@
          Translations: resources-<language>/strings/strings.xml -->
     <string id="AppName">Game Tracker</string>
     <!-- Set by tools/release.sh. Shown at the bottom of the sport list. -->
-    <string id="AppVersion">2026-12-07-2</string>
+    <string id="AppVersion">2026-12-08</string>
     <string id="SportUltimate">Ultimate</string>
     <string id="SportSoccer">Soccer</string>
     <string id="SportBasketball">Basketball</string>
