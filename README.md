@@ -293,7 +293,10 @@ To make a release:
 3. In the developer dashboard, upload the `.iq` as an update, enter the same
    version, and paste the changelog section into "What's new".
 
-Built files (`dist/`, `.prg`, `.iq`) and keys never go into git.
+Built files (`dist/`, `.prg`, `.iq`) and keys never go into the `main`
+branch. The store file for each release is kept on the separate
+[`downloads`](https://github.com/pete-blu/game-tracker/tree/downloads) branch,
+in a folder named after the version, so it can be downloaded from GitHub.
 
 ## License
 
