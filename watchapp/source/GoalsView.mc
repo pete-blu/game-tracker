@@ -117,8 +117,15 @@ class GoalsView extends WatchUi.View {
                 dc.setColor(byUs ? Graphics.COLOR_GREEN : Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
                 dc.drawText(xTeam, y, font, shorten(dc, byUs ? _game.usName : _game.themName, font, nameMax), c);
 
+                // The score after it: "21-14", or in cricket the batting side's
+                // runs and wickets, "145/6".
+                var after = (g[2] as Number).format("%d") + "-" + (g[3] as Number).format("%d");
+                if (_game.cricket()) {
+                    after = (byUs ? g[2] as Number : g[3] as Number).format("%d") + "/"
+                        + (byUs ? g[5] as Number : g[6] as Number).format("%d");
+                }
                 dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-                dc.drawText(xScore, y, font, (g[2] as Number).format("%d") + "-" + (g[3] as Number).format("%d"), c);
+                dc.drawText(xScore, y, font, after, c);
             }
         }
 
@@ -130,7 +137,7 @@ class GoalsView extends WatchUi.View {
         }
         var footer = (n > _perPage)
             ? Lang.format(tr(Rez.Strings.PageOf), [_first + 1, last, n])
-            : pointsText(n);
+            : (_game.scoringList() == null ? pointsText(n) : "");
         dc.drawText(w / 2, h * 88 / 100, Graphics.FONT_XTINY, footer, c);
     }
 

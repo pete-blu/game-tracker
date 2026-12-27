@@ -42,9 +42,17 @@ AFTER THE GAME
 Outdoor games show your GPS track, on the map on watches that have maps.
 
 SPORTS
-Ultimate (saved as a run, so it shows up properly on Strava), Soccer,
-Floorball, Basketball, Hockey, Lacrosse, Rugby, Volleyball, Team Sport.
-Golf and Disc Golf keep just your own score, with no opponent.
+Team: Ultimate (saved as a run, so it shows up properly on Strava), Soccer,
+Football, Baseball, Basketball, Cricket, Field Hockey, Floorball, Ice Hockey,
+Lacrosse, Rugby, Softball, Volleyball, Team Sport.
+Racket: Badminton, Padel, Pickleball, Platform Tennis, Racquetball, Squash,
+Table Tennis.
+Solo (just your own score): Golf, Disc Golf, Mini Golf, Archery, Bowling,
+Climbing, Darts, Fishing, Target Shooting, Solo Sport.
+
+BIGGER SCORES
+Hold UP for touchdowns, field goals, 3-pointers, tries, cricket fours, sixes
+and wickets.
 
 SCORE IN GARMIN CONNECT
 The final score and a score chart appear in the activity in Garmin Connect.

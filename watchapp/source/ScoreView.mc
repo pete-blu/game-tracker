@@ -77,13 +77,13 @@ class ScoreView extends WatchUi.View {
         var scoreFont = pickFont(dc,
             [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM,
              Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE] as Array<Graphics.FontDefinition>,
-            "88", w * 30 / 100, h * 20 / 100);
+            _game.cricket() ? "188/8" : "88", w * 30 / 100, h * 20 / 100);
         var scoreY = h * 33 / 100;
         if (_game.solo()) {
             // Golf and other one-sided sports: just your score, in the middle.
             dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
             dc.drawText(w / 2, h * 19 / 100, labelFont, fitText(dc, tr(Rez.Strings.ScoreLabel), labelFont, w * 60 / 100), c);
-            dc.drawText(w / 2, scoreY, scoreFont, _game.us.format("%d"), c);
+            dc.drawText(w / 2, scoreY, scoreFont, _game.sideText(true), c);
         } else {
             dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
             dc.drawText(w * 30 / 100, h * 19 / 100, labelFont, fitText(dc, _game.usName, labelFont, labelMax), c);
@@ -91,9 +91,9 @@ class ScoreView extends WatchUi.View {
             dc.drawText(w * 70 / 100, h * 19 / 100, labelFont, fitText(dc, _game.themName, labelFont, labelMax), c);
 
             dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w * 30 / 100, scoreY, scoreFont, _game.us.format("%d"), c);
+            dc.drawText(w * 30 / 100, scoreY, scoreFont, _game.sideText(true), c);
             dc.setColor(_themColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w * 70 / 100, scoreY, scoreFont, _game.them.format("%d"), c);
+            dc.drawText(w * 70 / 100, scoreY, scoreFont, _game.sideText(false), c);
             dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
             dc.drawText(w / 2, scoreY, Graphics.FONT_MEDIUM, "-", c);
         }
@@ -151,6 +151,12 @@ class ScoreView extends WatchUi.View {
         // Very bottom: the sport, or after an outdoor game, how to see the track
         var bottom = _game.sportName();
         var bottomColor = Graphics.COLOR_LT_GRAY;
+        if (_game.scoringList() != null && _game.state == STATE_RUNNING && _game.timerMs() < 15000) {
+            // First seconds of a football/basketball/rugby/cricket game: how to
+            // add a touchdown, 3-pointer, try...
+            bottom = tr(Rez.Strings.HoldUpHint);
+            bottomColor = Graphics.COLOR_WHITE;
+        }
         if (saved && _game.goalCount() > 0) {
             bottom = tr(Rez.Strings.TapGoals);
             bottomColor = Graphics.COLOR_WHITE;

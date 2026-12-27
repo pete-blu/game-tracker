@@ -1,8 +1,9 @@
 # Game Tracker
 
-Keep score of a game with two sides (Ultimate, soccer, floorball, hockey,
-lacrosse and more), or just your own score (golf, disc golf), on a Garmin watch, while it records the activity with your time, heart
-rate, distance and steps. The score is also written into the activity's file
+Keep score on a Garmin watch, while it records the activity with your time,
+heart rate, distance and steps: team games (Ultimate, soccer, football,
+basketball, cricket, hockey and more), racket sports (pickleball, padel,
+squash...) or just your own score (golf, disc golf, bowling, fishing...). The score is also written into the activity's file
 (see [What gets saved](#what-gets-saved)).
 
 ## Using it
@@ -11,14 +12,8 @@ rate, distance and steps. The score is also written into the activity's file
 
 1. Open the apps list (press **START** on most watches) and choose
    **Game Tracker**.
-2. Pick the **sport**: Ultimate, Soccer, Floorball, Basketball, Hockey,
-   Lacrosse, Rugby, Volleyball, Golf, Disc Golf or Team Sport. **Ultimate is
-   saved as a Run** (Indoor: indoor run), because Strava has no Ultimate type
-   and turns team sports into a generic "Workout". **Floorball is saved as
-   soccer**, as Garmin has no floorball type. The other sports are saved as
-   that sport.
-   **Golf and Disc Golf keep only your own score** (see
-   [Solo sports](#solo-sports-golf-disc-golf)).
+2. Pick the **sport** (see [Sports](#sports) for the full list and how each
+   is saved).
 3. Pick **Outdoor** (GPS on, for distance) or **Indoor** (GPS off). The game
    starts recording straight away. The watch buzzes and the timer starts.
    Outdoors, "No GPS" shows at the bottom until the watch has a GPS fix.
@@ -27,7 +22,46 @@ Your last sport and location are highlighted next time, so usually you just
 press START twice. If you picked the wrong sport, press START, choose
 **Discard**, and open the app again.
 
-### Solo sports (Golf, Disc Golf)
+### Sports
+
+| Group | Sports | Saved in Garmin as |
+|---|---|---|
+| Team | Ultimate | **Run** (Indoor: indoor run), because Strava has no Ultimate type and turns team sports into a generic "Workout" |
+| | Soccer, Football (American), Baseball, Basketball, Cricket, Field Hockey, Ice Hockey, Lacrosse, Rugby, Softball, Volleyball | that sport (softball as slow pitch) |
+| | Floorball | Soccer (Garmin has no floorball) |
+| | Team Sport | Team sport (for anything else) |
+| Racket (point count) | Badminton, Padel, Pickleball, Platform Tennis, Racquetball, Squash, Table Tennis | that sport (Racket) |
+| Solo | Golf, Disc Golf, Climbing (Indoor: indoor climbing), Fishing, Target Shooting | that sport |
+| | Mini Golf | Golf |
+| | Archery | Shooting (Garmin has no archery) |
+| | Bowling, Darts, Solo Sport | Generic activity, with the sport's name |
+
+A watch too old to know a sport type saves it as a generic activity, still
+named after the sport.
+
+Racket sports keep a plain point count (no games or sets).
+
+### Bigger scores: hold UP
+
+In sports where one score is worth more than a point, **hold UP** for a list
+of them, for either team (on a touch screen, a long press on a team's half
+shows that team's list). Pick one and its points are added and logged as one
+score. "Hold UP: scores" shows at the bottom for the first seconds of the game
+as a reminder.
+
+| Sport | List |
+|---|---|
+| Football | Touchdown +6, Field goal +3, 2-pt conversion +2, Safety +2, Extra point +1 |
+| Basketball | 3-pointer, 2-pointer, Free throw |
+| Rugby | Try +5, Conversion +2, Penalty goal +3, Drop goal +3 |
+| Cricket | +1, +2, +3, Four, Six, Wicket |
+| Baseball, Softball | +2, +3, +4 |
+
+**Cricket** shows runs and wickets, like 145/6. BACK undoes the last score
+(all its points, or the wicket). A double tap takes one point off that team's
+latest score, so a 3-pointer becomes a 2.
+
+### Solo sports
 
 There's no opponent: the screen shows one score, labeled SCORE, in the
 middle. **UP** or a tap anywhere adds a point, **DOWN** or a double tap takes

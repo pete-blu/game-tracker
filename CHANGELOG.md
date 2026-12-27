@@ -10,9 +10,21 @@ section for the new version before running it.
 
 ## 2026-12-27
 
-- New sport: **Floorball** (saved as soccer; Garmin has no floorball type).
-- New **solo sports**, Golf and Disc Golf, which keep only your own score:
-  one score in the middle; UP or a tap adds a point, DOWN takes one off.
+- 21 new sports, 31 in all:
+  - Team: Football (American), Baseball, Cricket, Field Hockey, Floorball
+    (saved as soccer), Ice Hockey (was Hockey), Softball.
+  - Racket, as a point count: Badminton, Padel, Pickleball, Platform Tennis,
+    Racquetball, Squash, Table Tennis.
+  - **Solo**, keeping only your own score: Golf, Disc Golf, Mini Golf,
+    Archery, Bowling, Climbing, Darts, Fishing, Target Shooting, Solo Sport.
+    One score in the middle; UP or a tap adds a point, DOWN takes one off.
+- **Hold UP** for bigger scores: touchdown, field goal, 3-pointer, try,
+  cricket four, six and wicket, and +2 to +4 runs in baseball and softball.
+  A long press on a team's half of the touch screen does the same.
+- Cricket shows runs and wickets (145/6).
+- The last sport is remembered by name, so new sports don't change which one
+  is highlighted.
+- Scores in the activity file can go past 255 (cricket).
 - The goal log after the game now fits four-letter team names like THEM
   (wider name column, and a slightly smaller font when a name still won't fit).
 - A heart in front of BPM and footprints in front of STEPS.

@@ -10,32 +10,91 @@ import Toybox.Sensor;
 import Toybox.System;
 import Toybox.WatchUi;
 
-//! Sports the app can record as. Each entry:
-//!   [name, FIT sport, FIT sub-sport outdoors, FIT sub-sport indoors, solo]
-//! solo = only your own score is kept (golf): no opponent.
-//! FIT numbers are used directly so older devices (whose API predates some of
-//! the named constants) record the same sport types.
-//!   1 = running (45 = indoor running), 70 = team sport, 7 = soccer,
-//!   6 = basketball, 73 = hockey, 74 = lacrosse, 72 = rugby, 75 = volleyball,
-//!   25 = golf, 69 = disc golf, 0 = generic.
-//! FIT has no floorball, so floorball is recorded as soccer.
+//! How a sport is scored (SPORTS entry field 5).
+const KIND_TEAM = 0;     // two sides, Us and Them
+const KIND_SOLO = 1;     // just your own score (golf, fishing): no opponent
+const KIND_CRICKET = 2;  // two sides, runs and wickets (145/6)
+
+//! Scoring lists, opened by holding UP (or a long press on a side of the
+//! screen) in sports where one score is worth more than one point.
+//! Each entry: [label (null = just "+N"), points]. Points -1 = a wicket.
+const SCORES_FOOTBALL = [
+    [Rez.Strings.ScTouchdown, 6], [Rez.Strings.ScFieldGoal, 3], [Rez.Strings.ScTwoPoint, 2],
+    [Rez.Strings.ScSafety, 2], [Rez.Strings.ScExtraPoint, 1]
+];
+const SCORES_BASKETBALL = [
+    [Rez.Strings.ScThree, 3], [Rez.Strings.ScTwo, 2], [Rez.Strings.ScFreeThrow, 1]
+];
+const SCORES_RUGBY = [
+    [Rez.Strings.ScTry, 5], [Rez.Strings.ScConversion, 2], [Rez.Strings.ScPenalty, 3],
+    [Rez.Strings.ScDropGoal, 3]
+];
+const SCORES_CRICKET = [
+    [null, 1], [null, 2], [null, 3], [Rez.Strings.ScFour, 4], [Rez.Strings.ScSix, 6],
+    [Rez.Strings.ScWicket, -1]
+];
+//! Baseball / softball: several runs at once (a home run with runners on).
+const SCORES_RUNS = [[null, 2], [null, 3], [null, 4]];
+
+//! Sports the app can record as, in the order they're listed. Each entry:
+//!   [key, name, FIT sport, FIT sub-sport outdoors, FIT sub-sport indoors,
+//!    kind, scoring list or null]
+//! key is what's saved to remember the last sport (positions change when
+//! sports are added). FIT numbers are used directly so older devices (whose
+//! API predates some of the named constants) record the same sport types:
+//!   0 generic, 1 running (sub 45 indoor), 6 basketball, 7 soccer,
+//!   9 American football, 25 golf, 29 fishing, 31 rock climbing (sub 68
+//!   indoor climbing), 49 baseball, 51 softball (slow pitch), 56 shooting,
+//!   64 racket (subs 84 pickleball, 85 padel, 93 platform tennis, 94 squash,
+//!   95 badminton, 96 racquetball, 97 table tennis), 69 disc golf,
+//!   70 team sport, 71 cricket, 72 rugby, 73 hockey (subs 90 field, 91 ice),
+//!   74 lacrosse, 75 volleyball.
+//! FIT has no floorball, bowling, darts or archery: floorball is saved as
+//! soccer, archery as shooting, bowling and darts as generic.
 //! Ultimate is recorded as a run: Strava has no Ultimate type (team sport
 //! arrives there as a generic "Workout"), and Garmin Connect only showed it as
 //! "Team Sports" anyway.
 //! The name is a string resource, so it shows in the watch's language.
 const SPORTS = [
-    [Rez.Strings.SportUltimate, 1, 0, 45, false],
-    [Rez.Strings.SportSoccer, 7, 0, 0, false],
-    [Rez.Strings.SportFloorball, 7, 0, 0, false],
-    [Rez.Strings.SportBasketball, 6, 0, 0, false],
-    [Rez.Strings.SportHockey, 73, 0, 0, false],
-    [Rez.Strings.SportLacrosse, 74, 0, 0, false],
-    [Rez.Strings.SportRugby, 72, 0, 0, false],
-    [Rez.Strings.SportVolleyball, 75, 0, 0, false],
-    [Rez.Strings.SportGolf, 25, 0, 0, true],
-    [Rez.Strings.SportDiscGolf, 69, 0, 0, true],
-    [Rez.Strings.SportTeam, 70, 0, 0, false]
+    // Team sports
+    ["ultimate", Rez.Strings.SportUltimate, 1, 0, 45, KIND_TEAM, null],
+    ["soccer", Rez.Strings.SportSoccer, 7, 0, 0, KIND_TEAM, null],
+    ["football", Rez.Strings.SportAmericanFootball, 9, 0, 0, KIND_TEAM, SCORES_FOOTBALL],
+    ["baseball", Rez.Strings.SportBaseball, 49, 0, 0, KIND_TEAM, SCORES_RUNS],
+    ["basketball", Rez.Strings.SportBasketball, 6, 0, 0, KIND_TEAM, SCORES_BASKETBALL],
+    ["cricket", Rez.Strings.SportCricket, 71, 0, 0, KIND_CRICKET, SCORES_CRICKET],
+    ["fieldhockey", Rez.Strings.SportFieldHockey, 73, 90, 90, KIND_TEAM, null],
+    ["floorball", Rez.Strings.SportFloorball, 7, 0, 0, KIND_TEAM, null],
+    ["icehockey", Rez.Strings.SportIceHockey, 73, 91, 91, KIND_TEAM, null],
+    ["lacrosse", Rez.Strings.SportLacrosse, 74, 0, 0, KIND_TEAM, null],
+    ["rugby", Rez.Strings.SportRugby, 72, 0, 0, KIND_TEAM, SCORES_RUGBY],
+    ["softball", Rez.Strings.SportSoftball, 51, 0, 0, KIND_TEAM, SCORES_RUNS],
+    ["volleyball", Rez.Strings.SportVolleyball, 75, 0, 0, KIND_TEAM, null],
+    ["team", Rez.Strings.SportTeam, 70, 0, 0, KIND_TEAM, null],
+    // Racket sports (a plain point count)
+    ["badminton", Rez.Strings.SportBadminton, 64, 95, 95, KIND_TEAM, null],
+    ["padel", Rez.Strings.SportPadel, 64, 85, 85, KIND_TEAM, null],
+    ["pickleball", Rez.Strings.SportPickleball, 64, 84, 84, KIND_TEAM, null],
+    ["platform", Rez.Strings.SportPlatformTennis, 64, 93, 93, KIND_TEAM, null],
+    ["racquetball", Rez.Strings.SportRacquetball, 64, 96, 96, KIND_TEAM, null],
+    ["squash", Rez.Strings.SportSquash, 64, 94, 94, KIND_TEAM, null],
+    ["tabletennis", Rez.Strings.SportTableTennis, 64, 97, 97, KIND_TEAM, null],
+    // Solo: only your own score
+    ["golf", Rez.Strings.SportGolf, 25, 0, 0, KIND_SOLO, null],
+    ["discgolf", Rez.Strings.SportDiscGolf, 69, 0, 0, KIND_SOLO, null],
+    ["minigolf", Rez.Strings.SportMiniGolf, 25, 0, 0, KIND_SOLO, null],
+    ["archery", Rez.Strings.SportArchery, 56, 0, 0, KIND_SOLO, null],
+    ["bowling", Rez.Strings.SportBowling, 0, 0, 0, KIND_SOLO, null],
+    ["climbing", Rez.Strings.SportClimbing, 31, 0, 68, KIND_SOLO, null],
+    ["darts", Rez.Strings.SportDarts, 0, 0, 0, KIND_SOLO, null],
+    ["fishing", Rez.Strings.SportFishing, 29, 0, 0, KIND_SOLO, null],
+    ["shooting", Rez.Strings.SportShooting, 56, 0, 0, KIND_SOLO, null],
+    ["solo", Rez.Strings.SportSolo, 0, 0, 0, KIND_SOLO, null]
 ];
+
+//! Versions up to 2026-12-08 saved the last sport as its position in this
+//! older, shorter list.
+const OLD_SPORT_KEYS = ["ultimate", "soccer", "basketball", "icehockey", "lacrosse", "rugby", "volleyball", "team"];
 
 //! A string resource in the watch's language.
 function tr(id as ResourceId) as String {
@@ -44,7 +103,7 @@ function tr(id as ResourceId) as String {
 
 //! Name of sport i, in the watch's language.
 function sportLabel(i as Number) as String {
-    return tr(SPORTS[i][0] as ResourceId);
+    return tr(SPORTS[i][1] as ResourceId);
 }
 
 enum GameState {
@@ -64,8 +123,13 @@ class Game {
     var state as GameState = STATE_READY;
     var us as Number = 0;
     var them as Number = 0;
+    //! Cricket: wickets lost by each side.
+    var usWickets as Number = 0;
+    var themWickets as Number = 0;
+    //! Every score in order: who scored (SCORED_US / SCORED_THEM), how many
+    //! points (-1 = a wicket) and the activity timer (ms) at the time.
     hidden var _history as Array<Number> = [] as Array<Number>;
-    //! Activity timer (ms) when each point in _history was scored.
+    hidden var _points as Array<Number> = [] as Array<Number>;
     hidden var _goalTimes as Array<Number> = [] as Array<Number>;
 
     // Settings
@@ -91,9 +155,18 @@ class Game {
     hidden var _lastSteps as Number = 0;
 
     function initialize() {
-        var s = Application.Storage.getValue("sport");
-        if (s instanceof Number && s >= 0 && s < SPORTS.size()) {
-            sportIndex = s;
+        var s = Application.Storage.getValue("sportKey");
+        if (s == null) {
+            // Saved by an older version as a position in its list.
+            var old = Application.Storage.getValue("sport");
+            if (old instanceof Number && old >= 0 && old < OLD_SPORT_KEYS.size()) {
+                s = OLD_SPORT_KEYS[old];
+            }
+        }
+        for (var i = 0; i < SPORTS.size(); i++) {
+            if (SPORTS[i][0].equals(s)) {
+                sportIndex = i;
+            }
         }
         var g = Application.Storage.getValue("gps");
         if (g instanceof Boolean) {
@@ -115,9 +188,33 @@ class Game {
 
     // ---- Settings (changed from the watch before a game starts) --------------
 
-    //! Only your own score is kept (golf): no opponent.
+    //! Only your own score is kept (golf, fishing): no opponent.
     function solo() as Boolean {
-        return SPORTS[sportIndex][4] as Boolean;
+        return SPORTS[sportIndex][5] == KIND_SOLO;
+    }
+
+    //! Cricket: runs and wickets.
+    function cricket() as Boolean {
+        return SPORTS[sportIndex][5] == KIND_CRICKET;
+    }
+
+    //! This sport's list of scores worth more than one point, or null.
+    function scoringList() as Array? {
+        return SPORTS[sportIndex][6] as Array?;
+    }
+
+    //! One side's score as shown: "12", or "145/6" in cricket.
+    function sideText(ofUs as Boolean) as String {
+        var runs = ofUs ? us : them;
+        if (cricket()) {
+            return runs.format("%d") + "/" + (ofUs ? usWickets : themWickets).format("%d");
+        }
+        return runs.format("%d");
+    }
+
+    //! The whole score: "13 - 8", "145/6 - 120/3", or just "72" when solo.
+    function scoreText() as String {
+        return solo() ? sideText(true) : sideText(true) + " - " + sideText(false);
     }
 
     function sportName() as String {
@@ -131,7 +228,7 @@ class Game {
     //! Picked from the sport list when the app opens.
     function chooseSport(index as Number) as Void {
         sportIndex = index;
-        Application.Storage.setValue("sport", sportIndex);
+        Application.Storage.setValue("sportKey", SPORTS[index][0]);
     }
 
     //! Picked right after the sport. Outdoor turns GPS on so it can get a fix
@@ -228,21 +325,31 @@ class Game {
             return;
         }
         var sport = SPORTS[sportIndex];
-        _session = ActivityRecording.createSession({
-            :name => sportName(),
-            :sport => sport[1] as Activity.Sport,
-            :subSport => (useGps ? sport[2] : sport[3]) as Activity.SubSport
-        });
+        try {
+            _session = ActivityRecording.createSession({
+                :name => sportName(),
+                :sport => sport[2] as Activity.Sport,
+                :subSport => (useGps ? sport[3] : sport[4]) as Activity.SubSport
+            });
+        } catch (e) {
+            // An older watch that doesn't know this sport type: record it as a
+            // generic activity, still with the sport's name.
+            _session = ActivityRecording.createSession({
+                :name => sportName(),
+                :sport => 0 as Activity.Sport,
+                :subSport => 0 as Activity.SubSport
+            });
+        }
         var session = _session as ActivityRecording.Session;
-        _fitUs = session.createField("score_us", 0, FitContributor.DATA_TYPE_UINT8,
+        _fitUs = session.createField("score_us", 0, FitContributor.DATA_TYPE_UINT16,
             { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
-        _fitFinalUs = session.createField("final_us", 2, FitContributor.DATA_TYPE_UINT8,
+        _fitFinalUs = session.createField("final_us", 2, FitContributor.DATA_TYPE_UINT16,
             { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "pts" });
         if (!solo()) {
             // Solo sports (golf) have no opponent, so no "Them" fields.
-            _fitThem = session.createField("score_them", 1, FitContributor.DATA_TYPE_UINT8,
+            _fitThem = session.createField("score_them", 1, FitContributor.DATA_TYPE_UINT16,
                 { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
-            _fitFinalThem = session.createField("final_them", 3, FitContributor.DATA_TYPE_UINT8,
+            _fitFinalThem = session.createField("final_them", 3, FitContributor.DATA_TYPE_UINT16,
                 { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "pts" });
         }
         writeFit();
@@ -405,74 +512,107 @@ class Game {
     // ---- Scoring ------------------------------------------------------------
 
     function scoreUs() as Void {
-        if (!isActive()) { return; }
-        us += 1;
-        _history.add(SCORED_US);
-        _goalTimes.add(timerMs());
-        writeFit();
-        buzz([[100, 250]]);
+        addScore(true, 1);
     }
 
     function scoreThem() as Void {
-        if (!isActive() || solo()) { return; }
-        them += 1;
-        _history.add(SCORED_THEM);
-        _goalTimes.add(timerMs());
-        writeFit();
-        buzz([[100, 200], [0, 150], [100, 200]]);
+        addScore(false, 1);
     }
 
+    //! A score of points (1 or more) for one side, or a wicket (points -1).
+    function addScore(byUs as Boolean, points as Number) as Void {
+        if (!isActive() || (!byUs && solo())) { return; }
+        if (points < 0) {
+            if (byUs) { usWickets += 1; } else { themWickets += 1; }
+        } else if (byUs) {
+            us += points;
+        } else {
+            them += points;
+        }
+        _history.add(byUs ? SCORED_US : SCORED_THEM);
+        _points.add(points);
+        _goalTimes.add(timerMs());
+        writeFit();
+        if (byUs) {
+            buzz([[100, 250]]);
+        } else {
+            buzz([[100, 200], [0, 150], [100, 200]]);
+        }
+    }
+
+    //! Takes back the last score (all of its points, or the wicket).
     function undo() as Void {
         if (!isActive()) { return; }
         var n = _history.size();
         if (n > 0) {
-            var last = _history[n - 1];
-            _history = _history.slice(0, n - 1);
-            _goalTimes = _goalTimes.slice(0, n - 1);
-            if (last == SCORED_US && us > 0) {
-                us -= 1;
-            } else if (last == SCORED_THEM && them > 0) {
-                them -= 1;
-            }
+            takeBack(n - 1, _points[n - 1]);
             writeFit();
         }
         buzz([[100, 900]]);
     }
 
-    //! Take a point off one team (double tap on that team's side). Also removes
-    //! that team's most recent point from the undo history.
+    //! Take one point off a side (double tap on that side, or DOWN when solo).
+    //! Comes off that side's most recent score: a 3-pointer becomes a 2, a
+    //! single point is removed from the goal log.
     function removePoint(fromUs as Boolean) as Void {
         if (!isActive()) { return; }
         var team = fromUs ? SCORED_US : SCORED_THEM;
-        var score = fromUs ? us : them;
-        if (score > 0) {
-            if (fromUs) { us -= 1; } else { them -= 1; }
-            for (var i = _history.size() - 1; i >= 0; i--) {
-                if (_history[i] == team) {
-                    _history = _history.slice(0, i).addAll(_history.slice(i + 1, null));
-                    _goalTimes = _goalTimes.slice(0, i).addAll(_goalTimes.slice(i + 1, null));
-                    break;
-                }
+        for (var i = _history.size() - 1; i >= 0; i--) {
+            if (_history[i] == team && _points[i] > 0) {
+                takeBack(i, 1);
+                writeFit();
+                break;
             }
-            writeFit();
         }
         buzz([[100, 900]]);
     }
 
-    //! Number of points in the goal log.
+    //! Takes amount points (or the wicket, amount -1) off score i, and drops
+    //! the score from the log when nothing is left of it.
+    hidden function takeBack(i as Number, amount as Number) as Void {
+        var byUs = _history[i] == SCORED_US;
+        if (amount < 0) {
+            if (byUs) { usWickets -= 1; } else { themWickets -= 1; }
+        } else if (byUs) {
+            us -= amount;
+        } else {
+            them -= amount;
+        }
+        var left = _points[i] - amount;
+        if (amount > 0 && left > 0) {
+            _points[i] = left;
+        } else {
+            _history = _history.slice(0, i).addAll(_history.slice(i + 1, null));
+            _points = _points.slice(0, i).addAll(_points.slice(i + 1, null));
+            _goalTimes = _goalTimes.slice(0, i).addAll(_goalTimes.slice(i + 1, null));
+        }
+    }
+
+    //! Number of scores in the goal log.
     function goalCount() as Number {
         return _history.size();
     }
 
-    //! Point i of the goal log (0 = first point of the game):
-    //! [scored by us?, activity timer in ms, us score after it, them score after it].
+    //! Score i of the goal log (0 = first of the game):
+    //! [scored by us?, activity timer in ms, us score after it, them score after
+    //!  it, points (-1 = wicket), us wickets after it, them wickets after it].
     function goal(i as Number) as Array {
         var u = 0;
         var t = 0;
+        var uw = 0;
+        var tw = 0;
         for (var j = 0; j <= i; j++) {
-            if (_history[j] == SCORED_US) { u += 1; } else { t += 1; }
+            var p = _points[j];
+            var byUs = _history[j] == SCORED_US;
+            if (p < 0) {
+                if (byUs) { uw += 1; } else { tw += 1; }
+            } else if (byUs) {
+                u += p;
+            } else {
+                t += p;
+            }
         }
-        return [_history[i] == SCORED_US, _goalTimes[i], u, t];
+        return [_history[i] == SCORED_US, _goalTimes[i], u, t, _points[i], uw, tw];
     }
 
     // ---- Stats ---------------------------------------------------------------

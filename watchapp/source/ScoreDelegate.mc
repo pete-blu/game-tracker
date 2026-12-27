@@ -6,13 +6,17 @@ import Toybox.WatchUi;
 //! Buttons:
 //!   START        start the game / pause (opens Resume, Save, Discard)
 //!   UP           +1 Us
-//!   DOWN         +1 Them
+//!   hold UP      list of bigger scores (touchdown +6, 3-pointer, try, wicket...)
+//!                in sports that have them
+//!   DOWN         +1 Them (solo sports: -1)
 //!   BACK         undo the last point (before the game: back to the sport list;
 //!                after the game: close the app)
 //!
 //! Touch screen (fenix 8, Venu, vivoactive and others):
 //!   tap the left (Us) or right (Them) half       +1 to that team
 //!   double-tap the left or right half            -1 from that team
+//!   long press the left or right half            that team's list of bigger
+//!                                                scores (sports that have one)
 //!   swipes                                       ignored
 //!
 //! How input arrives: the watch first calls the behavior method (onSelect,
@@ -82,7 +86,9 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
         } else if (key == WatchUi.KEY_ESC) {
             return onBackButton();
         } else if (key == WatchUi.KEY_MENU) {
-            return true;   // no menu on this screen
+            // Holding UP: the list of bigger scores, for both sides.
+            openScoringList(0);
+            return true;
         }
         return false;
     }
@@ -148,6 +154,30 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
+    //! Long press on one side: that side's list of bigger scores.
+    function onHold(evt as WatchUi.ClickEvent) as Boolean {
+        if (!_game.isActive()) {
+            return true;
+        }
+        var x = evt.getCoordinates()[0];
+        var side = (_game.solo() || x < System.getDeviceSettings().screenWidth / 2) ? SIDE_US : SIDE_THEM;
+        openScoringList(side);
+        return true;
+    }
+
+    //! side: SIDE_US or SIDE_THEM for one side's list, 0 for both.
+    hidden function openScoringList(side as Number) as Void {
+        if (!_game.isActive() || _game.scoringList() == null) {
+            return;
+        }
+        if (_pendingSide != 0) {
+            // A tap still waiting to count: count it now.
+            _tapTimer.stop();
+            onTapTimeout();
+        }
+        showScoringList(_game, side != SIDE_THEM, side != SIDE_US);
+    }
+
     //! No second tap came: it was a single tap, so add the point.
     function onTapTimeout() as Void {
         var side = _pendingSide;
@@ -201,11 +231,11 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
 function showPauseMenu(game as Game, title as String) as Void {
     var menu = new WatchUi.Menu2({ :title => title });
     menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Resume), null, :resume, null));
-    var score = game.solo() ? game.us.format("%d") : game.us.format("%d") + " - " + game.them.format("%d");
+    var score = game.scoreText();
     menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Save), score, :save, null));
     if (game.goalCount() > 0) {
         var n = game.goalCount();
-        menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Goals), pointsText(n), :goals, null));
+        menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Goals), game.scoringList() == null ? pointsText(n) : null, :goals, null));
     }
     menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Discard), null, :discard, null));
     WatchUi.pushView(menu, new PauseMenuDelegate(game), WatchUi.SLIDE_UP);
@@ -274,4 +304,46 @@ function makeTrackView(game as Game) as WatchUi.View {
 (:nomaps)
 function makeTrackView(game as Game) as WatchUi.View {
     return new TrackView(game);
+}
+
+//! The list of bigger scores (touchdown +6, field goal +3...). Each item says
+//! what it is worth and for which side: "+6  US".
+function showScoringList(game as Game, forUs as Boolean, forThem as Boolean) as Void {
+    var list = game.scoringList() as Array;
+    var menu = new WatchUi.Menu2({ :title => tr(Rez.Strings.ScoreLabel) });
+    for (var side = 0; side < 2; side++) {
+        var byUs = side == 0;
+        if ((byUs && !forUs) || (!byUs && (!forThem || game.solo()))) {
+            continue;
+        }
+        var team = byUs ? game.usName : game.themName;
+        for (var i = 0; i < list.size(); i++) {
+            var entry = list[i] as Array;
+            var label = entry[0];
+            var points = entry[1] as Number;
+            var value = points < 0 ? "" : "+" + points.format("%d");
+            var title = (label == null) ? value : tr(label as ResourceId);
+            var sub = (label == null || points < 0) ? team : value + "  " + team;
+            // id: side * 100 + points + 1 (points -1 = wicket)
+            menu.addItem(new WatchUi.MenuItem(title, sub, (byUs ? 100 : 200) + points + 1, null));
+        }
+    }
+    WatchUi.pushView(menu, new ScoringListDelegate(game), WatchUi.SLIDE_UP);
+}
+
+class ScoringListDelegate extends WatchUi.Menu2InputDelegate {
+
+    hidden var _game as Game;
+
+    function initialize(game as Game) {
+        Menu2InputDelegate.initialize();
+        _game = game;
+    }
+
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        var id = item.getId() as Number;
+        WatchUi.popView(WatchUi.SLIDE_DOWN);
+        _game.addScore(id < 200, id % 100 - 1);
+        WatchUi.requestUpdate();
+    }
 }
