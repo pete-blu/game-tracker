@@ -71,6 +71,7 @@
     <string id="TapBack">Atinge: înapoi</string>
     <string id="LabelBpm">BPM</string>
     <string id="LabelSteps">PAȘI</string>
+    <string id="NumberFormat">.,</string>
     <string id="GoalsTitle">GOLURI</string>
     <string id="NoGoals">Niciun gol încă</string>
     <string id="OnePoint">1 punct</string>

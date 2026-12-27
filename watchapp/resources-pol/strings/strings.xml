@@ -71,6 +71,7 @@
     <string id="TapBack">Dotknij: wstecz</string>
     <string id="LabelBpm">BPM</string>
     <string id="LabelSteps">KROKI</string>
+    <string id="NumberFormat">_,</string>
     <string id="GoalsTitle">GOLE</string>
     <string id="NoGoals">Brak goli</string>
     <string id="OnePoint">1 punkt</string>

@@ -71,6 +71,7 @@
     <string id="TapBack">Дотик: назад</string>
     <string id="LabelBpm">УД/ХВ</string>
     <string id="LabelSteps">КРОКИ</string>
+    <string id="NumberFormat">_,</string>
     <string id="GoalsTitle">ГОЛИ</string>
     <string id="NoGoals">Голів ще немає</string>
     <string id="OnePoint">1 очко</string>

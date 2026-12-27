@@ -71,6 +71,7 @@
     <string id="TapBack">Toca: volver</string>
     <string id="LabelBpm">PPM</string>
     <string id="LabelSteps">PASOS</string>
+    <string id="NumberFormat">.,</string>
     <string id="GoalsTitle">GOLES</string>
     <string id="NoGoals">Aún no hay goles</string>
     <string id="OnePoint">1 punto</string>

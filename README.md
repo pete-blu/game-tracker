@@ -81,7 +81,10 @@ The screen shows:
 - time of day, at the top
 - the score
 - the activity timer, which turns yellow while paused
-- heart rate, distance and steps, in a row along the bottom
+- heart rate, distance and steps, in a row along the bottom. Distance is in miles or km, following the
+  watch's units setting. Numbers are written the way the watch's language
+  writes them: 11,240 and 2.36 in English, 11.240 and 2,36 in German,
+  11 240 and 2,36 in French
 
 **Saving:** press **START**, then choose **Save**. The menu shows the final
 score. The watch buzzes three times. Press **BACK** to close the app.

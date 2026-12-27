@@ -110,7 +110,7 @@ class ScoreView extends WatchUi.View {
         var valueFont = pickFont(dc,
             [Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY,
              Graphics.FONT_XTINY] as Array<Graphics.FontDefinition>,
-            "12345", w * 25 / 100, h * 9 / 100);
+            "12,345", w * 25 / 100, h * 9 / 100);
         var valueY = h * 67 / 100;
         var labelY = h * 76 / 100;
         var cols = [w * 24 / 100, w / 2, w * 76 / 100];
@@ -123,13 +123,13 @@ class ScoreView extends WatchUi.View {
         var metric = System.getDeviceSettings().distanceUnits == System.UNIT_METRIC;
         var distText = "--";
         if (dist != null) {
-            distText = (metric ? dist / 1000.0 : dist / 1609.344).format("%.2f");
+            distText = formatDecimal((metric ? dist / 1000.0 : dist / 1609.344).toFloat());
         }
         drawStat(dc, cols[1], valueY, labelY, valueFont, distText, metric ? "KM" : "MI", Graphics.COLOR_BLUE, ICON_NONE);
 
         var steps = _game.steps();
         drawStat(dc, cols[2], valueY, labelY, valueFont,
-            (steps != null) ? steps.format("%d") : "--", tr(Rez.Strings.LabelSteps), Graphics.COLOR_ORANGE, ICON_FEET);
+            (steps != null) ? formatNumber(steps) : "--", tr(Rez.Strings.LabelSteps), Graphics.COLOR_ORANGE, ICON_FEET);
 
         // Status line
         var status = null;

@@ -71,6 +71,7 @@
     <string id="TapBack">Касание: назад</string>
     <string id="LabelBpm">УД/МИН</string>
     <string id="LabelSteps">ШАГИ</string>
+    <string id="NumberFormat">_,</string>
     <string id="GoalsTitle">ГОЛЫ</string>
     <string id="NoGoals">Голов пока нет</string>
     <string id="OnePoint">1 очко</string>

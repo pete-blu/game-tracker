@@ -19,6 +19,46 @@ function formatTime(ms as Number) as String {
     return mins.format("%d") + ":" + s.format("%02d");
 }
 
+//! Separators for the watch's language, from the NumberFormat string: the
+//! thousands separator then the decimal separator, "_" meaning a space.
+//! English ",." (11,240 and 2.36), German ".," (11.240 and 2,36), French "_,"
+//! (11 240 and 2,36).
+function numberSeparators() as Array<String> {
+    var f = tr(Rez.Strings.NumberFormat);
+    var thousands = f.substring(0, 1) as String;
+    if (thousands.equals("_")) {
+        thousands = " ";
+    }
+    return [thousands, f.substring(1, 2) as String];
+}
+
+//! A whole number with thousands separators: 11,240 / 11.240 / 11 240.
+function formatNumber(n as Number) as String {
+    var digits = n.abs().format("%d");
+    var sep = numberSeparators()[0];
+    var out = "";
+    var len = digits.length();
+    for (var i = 0; i < len; i++) {
+        if (i > 0 && (len - i) % 3 == 0) {
+            out += sep;
+        }
+        out += digits.substring(i, i + 1);
+    }
+    return n < 0 ? "-" + out : out;
+}
+
+//! A number with two decimals in the watch's style: 2.36 / 2,36.
+function formatDecimal(x as Float) as String {
+    var text = x.format("%.2f");
+    var dot = text.find(".");
+    if (dot == null) {
+        return text;
+    }
+    var whole = text.substring(0, dot) as String;
+    var frac = text.substring(dot + 1, text.length()) as String;
+    return formatNumber(whole.toNumber() as Number) + numberSeparators()[1] + frac;
+}
+
 //! The goal log: every point in order, with the activity time it was scored,
 //! who scored, and the score after it. Opened from the pause menu, or by
 //! tapping / swiping the score screen after the game.

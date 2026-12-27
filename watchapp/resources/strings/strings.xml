@@ -76,6 +76,7 @@
     <string id="TapBack">Tap: back</string>
     <string id="LabelBpm">BPM</string>
     <string id="LabelSteps">STEPS</string>
+    <string id="NumberFormat">,.</string>
     <string id="GoalsTitle">GOALS</string>
     <string id="NoGoals">No goals yet</string>
     <string id="OnePoint">1 point</string>

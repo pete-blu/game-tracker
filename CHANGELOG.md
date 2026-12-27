@@ -8,6 +8,12 @@ number typed into the Connect IQ Store when uploading.
 `tools/release.sh` builds a release from the newest section below. Add a
 section for the new version before running it.
 
+## Next
+
+- Steps and distance are written the way the watch's language writes
+  numbers: 11,240 steps and 2.36 mi in English, 11.240 and 2,36 km in German,
+  11 240 and 2,36 km in French.
+
 ## 2026-12-27
 
 - 21 new sports, 31 in all:

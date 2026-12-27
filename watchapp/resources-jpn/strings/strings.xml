@@ -71,6 +71,7 @@
     <string id="TapBack">タップ: 戻る</string>
     <string id="LabelBpm">心拍</string>
     <string id="LabelSteps">歩数</string>
+    <string id="NumberFormat">,.</string>
     <string id="GoalsTitle">得点</string>
     <string id="NoGoals">得点はまだありません</string>
     <string id="OnePoint">1点</string>

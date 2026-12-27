@@ -71,6 +71,7 @@
     <string id="TapBack">輕觸: 返回</string>
     <string id="LabelBpm">心率</string>
     <string id="LabelSteps">步數</string>
+    <string id="NumberFormat">,.</string>
     <string id="GoalsTitle">得分</string>
     <string id="NoGoals">尚無得分</string>
     <string id="OnePoint">1分</string>
