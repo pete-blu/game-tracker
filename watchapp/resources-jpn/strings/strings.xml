@@ -7,6 +7,10 @@
     <string id="SportRugby">ラグビー</string>
     <string id="SportVolleyball">バレーボール</string>
     <string id="SportTeam">チームスポーツ</string>
+    <string id="SportFloorball">フロアボール</string>
+    <string id="SportGolf">ゴルフ</string>
+    <string id="SportDiscGolf">ディスクゴルフ</string>
+    <string id="ScoreLabel">スコア</string>
     <string id="DefaultUs">自チーム</string>
     <string id="DefaultThem">相手</string>
     <string id="Outdoor">屋外</string>

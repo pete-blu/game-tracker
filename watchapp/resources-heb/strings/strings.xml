@@ -7,6 +7,10 @@
     <string id="SportRugby">רוגבי</string>
     <string id="SportVolleyball">כדורעף</string>
     <string id="SportTeam">ספורט קבוצתי</string>
+    <string id="SportFloorball">פלורבול</string>
+    <string id="SportGolf">גולף</string>
+    <string id="SportDiscGolf">גולף דיסקים</string>
+    <string id="ScoreLabel">ניקוד</string>
     <string id="DefaultUs">אנחנו</string>
     <string id="DefaultThem">הם</string>
     <string id="Outdoor">בחוץ</string>

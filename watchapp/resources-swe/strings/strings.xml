@@ -7,6 +7,10 @@
     <string id="SportRugby">Rugby</string>
     <string id="SportVolleyball">Volleyboll</string>
     <string id="SportTeam">Lagsport</string>
+    <string id="SportFloorball">Innebandy</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Discgolf</string>
+    <string id="ScoreLabel">POÄNG</string>
     <string id="DefaultUs">VI</string>
     <string id="DefaultThem">DEM</string>
     <string id="Outdoor">Utomhus</string>

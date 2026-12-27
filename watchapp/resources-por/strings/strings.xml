@@ -7,6 +7,10 @@
     <string id="SportRugby">Râguebi</string>
     <string id="SportVolleyball">Voleibol</string>
     <string id="SportTeam">Desporto de equipa</string>
+    <string id="SportFloorball">Floorball</string>
+    <string id="SportGolf">Golfe</string>
+    <string id="SportDiscGolf">Disc golf</string>
+    <string id="ScoreLabel">PONTOS</string>
     <string id="DefaultUs">NÓS</string>
     <string id="DefaultThem">ELES</string>
     <string id="Outdoor">Exterior</string>

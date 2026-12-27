@@ -7,6 +7,10 @@
     <string id="SportRugby">Ragbi</string>
     <string id="SportVolleyball">Voleybol</string>
     <string id="SportTeam">Takım sporu</string>
+    <string id="SportFloorball">Floorball</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Disk golf</string>
+    <string id="ScoreLabel">SKOR</string>
     <string id="DefaultUs">BİZ</string>
     <string id="DefaultThem">ONLAR</string>
     <string id="Outdoor">Açık alan</string>

@@ -7,6 +7,10 @@
     <string id="SportRugby">Ράγκμπι</string>
     <string id="SportVolleyball">Βόλεϊ</string>
     <string id="SportTeam">Ομαδικό άθλημα</string>
+    <string id="SportFloorball">Floorball</string>
+    <string id="SportGolf">Γκολφ</string>
+    <string id="SportDiscGolf">Disc golf</string>
+    <string id="ScoreLabel">ΣΚΟΡ</string>
     <string id="DefaultUs">ΕΜΕΙΣ</string>
     <string id="DefaultThem">ΑΥΤΟΙ</string>
     <string id="Outdoor">Εξωτερικά</string>

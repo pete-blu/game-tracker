@@ -7,6 +7,10 @@
     <string id="SportRugby">橄榄球</string>
     <string id="SportVolleyball">排球</string>
     <string id="SportTeam">团队运动</string>
+    <string id="SportFloorball">福乐球</string>
+    <string id="SportGolf">高尔夫</string>
+    <string id="SportDiscGolf">飞盘高尔夫</string>
+    <string id="ScoreLabel">得分</string>
     <string id="DefaultUs">我方</string>
     <string id="DefaultThem">对方</string>
     <string id="Outdoor">户外</string>

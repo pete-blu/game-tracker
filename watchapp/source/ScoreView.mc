@@ -16,6 +16,10 @@ class ScoreView extends WatchUi.View {
     hidden var _themColor as Number = Graphics.COLOR_RED;
     hidden var _pauseColor as Number = Graphics.COLOR_YELLOW;
 
+    const ICON_NONE = 0;
+    const ICON_HEART = 1;
+    const ICON_FEET = 2;
+
     function initialize(game as Game) {
         View.initialize();
         _game = game;
@@ -67,26 +71,32 @@ class ScoreView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 9 / 100, Graphics.FONT_XTINY, clockText(), c);
 
-        // Team names
+        // Team names and score
         var labelFont = Graphics.FONT_XTINY;
         var labelMax = w * 32 / 100;
-        dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 30 / 100, h * 19 / 100, labelFont, fitText(dc, _game.usName, labelFont, labelMax), c);
-        dc.setColor(_themColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 70 / 100, h * 19 / 100, labelFont, fitText(dc, _game.themName, labelFont, labelMax), c);
-
-        // Score
         var scoreFont = pickFont(dc,
             [Graphics.FONT_NUMBER_THAI_HOT, Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM,
              Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE] as Array<Graphics.FontDefinition>,
             "88", w * 30 / 100, h * 20 / 100);
         var scoreY = h * 33 / 100;
-        dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 30 / 100, scoreY, scoreFont, _game.us.format("%d"), c);
-        dc.setColor(_themColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w * 70 / 100, scoreY, scoreFont, _game.them.format("%d"), c);
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, scoreY, Graphics.FONT_MEDIUM, "-", c);
+        if (_game.solo()) {
+            // Golf and other one-sided sports: just your score, in the middle.
+            dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h * 19 / 100, labelFont, fitText(dc, tr(Rez.Strings.ScoreLabel), labelFont, w * 60 / 100), c);
+            dc.drawText(w / 2, scoreY, scoreFont, _game.us.format("%d"), c);
+        } else {
+            dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w * 30 / 100, h * 19 / 100, labelFont, fitText(dc, _game.usName, labelFont, labelMax), c);
+            dc.setColor(_themColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w * 70 / 100, h * 19 / 100, labelFont, fitText(dc, _game.themName, labelFont, labelMax), c);
+
+            dc.setColor(_usColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w * 30 / 100, scoreY, scoreFont, _game.us.format("%d"), c);
+            dc.setColor(_themColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w * 70 / 100, scoreY, scoreFont, _game.them.format("%d"), c);
+            dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, scoreY, Graphics.FONT_MEDIUM, "-", c);
+        }
 
         // Activity timer
         var timerFont = pickFont(dc,
@@ -107,7 +117,7 @@ class ScoreView extends WatchUi.View {
 
         var hr = _game.heartRate();
         drawStat(dc, cols[0], valueY, labelY, valueFont,
-            (hr != null && !saved) ? hr.format("%d") : "--", tr(Rez.Strings.LabelBpm), Graphics.COLOR_RED);
+            (hr != null && !saved) ? hr.format("%d") : "--", tr(Rez.Strings.LabelBpm), Graphics.COLOR_RED, ICON_HEART);
 
         var dist = _game.distance();
         var metric = System.getDeviceSettings().distanceUnits == System.UNIT_METRIC;
@@ -115,11 +125,11 @@ class ScoreView extends WatchUi.View {
         if (dist != null) {
             distText = (metric ? dist / 1000.0 : dist / 1609.344).format("%.2f");
         }
-        drawStat(dc, cols[1], valueY, labelY, valueFont, distText, metric ? "KM" : "MI", Graphics.COLOR_BLUE);
+        drawStat(dc, cols[1], valueY, labelY, valueFont, distText, metric ? "KM" : "MI", Graphics.COLOR_BLUE, ICON_NONE);
 
         var steps = _game.steps();
         drawStat(dc, cols[2], valueY, labelY, valueFont,
-            (steps != null) ? steps.format("%d") : "--", tr(Rez.Strings.LabelSteps), Graphics.COLOR_ORANGE);
+            (steps != null) ? steps.format("%d") : "--", tr(Rez.Strings.LabelSteps), Graphics.COLOR_ORANGE, ICON_FEET);
 
         // Status line
         var status = null;
@@ -152,13 +162,62 @@ class ScoreView extends WatchUi.View {
         dc.drawText(w / 2, h * 93 / 100, Graphics.FONT_XTINY, fitText(dc, bottom, Graphics.FONT_XTINY, w * 54 / 100), c);
     }
 
+    //! A value with its label underneath. icon (a heart or footprints) is drawn
+    //! in front of the label, in the label's color; the two are centered together.
     hidden function drawStat(dc as Graphics.Dc, x as Number, valueY as Number, labelY as Number,
-            font as Graphics.FontDefinition, value as String, label as String, color as Number) as Void {
+            font as Graphics.FontDefinition, value as String, label as String, color as Number,
+            icon as Number) as Void {
         var c = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, valueY, font, value, c);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, labelY, Graphics.FONT_XTINY, fitText(dc, label, Graphics.FONT_XTINY, dc.getWidth() * 27 / 100), c);
+
+        var labelFont = Graphics.FONT_XTINY;
+        var colMax = dc.getWidth() * 27 / 100;
+        if (icon == ICON_NONE) {
+            dc.drawText(x, labelY, labelFont, fitText(dc, label, labelFont, colMax), c);
+            return;
+        }
+        // Icon about as tall as the label's capital letters.
+        var size = dc.getFontHeight(labelFont) * 55 / 100;
+        if (size < 6) {
+            size = 6;
+        }
+        var gap = size / 4 + 1;
+        var text = fitText(dc, label, labelFont, colMax - size - gap);
+        var textW = dc.getTextWidthInPixels(text, labelFont);
+        var left = x - (size + gap + textW) / 2;
+        var iconX = left + size / 2;
+        if (icon == ICON_HEART) {
+            drawHeart(dc, iconX, labelY, size);
+        } else {
+            drawFeet(dc, iconX, labelY, size);
+        }
+        dc.drawText(left + size + gap + textW / 2, labelY, labelFont, text, c);
+    }
+
+    //! A filled heart about size pixels wide, centered on (cx, cy).
+    hidden function drawHeart(dc as Graphics.Dc, cx as Number, cy as Number, size as Number) as Void {
+        var r = size / 4 + 1;                 // radius of the two top lobes
+        var top = cy - size / 2 + r;          // centers of the lobes
+        dc.fillCircle(cx - r + 1, top, r);
+        dc.fillCircle(cx + r - 1, top, r);
+        dc.fillPolygon([[cx - 2 * r + 1, top + 1], [cx + 2 * r - 1, top + 1], [cx, cy + size / 2]]
+            as Array<[Numeric, Numeric]>);
+    }
+
+    //! Two footprints side by side, one a little ahead of the other.
+    hidden function drawFeet(dc as Graphics.Dc, cx as Number, cy as Number, size as Number) as Void {
+        size = size * 12 / 10;
+        drawFoot(dc, cx - size / 4 - 1, cy + size / 8, size);
+        drawFoot(dc, cx + size / 4 + 1, cy - size / 8, size);
+    }
+
+    //! One footprint: the ball of the foot with the heel below it.
+    hidden function drawFoot(dc as Graphics.Dc, x as Number, y as Number, size as Number) as Void {
+        var heel = size / 7 + 1;
+        dc.fillEllipse(x, y - size / 8, size / 5 + 1, size / 4 + 1);
+        dc.fillCircle(x, y + size / 4 + heel / 2, heel);
     }
 
     hidden function drawMessage(dc as Graphics.Dc, title as String, hint as String) as Void {

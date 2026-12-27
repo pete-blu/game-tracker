@@ -7,6 +7,10 @@
     <string id="SportRugby">Ragbi</string>
     <string id="SportVolleyball">Võrkpall</string>
     <string id="SportTeam">Meeskonnasport</string>
+    <string id="SportFloorball">Saalihoki</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Discgolf</string>
+    <string id="ScoreLabel">SKOOR</string>
     <string id="DefaultUs">MEIE</string>
     <string id="DefaultThem">NEMAD</string>
     <string id="Outdoor">Väljas</string>

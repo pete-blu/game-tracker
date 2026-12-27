@@ -12,6 +12,10 @@
     <string id="SportRugby">Rugby</string>
     <string id="SportVolleyball">Volleyball</string>
     <string id="SportTeam">Team Sport</string>
+    <string id="SportFloorball">Floorball</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Disc Golf</string>
+    <string id="ScoreLabel">SCORE</string>
     <string id="DefaultUs">US</string>
     <string id="DefaultThem">THEM</string>
     <string id="Outdoor">Outdoor</string>

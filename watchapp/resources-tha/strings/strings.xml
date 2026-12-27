@@ -7,6 +7,10 @@
     <string id="SportRugby">รักบี้</string>
     <string id="SportVolleyball">วอลเลย์บอล</string>
     <string id="SportTeam">กีฬาประเภททีม</string>
+    <string id="SportFloorball">ฟลอร์บอล</string>
+    <string id="SportGolf">กอล์ฟ</string>
+    <string id="SportDiscGolf">ดิสก์กอล์ฟ</string>
+    <string id="ScoreLabel">คะแนน</string>
     <string id="DefaultUs">เรา</string>
     <string id="DefaultThem">เขา</string>
     <string id="Outdoor">กลางแจ้ง</string>

@@ -73,18 +73,30 @@ class GoalsView extends WatchUi.View {
 
         // Rows between 21% and 81% of the screen height (clear of a round
         // screen's narrow top and bottom).
+        var solo = _game.solo();
+        var xTime = w * 24 / 100;
+        var xTeam = w * 50 / 100;
+        var xScore = w * 78 / 100;
+        var nameMax = w * 31 / 100;
+        if (solo) {
+            // No team column: time and score only.
+            xTime = w * 35 / 100;
+            xScore = w * 65 / 100;
+        }
+
+        // Rows use FONT_TINY, or the next size down if a team name (e.g. THEM)
+        // wouldn't fit whole.
         var font = Graphics.FONT_TINY;
+        if (!solo && (dc.getTextWidthInPixels(_game.usName, font) > nameMax
+                || dc.getTextWidthInPixels(_game.themName, font) > nameMax)) {
+            font = Graphics.FONT_XTINY;
+        }
         var rowH = dc.getFontHeight(font) + 2;
         var top = h * 21 / 100;
         _perPage = (h * 60 / 100) / rowH;
         if (_perPage < 1) {
             _perPage = 1;
         }
-
-        var xTime = w * 27 / 100;
-        var xTeam = w * 52 / 100;
-        var xScore = w * 76 / 100;
-        var nameMax = w * 24 / 100;
 
         for (var row = 0; row < _perPage; row++) {
             var i = _first + row;
@@ -98,11 +110,16 @@ class GoalsView extends WatchUi.View {
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
             dc.drawText(xTime, y, font, formatTime(g[1] as Number), c);
 
-            dc.setColor(byUs ? Graphics.COLOR_GREEN : Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xTeam, y, font, shorten(dc, byUs ? _game.usName : _game.themName, font, nameMax), c);
+            if (solo) {
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(xScore, y, font, (g[2] as Number).format("%d"), c);
+            } else {
+                dc.setColor(byUs ? Graphics.COLOR_GREEN : Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(xTeam, y, font, shorten(dc, byUs ? _game.usName : _game.themName, font, nameMax), c);
 
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(xScore, y, font, (g[2] as Number).format("%d") + "-" + (g[3] as Number).format("%d"), c);
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(xScore, y, font, (g[2] as Number).format("%d") + "-" + (g[3] as Number).format("%d"), c);
+            }
         }
 
         // Which rows are showing, e.g. "1-6 of 21"

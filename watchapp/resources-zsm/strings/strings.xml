@@ -7,6 +7,10 @@
     <string id="SportRugby">Ragbi</string>
     <string id="SportVolleyball">Bola tampar</string>
     <string id="SportTeam">Sukan berpasukan</string>
+    <string id="SportFloorball">Floorball</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Golf cakera</string>
+    <string id="ScoreLabel">SKOR</string>
     <string id="DefaultUs">KAMI</string>
     <string id="DefaultThem">MEREKA</string>
     <string id="Outdoor">Luar</string>

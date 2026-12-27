@@ -1,7 +1,7 @@
 # Game Tracker
 
-Keep score of a game with two sides (Ultimate, soccer, hockey, lacrosse and
-more) on a Garmin watch, while it records the activity with your time, heart
+Keep score of a game with two sides (Ultimate, soccer, floorball, hockey,
+lacrosse and more), or just your own score (golf, disc golf), on a Garmin watch, while it records the activity with your time, heart
 rate, distance and steps. The score is also written into the activity's file
 (see [What gets saved](#what-gets-saved)).
 
@@ -11,10 +11,14 @@ rate, distance and steps. The score is also written into the activity's file
 
 1. Open the apps list (press **START** on most watches) and choose
    **Game Tracker**.
-2. Pick the **sport**: Ultimate, Soccer, Basketball, Hockey, Lacrosse, Rugby,
-   Volleyball or Team Sport. **Ultimate is saved as a Run** (Indoor: indoor
-   run), because Strava has no Ultimate type and turns team sports into a
-   generic "Workout". The other sports are saved as that sport.
+2. Pick the **sport**: Ultimate, Soccer, Floorball, Basketball, Hockey,
+   Lacrosse, Rugby, Volleyball, Golf, Disc Golf or Team Sport. **Ultimate is
+   saved as a Run** (Indoor: indoor run), because Strava has no Ultimate type
+   and turns team sports into a generic "Workout". **Floorball is saved as
+   soccer**, as Garmin has no floorball type. The other sports are saved as
+   that sport.
+   **Golf and Disc Golf keep only your own score** (see
+   [Solo sports](#solo-sports-golf-disc-golf)).
 3. Pick **Outdoor** (GPS on, for distance) or **Indoor** (GPS off). The game
    starts recording straight away. The watch buzzes and the timer starts.
    Outdoors, "No GPS" shows at the bottom until the watch has a GPS fix.
@@ -22,6 +26,13 @@ rate, distance and steps. The score is also written into the activity's file
 Your last sport and location are highlighted next time, so usually you just
 press START twice. If you picked the wrong sport, press START, choose
 **Discard**, and open the app again.
+
+### Solo sports (Golf, Disc Golf)
+
+There's no opponent: the screen shows one score, labeled SCORE, in the
+middle. **UP** or a tap anywhere adds a point, **DOWN** or a double tap takes
+one off, and BACK undoes the last change, as usual. The goal log, the pause
+menu and the saved activity have just your score.
 
 ### During the game
 

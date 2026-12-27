@@ -8,6 +8,15 @@ number typed into the Connect IQ Store when uploading.
 `tools/release.sh` builds a release from the newest section below. Add a
 section for the new version before running it.
 
+## 2026-12-27
+
+- New sport: **Floorball** (saved as soccer; Garmin has no floorball type).
+- New **solo sports**, Golf and Disc Golf, which keep only your own score:
+  one score in the middle; UP or a tap adds a point, DOWN takes one off.
+- The goal log after the game now fits four-letter team names like THEM
+  (wider name column, and a slightly smaller font when a name still won't fit).
+- A heart in front of BPM and footprints in front of STEPS.
+
 ## 2026-12-08
 
 - The app now shows its text in the watch's language: 35 languages, including

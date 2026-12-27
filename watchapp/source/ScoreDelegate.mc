@@ -71,7 +71,12 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
                 showAfterGame();
                 return true;
             }
-            _game.scoreThem();
+            if (_game.solo()) {
+                // No opponent (golf): DOWN takes a point off instead.
+                _game.removePoint(true);
+            } else {
+                _game.scoreThem();
+            }
             WatchUi.requestUpdate();
             return true;
         } else if (key == WatchUi.KEY_ESC) {
@@ -122,7 +127,8 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
         var x = evt.getCoordinates()[0];
-        var side = (x < System.getDeviceSettings().screenWidth / 2) ? SIDE_US : SIDE_THEM;
+        // Solo sports (golf) have one score, so the whole screen is yours.
+        var side = (_game.solo() || x < System.getDeviceSettings().screenWidth / 2) ? SIDE_US : SIDE_THEM;
 
         if (_pendingSide == side) {
             // Second tap on the same side: double tap = take a point off.
@@ -195,7 +201,8 @@ class ScoreDelegate extends WatchUi.BehaviorDelegate {
 function showPauseMenu(game as Game, title as String) as Void {
     var menu = new WatchUi.Menu2({ :title => title });
     menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Resume), null, :resume, null));
-    menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Save), game.us.format("%d") + " - " + game.them.format("%d"), :save, null));
+    var score = game.solo() ? game.us.format("%d") : game.us.format("%d") + " - " + game.them.format("%d");
+    menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Save), score, :save, null));
     if (game.goalCount() > 0) {
         var n = game.goalCount();
         menu.addItem(new WatchUi.MenuItem(tr(Rez.Strings.Goals), pointsText(n), :goals, null));

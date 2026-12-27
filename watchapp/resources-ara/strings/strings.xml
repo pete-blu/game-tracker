@@ -7,6 +7,10 @@
     <string id="SportRugby">الرجبي</string>
     <string id="SportVolleyball">الكرة الطائرة</string>
     <string id="SportTeam">رياضة جماعية</string>
+    <string id="SportFloorball">فلوربول</string>
+    <string id="SportGolf">الغولف</string>
+    <string id="SportDiscGolf">غولف القرص</string>
+    <string id="ScoreLabel">النتيجة</string>
     <string id="DefaultUs">نحن</string>
     <string id="DefaultThem">هم</string>
     <string id="Outdoor">خارجي</string>

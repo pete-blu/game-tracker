@@ -7,6 +7,10 @@
     <string id="SportRugby">Bóng bầu dục</string>
     <string id="SportVolleyball">Bóng chuyền</string>
     <string id="SportTeam">Thể thao đồng đội</string>
+    <string id="SportFloorball">Khúc côn cầu sàn</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Golf đĩa</string>
+    <string id="ScoreLabel">ĐIỂM</string>
     <string id="DefaultUs">TA</string>
     <string id="DefaultThem">HỌ</string>
     <string id="Outdoor">Ngoài trời</string>

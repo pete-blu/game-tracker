@@ -7,6 +7,10 @@
     <string id="SportRugby">Ragbi</string>
     <string id="SportVolleyball">Odbojka</string>
     <string id="SportTeam">Ekipni šport</string>
+    <string id="SportFloorball">Floorball</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Disk golf</string>
+    <string id="ScoreLabel">REZULTAT</string>
     <string id="DefaultUs">MI</string>
     <string id="DefaultThem">ONI</string>
     <string id="Outdoor">Zunaj</string>

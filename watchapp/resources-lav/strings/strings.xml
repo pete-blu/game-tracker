@@ -7,6 +7,10 @@
     <string id="SportRugby">Regbijs</string>
     <string id="SportVolleyball">Volejbols</string>
     <string id="SportTeam">Komandu sports</string>
+    <string id="SportFloorball">Florbols</string>
+    <string id="SportGolf">Golfs</string>
+    <string id="SportDiscGolf">Disku golfs</string>
+    <string id="ScoreLabel">REZULTĀTS</string>
     <string id="DefaultUs">MĒS</string>
     <string id="DefaultThem">VIŅI</string>
     <string id="Outdoor">Ārā</string>

@@ -7,6 +7,10 @@
     <string id="SportRugby">Rögbi</string>
     <string id="SportVolleyball">Röplabda</string>
     <string id="SportTeam">Csapatsport</string>
+    <string id="SportFloorball">Floorball</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Discgolf</string>
+    <string id="ScoreLabel">PONT</string>
     <string id="DefaultUs">MI</string>
     <string id="DefaultThem">ŐK</string>
     <string id="Outdoor">Kültéri</string>

@@ -43,7 +43,8 @@ Outdoor games show your GPS track, on the map on watches that have maps.
 
 SPORTS
 Ultimate (saved as a run, so it shows up properly on Strava), Soccer,
-Basketball, Hockey, Lacrosse, Rugby, Volleyball, Team Sport.
+Floorball, Basketball, Hockey, Lacrosse, Rugby, Volleyball, Team Sport.
+Golf and Disc Golf keep just your own score, with no opponent.
 
 SCORE IN GARMIN CONNECT
 The final score and a score chart appear in the activity in Garmin Connect.

@@ -7,6 +7,10 @@
     <string id="SportRugby">Rugby</string>
     <string id="SportVolleyball">Lentopallo</string>
     <string id="SportTeam">Joukkueurheilu</string>
+    <string id="SportFloorball">Salibandy</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Frisbeegolf</string>
+    <string id="ScoreLabel">PISTEET</string>
     <string id="DefaultUs">ME</string>
     <string id="DefaultThem">HE</string>
     <string id="Outdoor">Ulkona</string>

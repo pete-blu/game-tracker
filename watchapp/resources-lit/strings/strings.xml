@@ -7,6 +7,10 @@
     <string id="SportRugby">Regbis</string>
     <string id="SportVolleyball">Tinklinis</string>
     <string id="SportTeam">Komandinis sportas</string>
+    <string id="SportFloorball">Grindų riedulys</string>
+    <string id="SportGolf">Golfas</string>
+    <string id="SportDiscGolf">Diskgolfas</string>
+    <string id="ScoreLabel">REZULTATAS</string>
     <string id="DefaultUs">MES</string>
     <string id="DefaultThem">JIE</string>
     <string id="Outdoor">Lauke</string>

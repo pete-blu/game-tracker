@@ -11,25 +11,30 @@ import Toybox.System;
 import Toybox.WatchUi;
 
 //! Sports the app can record as. Each entry:
-//!   [name, FIT sport, FIT sub-sport outdoors, FIT sub-sport indoors]
+//!   [name, FIT sport, FIT sub-sport outdoors, FIT sub-sport indoors, solo]
+//! solo = only your own score is kept (golf): no opponent.
 //! FIT numbers are used directly so older devices (whose API predates some of
 //! the named constants) record the same sport types.
 //!   1 = running (45 = indoor running), 70 = team sport, 7 = soccer,
 //!   6 = basketball, 73 = hockey, 74 = lacrosse, 72 = rugby, 75 = volleyball,
-//!   0 = generic.
+//!   25 = golf, 69 = disc golf, 0 = generic.
+//! FIT has no floorball, so floorball is recorded as soccer.
 //! Ultimate is recorded as a run: Strava has no Ultimate type (team sport
 //! arrives there as a generic "Workout"), and Garmin Connect only showed it as
 //! "Team Sports" anyway.
 //! The name is a string resource, so it shows in the watch's language.
 const SPORTS = [
-    [Rez.Strings.SportUltimate, 1, 0, 45],
-    [Rez.Strings.SportSoccer, 7, 0, 0],
-    [Rez.Strings.SportBasketball, 6, 0, 0],
-    [Rez.Strings.SportHockey, 73, 0, 0],
-    [Rez.Strings.SportLacrosse, 74, 0, 0],
-    [Rez.Strings.SportRugby, 72, 0, 0],
-    [Rez.Strings.SportVolleyball, 75, 0, 0],
-    [Rez.Strings.SportTeam, 70, 0, 0]
+    [Rez.Strings.SportUltimate, 1, 0, 45, false],
+    [Rez.Strings.SportSoccer, 7, 0, 0, false],
+    [Rez.Strings.SportFloorball, 7, 0, 0, false],
+    [Rez.Strings.SportBasketball, 6, 0, 0, false],
+    [Rez.Strings.SportHockey, 73, 0, 0, false],
+    [Rez.Strings.SportLacrosse, 74, 0, 0, false],
+    [Rez.Strings.SportRugby, 72, 0, 0, false],
+    [Rez.Strings.SportVolleyball, 75, 0, 0, false],
+    [Rez.Strings.SportGolf, 25, 0, 0, true],
+    [Rez.Strings.SportDiscGolf, 69, 0, 0, true],
+    [Rez.Strings.SportTeam, 70, 0, 0, false]
 ];
 
 //! A string resource in the watch's language.
@@ -109,6 +114,11 @@ class Game {
     }
 
     // ---- Settings (changed from the watch before a game starts) --------------
+
+    //! Only your own score is kept (golf): no opponent.
+    function solo() as Boolean {
+        return SPORTS[sportIndex][4] as Boolean;
+    }
 
     function sportName() as String {
         return sportLabel(sportIndex);
@@ -226,12 +236,15 @@ class Game {
         var session = _session as ActivityRecording.Session;
         _fitUs = session.createField("score_us", 0, FitContributor.DATA_TYPE_UINT8,
             { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
-        _fitThem = session.createField("score_them", 1, FitContributor.DATA_TYPE_UINT8,
-            { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
         _fitFinalUs = session.createField("final_us", 2, FitContributor.DATA_TYPE_UINT8,
             { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "pts" });
-        _fitFinalThem = session.createField("final_them", 3, FitContributor.DATA_TYPE_UINT8,
-            { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "pts" });
+        if (!solo()) {
+            // Solo sports (golf) have no opponent, so no "Them" fields.
+            _fitThem = session.createField("score_them", 1, FitContributor.DATA_TYPE_UINT8,
+                { :mesgType => FitContributor.MESG_TYPE_RECORD, :units => "pts" });
+            _fitFinalThem = session.createField("final_them", 3, FitContributor.DATA_TYPE_UINT8,
+                { :mesgType => FitContributor.MESG_TYPE_SESSION, :units => "pts" });
+        }
         writeFit();
         session.start();
 
@@ -401,7 +414,7 @@ class Game {
     }
 
     function scoreThem() as Void {
-        if (!isActive()) { return; }
+        if (!isActive() || solo()) { return; }
         them += 1;
         _history.add(SCORED_THEM);
         _goalTimes.add(timerMs());

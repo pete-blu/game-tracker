@@ -7,6 +7,10 @@
     <string id="SportRugby">Регбі</string>
     <string id="SportVolleyball">Волейбол</string>
     <string id="SportTeam">Командний спорт</string>
+    <string id="SportFloorball">Флорбол</string>
+    <string id="SportGolf">Гольф</string>
+    <string id="SportDiscGolf">Диск-гольф</string>
+    <string id="ScoreLabel">РАХУНОК</string>
     <string id="DefaultUs">МИ</string>
     <string id="DefaultThem">ВОНИ</string>
     <string id="Outdoor">Надворі</string>

@@ -7,6 +7,10 @@
     <string id="SportRugby">Rugby</string>
     <string id="SportVolleyball">Siatkówka</string>
     <string id="SportTeam">Sport drużynowy</string>
+    <string id="SportFloorball">Unihokej</string>
+    <string id="SportGolf">Golf</string>
+    <string id="SportDiscGolf">Disc golf</string>
+    <string id="ScoreLabel">WYNIK</string>
     <string id="DefaultUs">MY</string>
     <string id="DefaultThem">ONI</string>
     <string id="Outdoor">Na zewnątrz</string>

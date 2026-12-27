@@ -7,6 +7,10 @@
     <string id="SportRugby">럭비</string>
     <string id="SportVolleyball">배구</string>
     <string id="SportTeam">팀 스포츠</string>
+    <string id="SportFloorball">플로어볼</string>
+    <string id="SportGolf">골프</string>
+    <string id="SportDiscGolf">디스크 골프</string>
+    <string id="ScoreLabel">점수</string>
     <string id="DefaultUs">우리</string>
     <string id="DefaultThem">상대</string>
     <string id="Outdoor">실외</string>
